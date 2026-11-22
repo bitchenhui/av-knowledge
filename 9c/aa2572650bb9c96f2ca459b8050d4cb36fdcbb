@@ -1,0 +1,14 @@
+scripts/sync_public.py
+  h_bc262c8ac47a2c 47,49-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9caa2572650bb9c96f2ca459b8050d4cb36fdcbb",
+  "prompts": {},
+  "humans": {
+    "h_bc262c8ac47a2c": {
+      "author": "bitchenhui <13261281092@163.com>"
+    }
+  }
+}
