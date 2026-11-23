@@ -1,0 +1,16 @@
+publishing/README.md
+  h_bc262c8ac47a2c 4-5
+scripts/sync_public.py
+  h_bc262c8ac47a2c 55-61,132
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4bf5a7926be6f71c578d1e8037ba3b24cc32c7da",
+  "prompts": {},
+  "humans": {
+    "h_bc262c8ac47a2c": {
+      "author": "bitchenhui <13261281092@163.com>"
+    }
+  }
+}
