@@ -1,0 +1,20 @@
+kb/items/papers/2504.18398.yaml
+  h_bc262c8ac47a2c 55-59,65
+publishing/README.md
+  h_bc262c8ac47a2c 6-7
+scripts/refresh_deployed_feed.py
+  h_bc262c8ac47a2c 1-31
+scripts/research_brief.py
+  h_bc262c8ac47a2c 3,208-221,244-246
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5f3b34b04b2853317b8428fa75e29bc72c40e03d",
+  "prompts": {},
+  "humans": {
+    "h_bc262c8ac47a2c": {
+      "author": "bitchenhui <13261281092@163.com>"
+    }
+  }
+}
