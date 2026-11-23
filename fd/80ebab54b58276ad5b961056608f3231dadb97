@@ -1,0 +1,14 @@
+profiles/jd266/v1/autoloop/vvc-priors.md
+  h_bc262c8ac47a2c 622,636-637,659,665-667,671-673,677-679,683-685,689-697,701-703,721,727-729,733-735,739,745-747,751-753,757-759
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fd80ebab54b58276ad5b961056608f3231dadb97",
+  "prompts": {},
+  "humans": {
+    "h_bc262c8ac47a2c": {
+      "author": "bitchenhui <13261281092@163.com>"
+    }
+  }
+}
