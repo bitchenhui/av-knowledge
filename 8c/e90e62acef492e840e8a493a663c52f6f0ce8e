@@ -1,0 +1,70 @@
+README.md
+  h_bc262c8ac47a2c 6
+corpus/docs_v1_2026-11-23.jsonl
+  h_bc262c8ac47a2c 1-593
+corpus/sft_v1_2026-11-23.jsonl
+  h_bc262c8ac47a2c 1-881
+docs/auto/2611.26806.md
+  h_bc262c8ac47a2c 1-88
+docs/auto/2611.26910.md
+  h_bc262c8ac47a2c 1-98
+docs/auto/2611.27689.md
+  h_bc262c8ac47a2c 1-109
+docs/digests/digest-2026-11-23.md
+  h_bc262c8ac47a2c 1-45
+kb/items/news/uspto-director-squires-to-deliver-keynote-speech-at-via-lice.yaml
+  h_bc262c8ac47a2c 13,18,22-23,25,27,30,33
+kb/items/news/via-licensing-alliance-appoints-tony-piotrowski-as-general-c.yaml
+  h_bc262c8ac47a2c 12,17,21-22,26,29,32
+kb/items/news/wipo-expands-pool-verified-sep-data-with-via-licensing-allia.yaml
+  h_bc262c8ac47a2c 12,17-20,24-25,29,32,35
+kb/items/papers/2611.26806.yaml
+  h_bc262c8ac47a2c 1-62
+kb/items/papers/2611.26910.yaml
+  h_bc262c8ac47a2c 1-70
+kb/items/papers/2611.27689.yaml
+  h_bc262c8ac47a2c 1-69
+kb/items/papers/2611.27719.yaml
+  h_bc262c8ac47a2c 1-53
+kb/sota.yaml
+  h_bc262c8ac47a2c 1
+kb/timeline.yaml
+  h_bc262c8ac47a2c 1-2,5,14-19,26-37,1166-1171,1398
+queue/papers/2611.26806.yaml
+  h_bc262c8ac47a2c 1-46
+queue/papers/2611.26910.yaml
+  h_bc262c8ac47a2c 1-45
+queue/papers/2611.27689.yaml
+  h_bc262c8ac47a2c 1-48
+queue/papers/2611.27719.yaml
+  h_bc262c8ac47a2c 1-43
+queue/viala/licensing-signs-dram-licensors-tapping-ais-new-licensing-opp.yaml
+  h_bc262c8ac47a2c 11
+queue/viala/uspto-director-squires-to-deliver-keynote-speech-at-via-lice.yaml
+  h_bc262c8ac47a2c 15
+queue/viala/via-licensing-alliance-appoints-tony-piotrowski-as-general-c.yaml
+  h_bc262c8ac47a2c 14
+queue/viala/via-licensing-alliance-formally-launches-first-patent-pool-i.yaml
+  h_bc262c8ac47a2c 3,15
+queue/viala/via-licensings-new-data-centre-patent-pool-opens-for-busines.yaml
+  h_bc262c8ac47a2c 11
+queue/viala/via-signs-founding-licensors-to-data-center-dram-program-ann.yaml
+  h_bc262c8ac47a2c 12
+queue/viala/wipo-expands-pool-verified-sep-data-with-via-licensing-allia.yaml
+  h_bc262c8ac47a2c 14
+queue/viala/wipo-were-reaching-a-critical-mass-on-searchable-verified-se.yaml
+  h_bc262c8ac47a2c 11
+scripts/make_site.py
+  h_bc262c8ac47a2c 28,666
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8ce90e62acef492e840e8a493a663c52f6f0ce8e",
+  "prompts": {},
+  "humans": {
+    "h_bc262c8ac47a2c": {
+      "author": "bitchenhui <13261281092@163.com>"
+    }
+  }
+}
