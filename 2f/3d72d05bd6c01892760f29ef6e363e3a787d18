@@ -1,0 +1,16 @@
+kb/items/papers/2504.18398.yaml
+  h_bc262c8ac47a2c 16,28,31,66,69
+publishing/github.json
+  h_bc262c8ac47a2c 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2f3d72d05bd6c01892760f29ef6e363e3a787d18",
+  "prompts": {},
+  "humans": {
+    "h_bc262c8ac47a2c": {
+      "author": "bitchenhui <13261281092@163.com>"
+    }
+  }
+}
