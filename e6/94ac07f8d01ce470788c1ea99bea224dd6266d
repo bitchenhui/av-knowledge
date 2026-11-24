@@ -1,0 +1,16 @@
+scripts/research_brief.py
+  h_bc262c8ac47a2c 129-148,168
+tests/test_research_brief.py
+  h_bc262c8ac47a2c 25-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e694ac07f8d01ce470788c1ea99bea224dd6266d",
+  "prompts": {},
+  "humans": {
+    "h_bc262c8ac47a2c": {
+      "author": "bitchenhui <13261281092@163.com>"
+    }
+  }
+}
