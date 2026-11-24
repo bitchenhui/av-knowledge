@@ -1,0 +1,18 @@
+kb/research-sources.json
+  h_bc262c8ac47a2c 145-151
+scripts/research_brief.py
+  h_bc262c8ac47a2c 86-90,96-101,103
+tests/test_research_brief.py
+  h_bc262c8ac47a2c 123-145
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "63e36368616da6352a1d8a41e65446b91812c0c9",
+  "prompts": {},
+  "humans": {
+    "h_bc262c8ac47a2c": {
+      "author": "bitchenhui <13261281092@163.com>"
+    }
+  }
+}
