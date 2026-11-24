@@ -1,0 +1,18 @@
+collections/README.md
+  h_bc262c8ac47a2c 45
+scripts/research_brief.py
+  h_bc262c8ac47a2c 91-101,119-121,135-138,258,265-268,291-292
+tests/test_research_brief.py
+  h_bc262c8ac47a2c 94-104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "07893d154b6b57a4313e4705d6ed8c37f8fc40a2",
+  "prompts": {},
+  "humans": {
+    "h_bc262c8ac47a2c": {
+      "author": "bitchenhui <13261281092@163.com>"
+    }
+  }
+}
