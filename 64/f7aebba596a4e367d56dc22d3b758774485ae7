@@ -1,0 +1,20 @@
+publishing/github.json
+  h_bc262c8ac47a2c 16,20,29-32
+queue/deep-read-rejections/2026-11-23/2408.03314v1.json
+  h_bc262c8ac47a2c 1-7
+scripts/deep_read.py
+  h_bc262c8ac47a2c 22,29,124-175,181,191,195,206-207,260,270,285-302,310,327-331,355-356
+tests/test_deep_read.py
+  h_bc262c8ac47a2c 2-3,10,36-66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "64f7aebba596a4e367d56dc22d3b758774485ae7",
+  "prompts": {},
+  "humans": {
+    "h_bc262c8ac47a2c": {
+      "author": "bitchenhui <13261281092@163.com>"
+    }
+  }
+}
