@@ -12,6 +12,7 @@ source:
 time:
   published: '2026-11-21'
   collected: '2026-11-25'
+  updated: '2026-11-29'
 entities:
 - ref: concept:HLS
   role: subject
@@ -50,6 +51,29 @@ summaries:
   abstract_zh: 针对 HDR 视频解码复杂度与能耗显著高于 SDR、而现有码率阶梯仍以 VMAF 等 SDR 指标优化的问题，该文提出联合码率、HDR 感知质量（HDRVMAF）与客户端处理能耗（含解码与上采样）的码率-质量-能耗凸包优化框架。实验在
     LIVE HDR 视频质量评估数据库的 12 段 4K HDR 序列上进行，每段评估 72 个表示。结果表明，传统 VMAF 优化的阶梯频繁选出一旦计入能耗即被支配的高分辨率编码；相比默认 HLS
     阶梯，所提方法在等 HDRVMAF 下最多节省 54.34% 码率，并在较高能耗权重下实现最高 43.10% 的客户端能耗降低。该框架可作为显式暴露并控制感知质量-能耗权衡的 HDR 码率阶梯构建基础。
+  deep_dive: docs/auto/2611.28817.md
+  research_brief:
+    method: 对每个 (分辨率 r, 目标码率 b) 候选表示（6×12=72 个/clip）联合测量码率、HDRVMAF 质量与客户端能耗（解码+上采样，CodeCarbon 读 Intel
+      RAPL），以标量效用 J=Q−αD·Etot 做逐码率的 Pareto/凸包分辨率选择，构建能耗感知 HDR 码率阶梯 [p.2][p.3]。
+    findings:
+    - 在 12 条 LIVE HDR 4K 序列、x265 v4.0 slower/10-bit/intra 1s、FFmpeg 软解+双三次上采样至 2160p 条件下，相对默认 Apple HLS
+      阶梯，αD=0 的 HDRVMAF 驱动阶梯在同等 HDRVMAF 下平均省码率 54.34%（BDRH −54.34%，BDRV −50.12%），但客户端能耗上升 27.15%（BDCE
+      +27.15%）[p.1][p.4]。
+    - 同为 αD=0 的逐码率质量最大化，VMAF 驱动的 DynResVMAF 阶梯 BDCE 达 +123.04%、BDRH 仅 −42.04%，即 SDR 指标驱动的选择在能耗维度被严重支配
+      [p.4]。
+    - αD=0.02 时 BDCE 翻转为 −10.30% 且 BDRH 仍 −47.60%；αD=0.32 时 BDCE 达 −43.10%（客户端能耗相对降低 43.10%）、BDRH 仍 −29.60%，分辨率选择移向
+      1080p/720p（条件同上，Intel i5-1135G7 软解平台）[p.4]。
+    - 客户端能耗随码率陡增而 HDRVMAF 饱和，多个 R-Q 域看似最优的高分辨率表示在引入解码能量后成为被支配点；内容依赖显著——高纹理/高运动的 CourtYard 需高分辨率保质量，低纹理的
+      NightStreet 低分辨率即可近等质量 [p.4]。
+    limitation: 能耗在单一 Intel i5-1135G7 的软件解码+双三次上采样管线上测得（排除显示与网络能耗），未涵盖硬件解码与学习型超分；αD 为全局常数而非随设备状态自适应，结论外推到硬解
+      SoC/移动平台需重新标定 [p.3][p.4]。
+    review_status: model_extracted
+    source_sha256: c48a5a54739ed899325fa0fe9409547558b74460e47e8b1fbe19c5cbfa2e9564
+    source_locations:
+    - https://arxiv.org/pdf/2611.28817v1#page=1
+    - https://arxiv.org/pdf/2611.28817v1#page=2
+    - https://arxiv.org/pdf/2611.28817v1#page=3
+    - https://arxiv.org/pdf/2611.28817v1#page=4
 assessment:
   relevance: high
   decision: summary_only
