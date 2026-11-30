@@ -1,10 +1,40 @@
-generated: '2026-11-29'
-count: 1103
+generated: '2026-11-30'
+count: 1107
 by_kind:
-  research: 602
+  research: 606
   release: 55
   standard: 446
 facts:
+- date: '2026-11-27'
+  entity: concept:VolumetricVideo
+  kind: research
+  fact: 用带软边的4D椭球体与“仅对关键处精确”的光栅化策略，实现体积视频实时精确渲染，MSE较此前方法平均降超10%。
+  evidence: paper:arxiv:2611.37956
+  url: https://arxiv.org/abs/2611.37956
+- date: '2026-11-27'
+  entity: concept:RSI
+  kind: research
+  fact: 提出门控RSI框架：LLM自适应训练程序，门控仅保留不劣于父策略的候选机器人策略。
+  evidence: paper:arxiv:2611.36868
+  url: https://arxiv.org/abs/2611.36868
+- date: '2026-11-27'
+  entity: concept:RSI
+  kind: research
+  fact: 用表征有效理论（RET）从LLM隐状态轨迹学习宏观态，对训练中演化的模型检测、定位并抑制奖励破解。
+  evidence: paper:arxiv:2611.37159
+  url: https://arxiv.org/abs/2611.37159
+- date: '2026-11-27'
+  entity: concept:RSI
+  kind: research
+  fact: 提出'改进对象×驱动机制'双轴分类法，以七个里程碑梳理可靠递归自我改进（RSI）研究路线的综述。
+  evidence: paper:arxiv:2611.37168
+  url: https://arxiv.org/abs/2611.37168
+- date: '2026-11-26'
+  entity: concept:RSI
+  kind: research
+  fact: TS-RSI以时序预测为RSI测试台，用手工平凡基线对照发现LLM自我改进的收益多可被无LLM结构选择匹敌
+  evidence: paper:arxiv:2611.36174
+  url: https://arxiv.org/abs/2611.36174
 - date: '2026-11-25'
   entity: concept:SelfImprovement
   kind: research
@@ -1241,12 +1271,6 @@ facts:
   fact: 以Lean证明助手为根基构建Causalean库与自我改进代理流程，实现因果推断理论研究的自动化生成与机器验证。
   evidence: paper:arxiv:2607.22511
   url: https://arxiv.org/abs/2607.22511
-- date: '2026-07-22'
-  entity: org:Via-LA
-  kind: research
-  fact: USPTO局长Squires将于10月在Via LA旗舰Bridge Summit发表主题演讲
-  evidence: industry_news:viala:uspto-director-squires-to-deliver-keynote-speech-at-via-lice
-  url: https://ipfray.com/uspto-director-squires-to-deliver-keynote-speech-at-via-licensing-alliances-marquee-bridge-summit-this-october/
 - date: '2026-07-21'
   entity: concept:SelfImprovement
   kind: research
@@ -1473,7 +1497,7 @@ facts:
 - date: '2026-06-25'
   entity: org:Via-LA
   kind: research
-  fact: WIPO通过与Via Licensing Alliance合作，扩展经专利池核验的标准必要专利数据。
+  fact: WIPO通过与Via LA合作，扩展其专利池核验的标准必要专利数据。
   evidence: industry_news:viala:wipo-expands-pool-verified-sep-data-with-via-licensing-allia
   url: https://ipfray.com/wipo-expands-pool-verified-sep-data-with-via-licensing-alliance-partnership/
 - date: '2026-06-23'

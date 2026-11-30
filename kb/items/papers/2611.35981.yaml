@@ -1,0 +1,50 @@
+id: paper:arxiv:2611.35981
+type: paper
+title: 'Stage by Stage: Coordinating Vision-Language-Action Policy and Code-as-Policy for Long-Horizon
+  Manipulation'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.35981v1
+  url: https://arxiv.org/abs/2611.35981
+  pdf_url: https://arxiv.org/pdf/2611.35981v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-26'
+  collected: '2026-11-30'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: compared_against
+claims:
+- statement: STAGE通过阶段划分（每阶段含固定指令与完成判据）在共享观测间隔上协调VLA策略与Code-as-Policy程序，在RoboCasa365和LIBERO-PRO上优于单一执行器与强智能体基线
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: STAGE在阶段内执行器交接时保留VLA上下文、在阶段切换时从当前观测重新初始化，以解决交接时执行上下文不一致问题
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: STAGE在不依赖目标任务预探索及所得记忆的情况下，性能与递归自我改进（RSI）方法相当
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出STAGE执行框架，以阶段划分与选择性上下文保留协调VLA策略与代码策略，长时程操作性能与RSI方法相当。
+  abstract_zh: 论文提出STAGE，一个基于全局-局部协调与选择性上下文保留的长时程操作执行框架：VLM规划器按观测到的任务进度划分阶段，每阶段由固定指令与完成判据定义，并可决定延续当前阶段、进入新阶段或启动恢复阶段。阶段内以动作步为共同观测间隔交替调度预训练VLA策略与Code-as-Policy程序。阶段内执行器交接时保留VLA上下文，阶段切换时从当前观测重新初始化。在RoboCasa365与LIBERO-PRO基准上，STAGE融合两类执行器的互补优势，优于单一执行器与强智能体基线，并在不依赖目标任务预探索及所得记忆的情况下达到与递归自我改进方法相当的性能。
+assessment:
+  relevance: low
+  decision: summary_only
+  reason: 论文主体是具身长时程机器人操作的执行框架（cs.RO），与音视频技术无直接关联，仅在实验对比中提及并匹配递归自我改进方法性能，作低相关初筛收录
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-11-30'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 逐阶段协同：面向长时程操作的视觉-语言-动作策略与代码策略协调框架（STAGE）
+relations:
+- type: same_topic
+  ref: paper:arxiv:2611.27689
+  note: 同为机器人操作领域的智能体研究，本文以非RSI执行框架达到与RSI相当性能，构成对照证据
+- type: same_topic
+  ref: paper:arxiv:2610.25114
+  note: 同在具身智能场景评估非自我改进路径与RSI的增益对比

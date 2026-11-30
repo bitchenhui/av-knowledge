@@ -1,0 +1,59 @@
+id: paper:arxiv:2611.37956
+type: paper
+title: '4EVER: Efficient and Exact Rendering for Volumetric Video with 4D Ellipsoids'
+domain: immersive_media
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.37956v1
+  url: https://arxiv.org/abs/2611.37956
+  pdf_url: https://arxiv.org/pdf/2611.37956v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-27'
+  collected: '2026-11-30'
+entities:
+- ref: concept:VolumetricVideo
+  role: subject
+- ref: concept:3DGS
+  role: builds_on
+claims:
+- statement: 在既有基准上，4EVER较此前方法将平均MSE降低超过10%，且在全帧与运动区域上均成立。
+  confidence: reported
+  metrics:
+  - name: MSE降低幅度
+    value: '>10%'
+    scope: 既有基准上相对此前工作（含4D Gaussians等）的平均值，全帧与运动区域口径
+  evidence: abstract（初筛，未读全文）
+- statement: 4EVER以时间切片为3D椭球体的4D椭球体表示场景，配合Epanechnikov软边与空间-时间抗锯齿消除投影与全局混合顺序两项光栅化近似。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 为兼顾实时性，光栅器仅对每像素最近基元（含重叠）精确积分，其余基元按tile深度顺序混合，并以正则化促使不透明度集中于最近基元。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 通过带速度的稠密初始化与每基元独立优化器时钟，短寿命基元不会在其观测间隔内淡出，从而捕捉快速运动。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 用带软边的4D椭球体与“仅对关键处精确”的光栅化策略，实现体积视频实时精确渲染，MSE较此前方法平均降超10%。
+  abstract_zh: 基于4D高斯的动态场景重建继承3DGS光栅化近似（投影代替光线积分、逐视角全局混合顺序），导致弹跳、锯齿与闪烁；EVER为静态场景去除了前两项近似，但依赖光线追踪且硬边基元难以表现火焰烟雾。4EVER以时间切片为3D椭球体的4D椭球体表示场景，赋予Epanechnikov软边与空间-时间抗锯齿；其光栅器对每像素最近的基元（含重叠）精确积分，其余按tile深度顺序混合，并以正则化将不透明度集中于最近基元。为捕捉快速运动，采用带速度的稠密初始化并为每个基元设独立优化器时钟。在既有基准上，全帧与运动区域的MSE较此前工作平均降低超过10%，并附移动端WebGL查看器，使精确渲染对体积视频具备实用性。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 体积视频动态场景渲染核心工作（4D椭球/3DGS系），属沉浸式媒体域，按基准仅收录摘要级别。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-11-30'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 4EVER：基于4D椭球体的体积视频高效精确渲染
+relations:
+- type: same_topic
+  ref: paper:arxiv:2409.13648
+  note: 同为面向移动端实时浏览的体积视频高斯类表示工作（V^3），4EVER亦提供移动端WebGL查看器
+- type: same_topic
+  ref: paper:arxiv:2608.30184
+  note: 同为基于时间维高斯/椭球表示的体积视频研究（ATGS）
+- type: same_topic
+  ref: paper:arxiv:2409.07759
+  note: 同为高斯泼溅体积视频表示与流式渲染方向（SwinGS）

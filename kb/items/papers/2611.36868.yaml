@@ -1,0 +1,65 @@
+id: paper:arxiv:2611.36868
+type: paper
+title: 'Gated Recursive Self-Improvement for Robot Policies: From Self-Practice to Program Adaptation'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.36868v1
+  url: https://arxiv.org/abs/2611.36868
+  pdf_url: https://arxiv.org/pdf/2611.36868v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-27'
+  collected: '2026-11-30'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: 固定可用的GRPO训练程序时，RSI使7B OpenVLA-OFT策略在12轮自我练习中持续提升，最终成功率高出发自冻结初始策略数据的同循环7.3~8.6分。
+  confidence: reported
+  metrics:
+  - name: 成功率提升
+    value: 7.3–8.6 分
+    scope: LIBERO-Goal/LIBERO-Spatial，12轮RSI后对比冻结初始策略数据循环，1,000个新采样放置评估
+  evidence: abstract（初筛，未读全文）
+- statement: 在全接受会退化策略的行为克隆程序下，门控使六轮后成功率高出无门控循环8.4~15.5分，程序自适应进一步抬升成功率。
+  confidence: reported
+  metrics:
+  - name: 成功率提升
+    value: 8.4–15.5 分
+    scope: LIBERO-Goal/LIBERO-Spatial，六轮后门控循环对比无门控循环
+  evidence: abstract（初筛，未读全文）
+- statement: 从相同程序出发，RSI六轮后在LIBERO-Goal上超过调优GRPO基线2.2分，所用GPU时约为该基线调优与训练总开销的一半。
+  confidence: reported
+  metrics:
+  - name: 成功率提升
+    value: 2.2 分
+    scope: LIBERO-Goal，六轮RSI后对比调优GRPO基线
+  - name: 计算开销
+    value: 约50% GPU时
+    scope: 相对调优并训练GRPO基线所耗GPU时
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出门控RSI框架：LLM自适应训练程序，门控仅保留不劣于父策略的候选机器人策略。
+  abstract_zh: 论文研究机器人策略如何仅凭模拟器成功反馈在多轮自我练习中持续改进而无需昂贵新演示。提出门控递归自我改进（RSI）框架：语言模型根据历史轮次记录自适应调整训练程序，门控机制仅当候选策略在每轮重抽的验证放置上不劣于父策略时才连同其程序一并保留。在LIBERO-Goal与LIBERO-Spatial上对7B
+    OpenVLA-OFT策略应用，并在每套1000个从未用于训练与选择的放置上评估成功率。固定可用GRPO程序时12轮后成功率高出发自冻结初始策略数据的同循环7.3~8.6分；在易致退化的行为克隆程序下，门控使六轮后成功率高8.4~15.5分且程序自适应进一步提升；六轮后还超过调优GRPO基线2.2分，仅用约一半GPU时。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 论文提出门控递归自我改进（RSI）框架并用LLM自适应训练程序来持续改进机器人策略，属自我改进AI领域工作，与音视频编码核心域无关，按基准仅初筛收录。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-11-30'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 面向机器人策略的门控递归自我改进：从自我练习到程序自适应
+relations:
+- type: same_topic
+  ref: paper:arxiv:2611.27689
+  note: 同为面向机器人操作的递归自我改进研究，均将RSI应用于具身策略
+- type: same_topic
+  ref: paper:arxiv:2310.02304
+  note: 同属递归自我改进方法族，均涉及训练程序层面的自我改写与迭代保留机制

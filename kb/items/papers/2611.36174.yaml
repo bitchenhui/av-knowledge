@@ -1,0 +1,80 @@
+id: paper:arxiv:2611.36174
+type: paper
+title: 'TS-RSI: Recursive Self-Improvement in Long-Term Time Series Forecasting'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.36174v1
+  url: https://arxiv.org/abs/2611.36174
+  pdf_url: https://arxiv.org/pdf/2611.36174v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-26'
+  collected: '2026-11-30'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: TS-RSI-Code在held-out PEMS数据集上相对CycleNet周期基线降低预测误差14-27%。
+  confidence: reported
+  metrics:
+  - name: 误差降低
+    value: 14-27%
+    scope: TS-RSI-Code vs CycleNet周期基线，held-out PEMS数据集
+  evidence: abstract（初筛，未读全文）
+- statement: 在其余held-out数据集上TS-RSI-Code相对基线最多损失1%。
+  confidence: reported
+  metrics:
+  - name: 误差代价
+    value: ≤1%
+    scope: TS-RSI-Code vs 基线，其余held-out数据集
+  evidence: abstract（初筛，未读全文）
+- statement: PEMS上的收益本质是周周期：验证集上直接选择日/周周期无需LLM即可至少打平，程序迭代仅带来至多0.8%的中位数提升，且验证集会夸大RSI收益。
+  confidence: reported
+  metrics:
+  - name: 程序迭代中位数提升
+    value: ≤0.8%
+    scope: LLM程序迭代 vs 初始程序
+  evidence: abstract（初筛，未读全文）
+- statement: TS-RSI-Struct从一天周期先验出发，用三个LLM在三次评估内找到周周期，胜随机搜索4-7%且与平凡竞争者打平，总成本0.24 CNY。
+  confidence: reported
+  metrics:
+  - name: 胜随机搜索
+    value: 4-7%
+    scope: TS-RSI-Struct，三个LLM，从一天先验出发
+  - name: 评估次数
+    value: ≤3次
+    scope: 达到周周期所需评估次数
+  - name: 成本
+    value: 0.24 CNY
+    scope: TS-RSI-Struct整轮LLM调用成本
+  evidence: abstract（初筛，未读全文）
+- statement: 当先验在两个结构选择上出错时，TS-RSI-Struct的自我改进循环会落后于随机搜索，暴露RSI对先验质量的敏感性。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: TS-RSI以时序预测为RSI测试台，用手工平凡基线对照发现LLM自我改进的收益多可被无LLM结构选择匹敌
+  abstract_zh: 论文提出TS-RSI，一个预注册的长期时间序列预测RSI测试台，每个LLM自我改进循环都配有一个手工编码同构结构的平凡竞争者。TS-RSI-Code用每个数据集一份LLM生成程序作为特征生成器，对闭式CycleNet式学习器做岭回归修正：在held-out
+    PEMS数据集上相对CycleNet周期基线降低误差14-27%，但在其余held-out数据集上代价最高1%，且PEMS上的收益本质是周周期——验证集上直接选择日/周周期不用LLM也能至少打平，程序迭代中位数提升至多0.8%，验证集还会夸大收益。TS-RSI-Struct让LLM从验证反馈中搜索周期长度：从一天先验出发，三个LLM在三次评估内找到周周期，以0.24元成本胜随机搜索4-7%，但当先验在两个结构选择上出错时会落后于随机搜索。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: LLM递归自我改进在时间序列预测上的预注册测试台，属自我改进AI追踪域但与音视频核心域无关。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-11-30'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: TS-RSI：长期时间序列预测中的递归自我改进
+relations:
+- type: same_topic
+  ref: paper:arxiv:2607.25886
+  note: 同为RSI基准/测试台类工作，TS-RSI以负结果对照检验RSI真实收益
+- type: same_topic
+  ref: paper:arxiv:2310.02304
+  note: 同属利用验证反馈递归自我改进代码生成的研究线

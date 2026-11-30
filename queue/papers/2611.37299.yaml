@@ -1,0 +1,46 @@
+id: paper:arxiv:2611.37299
+status: reviewed
+score: 3
+track: quality_assessment
+matched:
+- ref: concept:LLM
+  count: 2
+  weight: 1
+- ref: concept:IQA
+  count: 1
+  weight: 1
+- ref: concept:TrainingFree
+  count: 1
+  weight: 1
+meta:
+  title: Multi-Resolution Parallel Scaling for Video Question Answering at TREC 2026
+  authors:
+  - Andreas Goulas
+  - Ioannis Patras
+  - Vasileios Mezaris
+  published: '2026-11-27'
+  updated: '2026-11-27'
+  categories:
+  - cs.CV
+  abstract: Parallel inference-time scaling refers to a group of large language model (LLM) scaling techniques
+    that increase inference-time compute via multiple parallel generations. In this paper, we present
+    a novel parallel scaling approach for Video LLMs with reasoning, developed for the CERTH-ITI participation
+    in the TREC 2026 Video Question Answering (VQA) track. We address both multiple-choice (MC) and open-ended
+    answer generation (AG) video QA tasks, which require spatio-temporal reasoning and audio-visual understanding.
+    In contrast to prior work that uses a fixed spatio-temporal resolution across all parallel generation
+    streams, our proposed approach observes the input video under varying spatio-temporal resolutions
+    to capture complementary aspects of the input signal. Information is shared between the $P$ parallel
+    streams by averaging the logits at each decoding step. Motivated by self-consistency decoding, we
+    perform up to $D$ sequential generation attempts, each conditioned on $P$ jointly processed streams,
+    and rank the accepted answers by frequency. For the AG task, we perform training-free adaptation via
+    few-shot prompting by independently sampling examples for each stream and generation attempt, further
+    increasing the diversity of the parallel generations. We report and analyze the results of 4 AG and
+    5 MC runs submitted to TREC 2026, observing performance gains for the main two-stream parallel configurations
+    over the single-stream Chain-of-Thought baselines. Finally, we report approximate run durations and
+    recorded generation times per submitted answer, observing a modest latency impact when scaling to
+    $P=2$ parallel generations.
+  url: https://arxiv.org/abs/2611.37299
+  pdf_url: https://arxiv.org/pdf/2611.37299v1
+  version: v1
+fetched: '2026-11-30'
+llm_decision: summary_only

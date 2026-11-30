@@ -1,0 +1,45 @@
+id: paper:arxiv:2611.36731
+status: skipped_by_llm
+score: 2
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+- ref: concept:TrainingFree
+  count: 1
+  weight: 1
+meta:
+  title: 'W$^3$Gaze VQA: Do Vision Large Language Models Know Who Looks at What, and When?'
+  authors:
+  - Shayan Nasiriboukani
+  - Mohammadreza Taheriboukani
+  - Wish Suharitdamrong
+  - Semco Jahanbin
+  - Sara Atito
+  - Muhammad Awais
+  published: '2026-11-26'
+  updated: '2026-11-26'
+  categories:
+  - cs.CV
+  abstract: Social gaze understanding goes beyond the prediction of gaze direction. It requires knowing
+    who is looking at what and how shared attention changes among people over time. Vision Large Language
+    Models (VLLMs) can answer such questions. However, current gaze benchmarks do not test their capability
+    since they mainly concentrate on gaze localisation in static images or use automatically annotated
+    datasets, while overlooking the temporal nature of attention changes. In this work, we introduce W$^3$Gaze
+    VQA, the first manually annotated video benchmark for social and temporal gaze reasoning, asking who
+    looks at what and when. The dataset consists of 381 video clips, with around 7K manually annotated
+    key frames that yield around 640K frame-level QA pairs across nine question types with around 16K
+    video-level temporal questions. All appearance, gaze, and social attention annotations were created
+    and verified by human annotators. We also provide ground truth corrections for the gaze annotations
+    of 50 ChildPlay videos. Finally, we introduce a training-free gaze tracking agent that needs 85% fewer
+    estimator calls than estimating gaze in every frame. Across 16 VLLMs, the strongest model answers
+    only 41% of the questions correctly, and average accuracy falls from 32% on frame-level questions
+    to 21% on temporal questions, showing that following gaze attention through time remains an open challenge.
+    The code is publicly available at https://github.com/shayan137/GazeVQA.
+  url: https://arxiv.org/abs/2611.36731
+  pdf_url: https://arxiv.org/pdf/2611.36731v1
+  version: v1
+fetched: '2026-11-30'
+llm_decision: skip
+llm_reason: 该文是面向社会性注视推理的视觉问答（VQA=视觉问答而非视频质量评估）基准，属通用视觉理解研究，与音视频编码/传输/质量评估技术域无关，故剔除。

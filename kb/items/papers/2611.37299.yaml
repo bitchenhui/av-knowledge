@@ -1,0 +1,73 @@
+id: paper:arxiv:2611.37299
+type: paper
+title: Multi-Resolution Parallel Scaling for Video Question Answering at TREC 2026
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.37299v1
+  url: https://arxiv.org/abs/2611.37299
+  pdf_url: https://arxiv.org/pdf/2611.37299v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-27'
+  collected: '2026-11-30'
+entities:
+- ref: concept:LLM
+  role: subject
+- ref: concept:TrainingFree
+  role: uses
+claims:
+- statement: 主要两路并行配置在性能上优于单流思维链（CoT）基线
+  confidence: reported
+  metrics:
+  - name: 并行流数 P
+    value: '2'
+    scope: 主要提交配置，对比单流CoT基线
+  evidence: abstract（初筛，未读全文）
+- statement: 扩展到 P=2 并行生成仅带来较小的延迟影响
+  confidence: reported
+  metrics:
+  - name: 延迟影响
+    value: modest
+    scope: P=2 相对单流生成的近似运行时长/每答案生成时间
+  evidence: abstract（初筛，未读全文）
+- statement: 共向 TREC 2026 VQA 赛道提交并分析了 4 个开放生成（AG）与 5 个多选（MC）运行
+  confidence: reported
+  metrics:
+  - name: 提交运行数
+    value: 4 AG + 5 MC
+    scope: TREC 2026 VQA 赛道两任务
+  evidence: abstract（初筛，未读全文）
+- statement: P 路并行流以不同时空分辨率观测输入视频，并在每个解码步对 logits 取平均实现流间信息共享；最多 D 次顺序生成尝试后按答案频率排序（自一致性式）
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出多分辨率并行推理扩展方法：多路视频LLM流以不同时空分辨率观测并平均logits，在TREC 2026视频问答上优于单流CoT基线。
+  abstract_zh: 论文为 CERTH-ITI 参与 TREC 2026 视频问答（VQA）赛道提出了一种带推理能力的视频 LLM 并行推理时扩展方法，覆盖多选题（MC）与开放式答案生成（AG）两类任务。与以往在所有并行流中使用固定时空分辨率不同，该方法让
+    P 路并行流以不同时空分辨率观测输入视频以捕捉互补信息，并在每个解码步对 logits 取平均实现流间信息共享。受自一致性解码启发，方法最多进行 D 次顺序生成尝试并按答案频率对接受结果排序；AG
+    任务通过少样本提示实现免训练适配，且每路流与每次尝试独立采样示例以增加生成多样性。作者报告并分析了向 TREC 2026 提交的 4 个 AG 与 5 个 MC 运行结果，主要两路并行配置相对单流思维链基线取得性能提升，且扩展到
+    P=2 时仅带来较小的延迟开销。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 属视频LLM推理时并行扩展/测试时计算（自一致性）方向而非核心编码域，与音视频技术相关性中等，按非核心域仅给摘要级收录。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-11-30'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: TREC 2026 视频问答的多分辨率并行推理扩展
+relations:
+- type: same_topic
+  ref: paper:arxiv:2412.14352
+  note: 同属 LLM 推理时（inference-time）扩展/自改进主题，本文是其视频LLM场景的并行扩展实例
+- type: same_topic
+  ref: paper:arxiv:2611.19933
+  note: 同为免训练（training-free）的视频问答方法
+- type: same_topic
+  ref: paper:arxiv:2611.34545
+  note: 同属视频问答（Video QA）任务的多证据推理研究
+- type: same_topic
+  ref: paper:arxiv:2609.25510
+  note: 同为测试时扩展/重复采样类方法，本文采用自一致性式多轮生成尝试

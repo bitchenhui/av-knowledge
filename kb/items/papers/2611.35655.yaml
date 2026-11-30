@@ -1,0 +1,70 @@
+id: paper:arxiv:2611.35655
+type: paper
+title: 'EvoScore: LLM-Guided Evolutionary Program Search for Online Two-Dimensional Strip-Packing Heuristics'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.35655v1
+  url: https://arxiv.org/abs/2611.35655
+  pdf_url: https://arxiv.org/pdf/2611.35655v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-26'
+  collected: '2026-11-30'
+entities:
+- ref: concept:FunSearch
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: EvoScore在72个合成类、共7200个配对测试episode上取得0.8472的平均利用率，超过11个经典基线与标准FunSearch基线（0.8433）。
+  confidence: reported
+  metrics:
+  - name: 平均利用率
+    value: '0.8472'
+    scope: 72个合成类/7200配对测试episode
+  - name: FunSearch基线平均利用率
+    value: '0.8433'
+    scope: 同一合成类基准
+  evidence: abstract（初筛，未读全文）
+- statement: 在与最强类别专属竞争对手的对比中，EvoScore在72个类中的60个类上胜出。
+  confidence: reported
+  metrics:
+  - name: 类级胜场
+    value: 60/72
+    scope: 对比最强类别专属竞争者
+  evidence: abstract（初筛，未读全文）
+- statement: 在真实物流数据上，基于拟合分布摘要进化与直接基于原始物品流进化在长episode上性能差距在一个百分点以内，可实现隐私保护的启发式合成。
+  confidence: reported
+  metrics:
+  - name: 性能差距
+    value: ≤1个百分点
+    scope: 长episode、拟合分布摘要 vs 原始物品流进化
+  evidence: abstract（初筛，未读全文）
+- statement: EvoScore在FunSearch基础上增加经典热启动、低成本LLM动态切换、分布摘要条件化提示与保留验证下限四项扩展；进化出的启发式通常保留种子目标并附加紧凑可解释的平局打破项。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 基于FunSearch的LLM引导进化程序搜索，为在线二维条带装箱自动合成可解释打分启发式，利用率超FunSearch基线。
+  abstract_zh: 该工作面向在线二维矩形条带装箱（2D-OSPP），提出LLM引导的进化程序搜索框架EvoScore，将MaxRects角点候选生成与打分函数解耦，进化出的打分函数可访问完整候选集进行归一化与排序。相比FunSearch新增四项扩展：五种子启发式经典热启动、停滞或输出畸形时在低成本LLM间动态切换、结合物品分布摘要的上下文条件化提示、以及仅在未经验证episode上击败最佳种子才部署的验证下限。在72个合成类（7200个配对测试episode）上，EvoScore平均利用率达0.8472，超过11个经典基线与标准FunSearch（0.8433），并在72类中的60类击败最强类别专属对手。在真实物流数据上，用拟合分布摘要进化与直接用原始物品流进化在长episode上差距不足一个百分点，支持隐私保护式启发式合成。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 属FunSearch系LLM引导进化程序搜索的自我改进主线，但应用对象为装箱启发式，与音视频技术无直接关联，仅作跟踪。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-11-30'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: EvoScore：LLM引导的进化程序搜索用于在线二维条带装箱启发式
+relations:
+- type: same_topic
+  ref: paper:arxiv:2401.02051
+  note: 同属LLM驱动的自动启发式设计方向，本工作明确以FunSearch为基础框架扩展
+- type: same_topic
+  ref: paper:arxiv:2406.04824
+  note: 同为基于FunSearch的方法扩展（FunBO用于贝叶斯优化采集函数，本工作用于装箱打分启发式）
+- type: same_topic
+  ref: paper:arxiv:2412.14995
+  note: 同属LLM进化搜索自动设计启发式（HSEvo），均在经典组合优化问题上验证

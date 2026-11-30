@@ -1,0 +1,61 @@
+id: paper:arxiv:2611.36868
+status: reviewed
+score: 2
+track: self_improvement
+matched:
+- ref: concept:RSI
+  count: 3
+  weight: 1
+- ref: concept:SelfImprovement
+  count: 2
+  weight: 1
+meta:
+  title: 'Gated Recursive Self-Improvement for Robot Policies: From Self-Practice to Program Adaptation'
+  authors:
+  - Zeyu Wang
+  - Xian Wang
+  - Yuxuan Li
+  - Pengbin Feng
+  - Yuhang Yao
+  - Shangding Gu
+  - Hongshan Lin
+  - Dangen She
+  - Junjie Wu
+  - Donghan Li
+  - Yuyi Zhi
+  - He Dong
+  - Hao Li
+  - Hongjian Zhang
+  - Zongyi Li
+  - Hanxin Chen
+  - Sitan Liu
+  - Guogeng Li
+  - Yujia Zhang
+  - Tianyu Shi
+  published: '2026-11-27'
+  updated: '2026-11-27'
+  categories:
+  - cs.RO
+  - cs.LG
+  abstract: We study how a robot policy can keep improving over many rounds of practice with simulator
+    success feedback, without costly new demonstrations. Existing self-training methods can improve policies
+    from such feedback, but repeated practice alone does not guarantee continued progress. Each retained
+    policy generates the next round's experience, while the training program determines how that experience
+    is used; poor updates and ineffective programs can therefore hinder subsequent learning. We present
+    a gated recursive self-improvement (RSI) framework for robot policies, in which a language model adapts
+    the training program from the records of past rounds and a gate retains a candidate policy with its
+    program only if it matches or beats its parent on the same validation placements, redrawn each round.
+    We apply RSI to a 7B OpenVLA-OFT policy on LIBERO-Goal and LIBERO-Spatial, measuring success on 1,000
+    newly sampled placements per suite that training and selection never use. With a working GRPO program
+    kept fixed, RSI raises success over twelve rounds and ends 7.3 to 8.6 points above the same loop with
+    data from the frozen initial policy. With a behaviour-cloning program that degrades the policy when
+    every update is accepted, the gate keeps success 8.4 to 15.5 points above the ungated loop after six
+    rounds, and program adaptation raises success further. Starting from the same program, RSI also exceeds
+    a tuned GRPO baseline on LIBERO-Goal by 2.2 points after six rounds, using about half the GPU-hours
+    spent tuning and training that baseline. These results suggest judging self-training both by the policy
+    it retains and by whether its training program can still produce useful updates.
+  url: https://arxiv.org/abs/2611.36868
+  pdf_url: https://arxiv.org/pdf/2611.36868v1
+  version: v1
+fetched: '2026-11-30'
+llm_decision: summary_only

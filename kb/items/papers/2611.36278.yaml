@@ -1,0 +1,62 @@
+id: paper:arxiv:2611.36278
+type: paper
+title: 'FocusEarth: Where to Look and What to Preserve for Ultra-High-Resolution Remote Sensing VQA'
+domain: video_image_coding
+research_lines:
+- generative_compression
+- inr_representation
+source:
+  channel: arxiv
+  external_id: 2611.36278v1
+  url: https://arxiv.org/abs/2611.36278
+  pdf_url: https://arxiv.org/pdf/2611.36278v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-26'
+  collected: '2026-11-30'
+entities:
+- ref: concept:FeatureGrid
+  role: subject
+- ref: concept:TrainingFree
+  role: uses
+claims:
+- statement: FocusEarth在四个超高分辨率遥感VQA基准中的三个上总体准确率排名第一。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 在MME-RealWorld-RS基准上，FocusEarth相对Qwen3-VL-8B直接推理提升准确率13.80个百分点，同时视觉token数量削减54.0%、回答阶段时延降低49.0%。
+  confidence: reported
+  metrics:
+  - name: 准确率提升
+    value: 13.80个百分点
+    scope: MME-RealWorld-RS，对比Qwen3-VL-8B直接推理
+  - name: 视觉token削减
+    value: 54.0%
+    scope: MME-RealWorld-RS，编码视觉表示
+  - name: 回答阶段时延降低
+    value: 49.0%
+    scope: 回答阶段，区域打分与选择已离线预计算
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 免训练框架协同区域选择与特征网格证据保留，用更少视觉token在UHR遥感VQA上提升准确率。
+  abstract_zh: 针对超高分辨率遥感视觉问答在有限视觉token预算下兼顾局部细节与全局上下文的难题，提出免训练框架FocusEarth。方法从问题中抽取实体与上下文描述，用多个冻结图文编码器对候选源区域的全图及局部视图打分，经标准化与熵匹配后融合，在固定区域预算内决定'看向哪里'。被选源区域映射到缩放后全场景图像的编码特征网格上，对应特征逐一保留、其余特征空间聚合，形成紧凑且空间对齐的表示，解决'保留什么'。在四个UHR
+    RS-VQA基准中三个基准总体准确率排名第一；在MME-RealWorld-RS上较Qwen3-VL-8B直接推理提升13.80个百分点，视觉token减少54.0%，回答阶段时延降低49.0%。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 面向超高分辨率遥感VQA的免训练视觉token压缩与编码特征保留，属机器感知侧的图像表示效率工作，非核心编解码，初筛即可。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-11-30'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: FocusEarth：超高分辨率遥感视觉问答中看向何处与保留什么
+relations:
+- type: same_topic
+  ref: paper:arxiv:2605.11803
+  note: 同为面向视觉大模型的视觉token压缩主题：OTT-Vid做视频LLM时序token压缩，FocusEarth做UHR图像token压缩
+- type: same_topic
+  ref: paper:arxiv:2611.19933
+  note: 同为免训练（training-free）的视觉问答增强框架
+- type: same_topic
+  ref: paper:arxiv:2608.06959
+  note: 同涉及遥感影像的高效VLM处理（地球观测中的带宽高效视觉理解）

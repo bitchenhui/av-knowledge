@@ -1,0 +1,76 @@
+id: paper:arxiv:2611.37168
+type: paper
+title: 'What Improves, Who Drives It: A Roadmap Towards Reliable Recursive Self-Improvement'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.37168v1
+  url: https://arxiv.org/abs/2611.37168
+  pdf_url: https://arxiv.org/pdf/2611.37168v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-27'
+  collected: '2026-11-30'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: 智能体能力的持续提升并不必然转化为'生成后续改进'的能力增强；可靠RSI须将改进延伸至负责产生后续改进的机制本身。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 不当的进化目标与反馈来源可能导致无效修改、能力退化与误差累积。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 提出'What Improves × Who Drives Improve'双轴分类法，从进化目标与驱动机制两个互补视角系统刻画智能体演化。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 将现有研究组织为七个相互关联的里程碑：输出精炼、基座模型训练、智能体harness演化、环境合成、反馈自动化、智能体-环境共进化与递归自我改进。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出'改进对象×驱动机制'双轴分类法，以七个里程碑梳理可靠递归自我改进（RSI）研究路线的综述。
+  abstract_zh: 该综述针对实现可靠RSI的两大挑战：如何选择合适的进化组件、如何获取有效反馈信号以指导演化更新。作者提出'What Improves'与'Who Drives Improve'双轴分类法，从进化目标与驱动机制两个互补视角刻画智能体演化。基于该分类，将现有研究组织为七个相互关联的里程碑：输出精炼、基座模型训练、智能体harness演化、环境合成、反馈自动化、智能体-环境共进化以及递归自我改进。核心论点是智能体能力的持续提升并不必然转化为'生成进一步改进'的能力增强，不当的进化目标与反馈来源会导致无效修改、能力退化与误差累积；综述还系统回顾了代表性基准、实际应用与面向可靠RSI的研究机会。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: LLM智能体可靠递归自我改进（RSI）的路线图综述，属自我改进AI域而非核心编码域，按基准收录为摘要级。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-11-30'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 改进什么、由谁驱动：通往可靠递归自我改进的路线图
+relations:
+- type: same_topic
+  ref: paper:arxiv:2412.14352
+  note: 同为LLM自我改进综述，但该文聚焦推理时自我改进，本综述覆盖从输出精炼到完整RSI的更全面路线。
+- type: same_topic
+  ref: paper:arxiv:2410.04444
+  note: Gödel Agent自指涉RSI智能体框架，属本综述'递归自我改进'里程碑的代表性工作。
+- type: same_topic
+  ref: paper:arxiv:2310.02304
+  note: STOP递归自我改进代码生成，属本综述里程碑体系中的经典代表工作。
+- type: same_topic
+  ref: paper:arxiv:2506.13131
+  note: AlphaEvolve为进化式编码智能体，属本综述所述驱动机制（LLM进化搜索）方向的代表工作。
+- type: same_topic
+  ref: paper:arxiv:2604.21725
+  note: AEL开放环境中进化agent harness，直接对应本综述'harness演化'里程碑。
+- type: same_topic
+  ref: paper:arxiv:2504.21024
+  note: WebEvolver智能体与世界模型共进化，对应本综述'智能体-环境共进化'里程碑。
+- type: same_topic
+  ref: paper:arxiv:2508.05004
+  note: R-Zero从零数据自进化推理LLM，对应本综述'环境合成'里程碑。
+- type: same_topic
+  ref: paper:arxiv:2611.10787
+  note: Trustworthy RSI以统计保证研究可靠递归自我改进，与本综述'可靠RSI'目标同题。
+- type: same_topic
+  ref: paper:arxiv:2611.36868
+  note: 机器人策略的门控RSI，同属递归自我改进研究线。
+- type: same_topic
+  ref: paper:arxiv:2611.37159
+  note: 针对递归改进AI的奖励劫持监测，与本综述关注的可靠RSI风险（误差累积、能力退化）互补。

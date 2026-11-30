@@ -1068,3 +1068,28 @@ paper:arxiv:2611.33839:
   basis: 相对最强基线的平均码率
   statistic: 平均
   value: 22.0
+paper:arxiv:2611.36278:
+- dataset: MME-RealWorld-RS
+  anchor: Qwen3-VL-8B直接推理
+  metric: 准确率提升
+  unit: '%'
+  setup: ''
+  basis: ''
+  statistic: ''
+  value: 13.8
+- dataset: MME-RealWorld-RS
+  anchor: Qwen3-VL-8B直接推理
+  metric: 视觉token削减
+  unit: '%'
+  setup: ''
+  basis: ''
+  statistic: ''
+  value: 54.0
+- dataset: MME-RealWorld-RS
+  anchor: Qwen3-VL-8B直接推理
+  metric: 回答阶段时延降低
+  unit: '%'
+  setup: 区域打分与选择已离线预计算
+  basis: ''
+  statistic: ''
+  value: 49.0

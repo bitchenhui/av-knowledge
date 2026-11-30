@@ -1,0 +1,69 @@
+id: paper:arxiv:2611.36766
+type: paper
+title: 'Beyond Majority Vote: Judge-Guided Test-Time Reinforcement Learning for Vision-Language Models'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.36766v1
+  url: https://arxiv.org/abs/2611.36766
+  pdf_url: https://arxiv.org/pdf/2611.36766v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-27'
+  collected: '2026-11-30'
+entities:
+- ref: dataset:ImageNet
+  role: subject
+claims:
+- statement: 以源域训练的 LoRA 判别器作为测试时 RL 奖励，在全部六个识别分布偏移和八个 VQA 基准上均优于多数投票一致性奖励，且在从未见过的基准上也保持领先。
+  confidence: reported
+  metrics:
+  - name: 识别精度平均提升
+    value: '+17.4'
+    scope: judge 奖励 vs 一致性奖励，Qwen2.5-VL-7B，六项识别分布偏移平均
+  - name: 识别精度平均提升
+    value: '+15.6'
+    scope: judge 奖励 vs 一致性奖励，InternVL3.5-8B，六项识别分布偏移平均
+  - name: VQA 平均提升
+    value: '+9.8'
+    scope: Qwen2.5-VL-7B，八项 VQA 基准平均
+  - name: VQA 平均提升
+    value: '+8.2'
+    scope: InternVL3.5-8B，八项 VQA 基准平均
+  evidence: abstract（初筛，未读全文）
+- statement: 多数投票一致性奖励在开放式识别上反而损害性能：六个 ImageNet/DomainNet 分布偏移中，Qwen2.5-VL-7B 在五个偏移、InternVL3.5-8B 在全部六个偏移上低于未适配基线。
+  confidence: reported
+  metrics:
+  - name: 性能下降的分布偏移数
+    value: 5/6
+    scope: 开放式识别精度低于未适配模型，Qwen2.5-VL-7B
+  - name: 性能下降的分布偏移数
+    value: 6/6
+    scope: 开放式识别精度低于未适配模型，InternVL3.5-8B
+  evidence: abstract（初筛，未读全文）
+- statement: 仅在标注源数据上训练一次的判别器（即使不做测试时 RL）在所有识别偏移与 VQA 基准上的答案选择均优于多数投票，且适配后的模型推理阶段无需判别器。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 用源域训练的 LoRA 判别器替代多数投票作测试时 RL 奖励，大幅提升 VLM 在分布偏移下的识别与 VQA 性能。
+  abstract_zh: 论文指出测试时强化学习常用的多数投票一致性奖励在开放式问答上会强化高频错误：模型本可采样到的正确答案可能输给频繁的错误答案而被反向强化。作者改用冻结 VLM 上的 LoRA
+    判别器对每个候选答案打分，并与采样频率结合作为 RL 奖励；该判别器仅需在有标注源数据上训练一次，适配后的模型推理时无需判别器。在 ImageNet 与 DomainNet 的六个分布偏移及八个
+    VQA 基准上，判别器奖励较一致性奖励平均提升识别 17.4/15.6 分、VQA 9.8/8.2 分（Qwen2.5-VL-7B / InternVL3.5-8B），且对未见过基准同样有效。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 属视觉语言模型测试时强化学习自改进（judge 驱动奖励替代多数投票），与音视频编码链路无关，按非核心域仅收摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-11-30'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 超越多数投票：判别器引导的视觉语言模型测试时强化学习
+relations:
+- type: same_topic
+  ref: paper:arxiv:2505.19475
+  note: 同为验证器/判别器驱动的测试时自改进：本文用学习型 judge 替代一致性投票作为测试时 RL 奖励
+- type: same_topic
+  ref: paper:arxiv:2611.00053
+  note: 同属视觉语言模型测试时自改进（test-time self-improvement for VLM）方向
