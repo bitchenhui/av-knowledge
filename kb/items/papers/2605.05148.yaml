@@ -1,0 +1,114 @@
+id: paper:arxiv:2605.05148
+type: paper
+title: What Matters in Practical Learned Image Compression
+title_zh: PICO：面向实际部署的学习式图像编码
+domain: video_image_coding
+research_lines:
+- learned_codec
+- systems_deployment
+source:
+  channel: arxiv
+  external_id: 2605.05148v1
+  url: https://arxiv.org/abs/2605.05148
+  pdf_url: https://arxiv.org/pdf/2605.05148v1
+  venue: CVPR 2026（Spotlight）
+  code_url: https://github.com/apple-aiml-research/ml-pico
+  paper_home: https://machinelearning.apple.com/research/compression
+time:
+  published: '2026-05-06'
+  collected: '2026-12-01'
+  updated: '2026-12-01'
+entities:
+- ref: concept:EntropyModel
+  role: subject
+- ref: metric:LPIPS
+  role: measured_by
+- ref: metric:BD-Rate
+  role: measured_by
+- ref: metric:PSNR
+  role: measured_by
+- ref: impl:VTM
+  role: compared_against
+claims:
+- id: learned-quantization
+  statement: 可学习的主潜变量量化步长为逐元素参数。使用固定步长的消融对照比最终模型多用 8.16% 码率，指标为 CMMD-CLIP BD-rate。
+  confidence: reported
+  evidence: §5，表 1；机制见 §4
+  evidence_url: https://arxiv.org/pdf/2605.05148v1#page=7
+  metrics:
+  - value: 8.16
+    scope: CLIC 2020 test，CMMD-CLIP，禁用可学习步长相对最终 PICO，按表注降低训练学习率
+    ref: metric:BD-Rate
+    unit: '%'
+- id: haar-resampling
+  statement: 固定二维 Haar 与 1×1 通道映射卷积融合。表 1 中，采用像素重排或步幅为 2 的卷积/反卷积，分别比最终 Haar 方案多用 19.51% 和 8.90% 码率。
+  confidence: reported
+  evidence: 表 1；融合原理见 §4 和附录 H
+  evidence_url: https://arxiv.org/pdf/2605.05148v1#page=7
+  metrics:
+  - value: 19.51
+    scope: CLIC 2020 test，CMMD-CLIP，像素重排相对最终模型
+    ref: metric:BD-Rate
+    unit: '%'
+  - value: 8.9
+    scope: CLIC 2020 test，CMMD-CLIP，步幅为 2 的卷积/反卷积相对最终模型，按表注降低训练学习率
+    ref: metric:BD-Rate
+    unit: '%'
+- id: mobile-runtime
+  statement: 作者报告在 iPhone 17 Pro Max 上处理 12 MP 图像的端到端时间最低约为编码 230 ms、解码 150 ms。
+  confidence: reported
+  evidence: 引言和图 1
+  evidence_url: https://arxiv.org/pdf/2605.05148v1#page=2
+  metrics:
+  - value: 230
+    scope: iPhone 17 Pro Max，12 MP，论文报告的低至值
+    name: 编码耗时
+    unit: ms
+  - value: 150
+    scope: iPhone 17 Pro Max，12 MP，论文报告的低至值
+    name: 解码耗时
+    unit: ms
+- id: model-size
+  statement: 论文报告选定编码器和解码器分别为 15.2M 和 9.6M 参数，模型文件分别为 30.4 MB 和 19.4 MB。
+  confidence: reported
+  evidence: §4 末尾，架构搜索结果
+  evidence_url: https://arxiv.org/pdf/2605.05148v1#page=7
+  metrics:
+  - value: 15.2/9.6
+    scope: 选定架构的编码器/解码器
+    name: 参数量
+    unit: M
+  - value: 30.4/19.4
+    scope: 选定架构的编码端/解码端模型文件
+    name: 模型大小
+    unit: MB
+summaries:
+  one_liner_zh: PICO 以感知率失真、端侧真实延迟与跨设备实用性为目标，结合 Haar 重采样、逐元素量化步长和一次性尺度预测。
+  abstract_zh: 主潜变量概率模型同时预测均值、尺度和逐元素量化步长。低开销上下文路径用于一次性输出尺度，均值和量化步长仍可在加速器上迭代预测。采样变换将固定 Haar 与通道映射折叠，编码器和解码器另以同一个质量级别控制
+    [p.5]。
+  deep_dive: docs/auto/2605.05148.md
+  research_brief:
+    method: 主潜变量概率模型同时预测均值、尺度和逐元素量化步长。低开销上下文路径用于一次性输出尺度，均值和量化步长仍可在加速器上迭代预测。采样变换将固定 Haar 与通道映射折叠，编码器和解码器另以同一个质量级别控制
+      [p.5]。
+    findings:
+    - 可学习的主潜变量量化步长为逐元素参数。使用固定步长的消融对照比最终模型多用 8.16% 码率，指标为 CMMD-CLIP BD-rate。 [p.7]
+    - 固定二维 Haar 与 1×1 通道映射卷积融合。表 1 中，采用像素重排或步幅为 2 的卷积/反卷积，分别比最终 Haar 方案多用 19.51% 和 8.90% 码率。 [p.7]
+    - 作者报告在 iPhone 17 Pro Max 上处理 12 MP 图像的端到端时间最低约为编码 230 ms、解码 150 ms。 [p.2]
+    - 论文报告选定编码器和解码器分别为 15.2M 和 9.6M 参数，模型文件分别为 30.4 MB 和 19.4 MB。 [p.7]
+    limitation: 表 1 是 CLIC 2020 上的感知指标 CMMD-CLIP BD-rate 消融，包含学习率调整的条目带星号。主文还报告主观评分的感知口径，整图 RGB PSNR 需另行对照。端侧时间依赖设备、算子、精度和实现
+      [p.2][p.7]。
+    review_status: source_checked
+    source_locations:
+    - https://arxiv.org/pdf/2605.05148v1#page=2
+    - https://arxiv.org/pdf/2605.05148v1#page=5
+    - https://arxiv.org/pdf/2605.05148v1#page=7
+    source_sha256: 05e2a5cf916b227ad3708c6da022f03764031f8cfb2cf3e6092398676ae8316a
+assessment:
+  relevance: high
+  decision: deep_read
+  reason: PICO 以感知率失真、端侧真实延迟与跨设备实用性为目标，结合 Haar 重采样、逐元素量化步长和一次性尺度预测。
+  reviewer: source-checked-editorial
+provenance:
+  created: '2026-12-01'
+  actor: manual-backfill
+  pipeline: source-checked-intake

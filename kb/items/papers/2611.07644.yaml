@@ -1,0 +1,134 @@
+id: paper:arxiv:2611.07644
+type: paper
+title: Neural Image Compression with Internal-External Prior Fusion and Alignment
+title_zh: DCVC-X-Intra：融合和对齐内外先验的学习式图像编码
+domain: video_image_coding
+research_lines:
+- learned_codec
+- systems_deployment
+source:
+  channel: arxiv
+  external_id: 2611.07644v2
+  url: https://arxiv.org/abs/2611.07644
+  pdf_url: https://arxiv.org/pdf/2611.07644v2
+  venue: arXiv preprint（v2）
+  code_url: https://github.com/stcnjtech/DCVC-X-Intra
+time:
+  published: '2026-11-05'
+  collected: '2026-12-01'
+  updated: '2026-12-01'
+entities:
+- ref: concept:EntropyModel
+  role: subject
+- ref: concept:QP
+  role: uses
+- ref: dataset:Kodak
+  role: evaluated_on
+- ref: metric:PSNR
+  role: measured_by
+- ref: metric:BD-Rate
+  role: measured_by
+- ref: impl:VTM
+  role: compared_against
+- ref: impl:DCVC-FM
+  role: compared_against
+claims:
+- id: kodak-ablation
+  statement: Kodak 消融从基线 −13.43% 依次到加入 RSCPF 的 −15.84%、加入字典的 −15.97%，再到加入 SDPA 的 −17.33%。
+  confidence: reported
+  evidence: 表 II 左
+  evidence_url: https://arxiv.org/pdf/2611.07644v2#page=4
+  metrics:
+  - value: -13.43
+    scope: Kodak，RGB PSNR–bpp，相对 VTM-22.0-Intra，基线
+    ref: metric:BD-Rate
+    unit: '%'
+  - value: -15.84
+    scope: Kodak，RGB PSNR–bpp，相对 VTM-22.0-Intra，加 RSCPF
+    ref: metric:BD-Rate
+    unit: '%'
+  - value: -15.97
+    scope: Kodak，RGB PSNR–bpp，相对 VTM-22.0-Intra，再加字典
+    ref: metric:BD-Rate
+    unit: '%'
+  - value: -17.33
+    scope: Kodak，RGB PSNR–bpp，相对 VTM-22.0-Intra，再加 SDPA
+    ref: metric:BD-Rate
+    unit: '%'
+- id: benchmark-rd
+  statement: 完整版相对 VTM-22.0-Intra 在 Kodak 的 RGB-PSNR BD-rate 为 −17.33%，七个测试集平均为 −21.65%。
+  confidence: reported
+  evidence: 表 I
+  evidence_url: https://arxiv.org/pdf/2611.07644v2#page=4
+  metrics:
+  - value: -17.33
+    scope: Kodak，RGB PSNR–bpp，相对 VTM-22.0-Intra
+    ref: metric:BD-Rate
+    unit: '%'
+  - value: -21.65
+    scope: Kodak、CLIC Pro 验证、Tecnick 和 HEVC B–E 七组的平均值，相同锚点
+    ref: metric:BD-Rate
+    unit: '%'
+- id: rate-control
+  statement: 同一模型支持 0–63 共 64 个量化档位。训练在这些档位抽样，率失真权重在预设区间中按对数插值。
+  confidence: reported
+  evidence: §II-D、§III-A
+  evidence_url: https://arxiv.org/pdf/2611.07644v2#page=3
+  metrics:
+  - value: 64
+    scope: 单模型训练和评估的档位数，qp 0–63
+    name: 质量档位
+- id: cuda-latency
+  statement: 在 RTX 4090 的 24 张 Kodak 图像上，计入熵编码的平均编码/解码耗时，普通实现为 74/64 ms，使用自定义 CUDA 算子后为 61/52 ms。完整模型为
+    29.9M 参数。
+  confidence: reported
+  evidence: 表 I
+  evidence_url: https://arxiv.org/pdf/2611.07644v2#page=4
+  metrics:
+  - value: 74/64
+    scope: RTX 4090、Kodak、无自定义 CUDA 算子，含熵编码
+    name: 编码/解码耗时
+    unit: ms
+  - value: 61/52
+    scope: RTX 4090、Kodak、自定义 CUDA 算子，含熵编码
+    name: 编码/解码耗时
+    unit: ms
+  - value: 29.9
+    scope: 完整模型
+    name: 参数量
+    unit: M
+summaries:
+  one_liner_zh: DCVC-X-Intra 用共享字典补充图内上下文，经线性复杂度融合与训练期先验对齐改善 RGB-PSNR 率失真。
+  abstract_zh: 在主潜变量熵模型中融合已解码的图内空间与通道上下文和编解码双方共享的可学习字典。RSCPF 用 RWKV 对二者做特征融合，SDPA 在训练期用图内先验引导字典先验对齐。另以共享的通道调节器和空间量化参数实现单模型变码率
+    [p.2][p.3]。
+  deep_dive: docs/auto/2611.07644.md
+  research_brief:
+    method: 在主潜变量熵模型中融合已解码的图内空间与通道上下文和编解码双方共享的可学习字典。RSCPF 用 RWKV 对二者做特征融合，SDPA 在训练期用图内先验引导字典先验对齐。另以共享的通道调节器和空间量化参数实现单模型变码率
+      [p.2][p.3]。
+    findings:
+    - Kodak 消融从基线 −13.43% 依次到加入 RSCPF 的 −15.84%、加入字典的 −15.97%，再到加入 SDPA 的 −17.33%。 [p.4]
+    - 完整版相对 VTM-22.0-Intra 在 Kodak 的 RGB-PSNR BD-rate 为 −17.33%，七个测试集平均为 −21.65%。 [p.4]
+    - 同一模型支持 0–63 共 64 个量化档位。训练在这些档位抽样，率失真权重在预设区间中按对数插值。 [p.3]
+    - 在 RTX 4090 的 24 张 Kodak 图像上，计入熵编码的平均编码/解码耗时，普通实现为 74/64 ms，使用自定义 CUDA 算子后为 61/52 ms。完整模型为 29.9M
+      参数。 [p.4]
+    limitation: 表 I 和 II 的 RD 锚点是 VTM-22.0-Intra，结果采用 RGB PSNR。表 I 包含 DCVC-FM-Intra。其他编码器需要在同一输入、颜色转换和码流口径下重测。64
+      档描述质量控制接口，单图目标码率误差需另测。CUDA 耗时限定于论文的 RTX 4090 环境 [p.3][p.4]。
+    review_status: source_checked
+    source_locations:
+    - https://arxiv.org/pdf/2611.07644v2#page=2
+    - https://arxiv.org/pdf/2611.07644v2#page=3
+    - https://arxiv.org/pdf/2611.07644v2#page=4
+    source_sha256: 3f37fb020da8a18fb4065fce053a8cff324a9aa816edd28c9d6dc218a47b4373
+assessment:
+  relevance: high
+  decision: deep_read
+  reason: DCVC-X-Intra 用共享字典补充图内上下文，经线性复杂度融合与训练期先验对齐改善 RGB-PSNR 率失真。
+  reviewer: source-checked-editorial
+provenance:
+  created: '2026-12-01'
+  actor: manual-backfill
+  pipeline: source-checked-intake
+relations:
+- type: same_topic
+  ref: paper:arxiv:2611.10073
+  note: 都是学习式图像编码。该文改变熵模型先验，后者改变训练扰动。

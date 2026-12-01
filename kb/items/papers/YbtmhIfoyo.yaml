@@ -1,0 +1,100 @@
+id: paper:openreview:YbtmhIfoyo
+type: paper
+title: 'PO-RTIntra: Perception-Weighted Rate Allocation and ROI Latent Optimization on DCVC-RT Intra'
+title_zh: PO-RTIntra：面向感知的码率分配与感兴趣区域潜变量优化
+domain: video_image_coding
+research_lines:
+- learned_codec
+source:
+  channel: openreview
+  external_id: YbtmhIfoyo
+  url: https://openreview.net/forum?id=YbtmhIfoyo
+  pdf_url: https://openreview.net/pdf?id=YbtmhIfoyo
+  venue: CLIC 2025 challenge white paper
+  publication_date_basis: CLIC 2025 mini-workshop event date
+  event_url: https://archive.compression.cc/2025/
+time:
+  published: '2025-12-08'
+  collected: '2026-12-01'
+  updated: '2026-12-01'
+entities:
+- ref: impl:DCVC-RT
+  role: builds_on
+- ref: concept:RDO
+  role: uses
+- ref: metric:LPIPS
+  role: measured_by
+- ref: metric:DISTS
+  role: measured_by
+- ref: impl:VTM
+  role: compared_against
+claims:
+- id: rate-allocation
+  statement: HP-ILP 在数据集总码率约束下为每张图选择一个码率候选，目标为加权的感知质量收益。
+  confidence: reported
+  evidence: §II-C、图 4、式 (4)
+  evidence_url: https://openreview.net/pdf?id=YbtmhIfoyo#page=3
+- id: roi-optimization
+  statement: ROI-LRDO 用显著性或人工标注生成 ROI 掩码，以 SGA 优化潜变量，在线目标含码率项和 ROI 加权的 MSE、LPIPS。
+  confidence: reported
+  evidence: 算法 1、式 (5)
+  evidence_url: https://openreview.net/pdf?id=YbtmhIfoyo#page=4
+- id: capacity
+  statement: 表 I 给出 PO-RTIntra 和 Pro 分别为 45.5M、78.7M 参数。单张 NVIDIA L4 上，32 张 2K 验证图的解码总时间分别为 25/19 s 和
+    32/22 s（合成变换采用 fp32/fp16）。
+  confidence: reported
+  evidence: 表 I
+  evidence_url: https://openreview.net/pdf?id=YbtmhIfoyo#page=3
+  metrics:
+  - value: 45.5/78.7
+    scope: PO-RTIntra/Pro 各自参数量
+    name: 参数量
+    unit: M
+  - value: 25/19
+    scope: PO-RTIntra，单 NVIDIA L4，CLIC 2025 验证集 32 张 2K 图，gs 为 fp32/fp16
+    name: 解码总耗时
+    unit: s
+  - value: 32/22
+    scope: PO-RTIntraPro，同验证集与设备，gs 为 fp32/fp16
+    name: 解码总耗时
+    unit: s
+- id: evaluation-scope
+  statement: 在 CLIC 2025 的 30 张 2K 测试图上报告 LPIPS 和 DISTS。图 5 的 PO-RTIntra/Pro 曲线未启用 LRDO，ROI-LRDO 的效果另见定性对比。
+  confidence: reported
+  evidence: §III-A 至 C、图 5
+  evidence_url: https://openreview.net/pdf?id=YbtmhIfoyo#page=5
+summaries:
+  one_liner_zh: 在 DCVC-RT Intra 上加入感知训练、跨图像的预算优化和图像内部的 ROI 潜变量在线优化。
+  abstract_zh: 以 DCVC-RT Intra 为骨干，结合递进训练、复合感知目标与 Relativistic PatchGAN。推理时 HP-ILP 按感知收益分配跨图像预算，ROI-LRDO
+    固定网络、用 ROI 加权的失真代价在线细调潜变量 [p.2][p.3][p.4]。
+  deep_dive: docs/auto/YbtmhIfoyo.md
+  research_brief:
+    method: 以 DCVC-RT Intra 为骨干，结合递进训练、复合感知目标与 Relativistic PatchGAN。推理时 HP-ILP 按感知收益分配跨图像预算，ROI-LRDO
+      固定网络、用 ROI 加权的失真代价在线细调潜变量 [p.2][p.3][p.4]。
+    findings:
+    - HP-ILP 在数据集总码率约束下为每张图选择一个码率候选，目标为加权的感知质量收益。 [p.3]
+    - ROI-LRDO 用显著性或人工标注生成 ROI 掩码，以 SGA 优化潜变量，在线目标含码率项和 ROI 加权的 MSE、LPIPS。 [p.4]
+    - 表 I 给出 PO-RTIntra 和 Pro 分别为 45.5M、78.7M 参数。单张 NVIDIA L4 上，32 张 2K 验证图的解码总时间分别为 25/19 s 和 32/22 s（合成变换采用
+      fp32/fp16）。 [p.3]
+    - 在 CLIC 2025 的 30 张 2K 测试图上报告 LPIPS 和 DISTS。图 5 的 PO-RTIntra/Pro 曲线未启用 LRDO，ROI-LRDO 的效果另见定性对比。 [p.5]
+    limitation: 白皮书的主要评估是感知质量，每种骨干分别训练三个模型覆盖三个目标码率点，不能用作整图 RGB-PSNR 提升或单权重连续码率的实验证据。ROI-LRDO 需在线迭代，额外编码开销要单测
+      [p.4][p.5]。
+    review_status: source_checked
+    source_locations:
+    - https://openreview.net/pdf?id=YbtmhIfoyo#page=2
+    - https://openreview.net/pdf?id=YbtmhIfoyo#page=3
+    - https://openreview.net/pdf?id=YbtmhIfoyo#page=4
+    - https://openreview.net/pdf?id=YbtmhIfoyo#page=5
+assessment:
+  relevance: high
+  decision: deep_read
+  reason: 在 DCVC-RT Intra 上加入感知训练、跨图像的预算优化和图像内部的 ROI 潜变量在线优化。
+  reviewer: source-checked-editorial
+provenance:
+  created: '2026-12-01'
+  actor: manual-backfill
+  pipeline: source-checked-intake
+relations:
+- type: same_topic
+  ref: paper:arxiv:2502.20762
+  note: PO-RTIntra 采用 DCVC-RT 的帧内模型作为骨干。
