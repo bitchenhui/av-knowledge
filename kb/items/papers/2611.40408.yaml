@@ -1,0 +1,66 @@
+id: paper:arxiv:2611.40408
+type: paper
+title: 'Pushing the Error Frontier: Recursive Self-Improvement of Long-Horizon Agents via Frontier-Aligned
+  Self-Distillation'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.40408v1
+  url: https://arxiv.org/abs/2611.40408
+  pdf_url: https://arxiv.org/pdf/2611.40408v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-30'
+  collected: '2026-12-01'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: FRONTIERSD在Qwen3-1.7B和Qwen3-4B两个规模上均提升WebShop、ALFWorld seen与MiniHack的任务成功率，且测试期无需任何引导。
+  confidence: reported
+  metrics:
+  - name: 成功率提升（WebShop）
+    value: +4.3个百分点
+    scope: Qwen3-4B相对最强已报告基线
+  - name: 成功率提升（ALFWorld seen）
+    value: +10.8个百分点
+    scope: Qwen3-4B相对最强已报告基线
+  - name: ALFWorld unseen成功率
+    value: 91.8%
+    scope: Qwen3-4B, FRONTIERSD, 无测试期引导
+  evidence: abstract（初筛，未读全文）
+- statement: 训练过程中教学位置总体后移、引导触发频率下降，与智能体已掌握前缀不断扩张的行为一致，验证误差前沿驱动教学的自适应推进机制。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出误差前沿概念，通过前沿定位与局部自蒸馏实现长时程LLM智能体的递归自我改进闭环。
+  abstract_zh: 针对LLM智能体在长时程任务中早期顺利、后期卡住的问题，论文提出误差前沿概念，即已可靠执行的前缀与不可靠后缀的分界位置，并将该位置的事后回溯转为克服瓶颈的监督信号。方法FRONTIERSD用熵回溯与动作支撑比较定位教学点，在该点提取事后规则并在原决策上下文中进行规则引导的自蒸馏，以规则影响控制教学强度与范围，并与全轨迹GRPO联合训练。在外部标注样本初始化后，同一智能体持续生成新轨迹与新规则，形成递归自我改进闭环。在四个环境的无测试期引导评测中，Qwen3-1.7B与4B在WebShop、ALFWorld
+    seen和MiniHack上均有提升；4B较最强已报告基线在WebShop与ALFWorld seen上分别提高4.3与10.8个百分点，ALFWorld unseen成功率达91.8%，训练中教学位置逐渐后移、引导触发减少，与已掌握前缀扩张一致。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: LLM智能体递归自我改进方法研究（误差前沿定位+自蒸馏），属自我改进AI域，非核心编码域故仅初筛。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-01'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 推进误差前沿：基于前沿对齐自蒸馏的长时程智能体递归自我改进
+relations:
+- type: same_topic
+  ref: paper:arxiv:2312.10003
+  note: 同属多步LLM智能体自我改进（ReST meets ReAct），均以智能体自身生成数据驱动迭代训练。
+- type: same_topic
+  ref: paper:arxiv:2609.33181
+  note: SeOPD同样基于在线策略自蒸馏（OPD）实现LLM自我进化，本文将OPD与GRPO对比并融合。
+- type: same_topic
+  ref: paper:arxiv:2603.24639
+  note: 同属经验反思式LLM智能体自我改进，均从失败轨迹中提取规则/经验指导后续训练。
+- type: same_topic
+  ref: paper:arxiv:2504.21024
+  note: 同属Web智能体自我改进研究，且均在WebShop等网络任务环境上评测。

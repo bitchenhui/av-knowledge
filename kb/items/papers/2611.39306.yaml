@@ -1,0 +1,71 @@
+id: paper:arxiv:2611.39306
+type: paper
+title: 'RecurNav: A Vision-Language Navigation Harness with Recursively Evolving Spatio-temporal Memory'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.39306v1
+  url: https://arxiv.org/abs/2611.39306
+  pdf_url: https://arxiv.org/pdf/2611.39306v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-29'
+  collected: '2026-12-01'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: uses
+- ref: concept:TrainingFree
+  role: uses
+claims:
+- statement: 使用 GPT-6.1-sol，RecurNav 在 OpenNav-100 上达到 76% 成功率，在 RxR-CE 的 100 条路线子集上达到 67% 成功率
+  confidence: reported
+  metrics:
+  - name: 成功率
+    value: 76%
+    scope: OpenNav-100 基准，GPT-6.1-sol 后端
+  - name: 成功率
+    value: 67%
+    scope: RxR-CE 100 条路线子集，GPT-6.1-sol 后端
+  evidence: abstract（初筛，未读全文）
+- statement: 在 RxR-CE 上，RecurNav 的 token 消耗比 MIP Minimal 少 37%
+  confidence: reported
+  metrics:
+  - name: token 消耗减少
+    value: 37%
+    scope: RxR-CE，相对 MIP Minimal
+  evidence: abstract（初筛，未读全文）
+- statement: 使用 Qwen3.8-27B 时，经验引导的重试使 OpenNav-100 的累积成功率提升约 15%
+  confidence: reported
+  metrics:
+  - name: 累积成功率提升
+    value: 约15%
+    scope: OpenNav-100，Qwen3.8-27B 后端，经验引导重试 vs 无重试
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 免训练导航框架，融合时空路线记忆与递归演化的经验记忆，让冻结VLM在视觉语言导航中评估进度、吸取失败教训并重试提升成功率。
+  abstract_zh: RecurNav 是一个免训练的导航 harness，为冻结的视觉语言模型（VLM）配备时空路线记忆与递归演化的经验记忆。在单次尝试内，路线记忆组织任务进度、视觉历史与活动子目标附近的局部几何，结合实测运动信息使导航器能够评估进度并纠正航向。跨尝试之间，递归自我改进（RSI）将失败轨迹提炼为条件化经验教训，并基于同一轨迹观察与事件记录进行复核，通过检索相关案例与教训指导子目标完成验证与停止决策；未解决的路线在更新后的记忆下重试，其最新失败又驱动下一轮提炼与复核。使用
+    GPT-6.1-sol 时，RecurNav 在 OpenNav-100 上取得 76% 成功率、在 100 条路线的 RxR-CE 子集上取得 67%，token 消耗比 MIP Minimal
+    少 37%；换用 Qwen3.8-27B 时，经验引导的重试使 OpenNav-100 累积成功率提升约 15%。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 以递归自我改进（RSI）与经验记忆演化为核心的免训练 agent harness，属自我改进域；但应用于具身视觉语言导航而非音视频技术，故仅初筛摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-01'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: RecurNav：具有递归演化时空记忆的视觉语言导航框架
+relations:
+- type: same_topic
+  ref: paper:arxiv:2506.01551
+  note: 同为面向 LLM 视觉语言导航的自我改进方法（EvolveNav），应用域与方法目标一致
+- type: same_topic
+  ref: paper:arxiv:2611.11509
+  note: 同为将具身 agent 失败经历复盘并提炼为经验教训的记忆演化机制
+- type: same_topic
+  ref: paper:arxiv:2609.37950
+  note: 同为 harness 层面递归自我改进（RSI）框架，仅应用任务不同（视频理解 vs 导航）

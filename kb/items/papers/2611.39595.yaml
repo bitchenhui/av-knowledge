@@ -1,0 +1,62 @@
+id: paper:arxiv:2611.39595
+type: paper
+title: How Far Can a Robot Agent Recursively Improve Its Own Harness?
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.39595v1
+  url: https://arxiv.org/abs/2611.39595
+  pdf_url: https://arxiv.org/pdf/2611.39595v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-29'
+  collected: '2026-12-01'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: 保留的harness在99个留出回合上比初始harness多通过18至42个回合，增益在流程未见过的任务族上测得
+  confidence: reported
+  metrics:
+  - name: held-out episodes净增
+    value: 18-42
+    scope: 99个留出回合，相对初始harness
+  evidence: abstract（初筛，未读全文）
+- statement: 按六级物理递归自我改进量表：跨任务达成L3；元层面一步被提升但优势跨运行未定论（L4）；未展示L5的已验证安全递归增益
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 固定请求预算下，改进harness学到的是请求经济性（request economy）而非身体层面的改进
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 全部留出回合桌面接触事故均来自改进后的harness及一个无工具报告的手指部件，作者主张此类危害须作为受保护约束
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 冻结LLM的机械臂智能体仅通过重写自身harness实现物理递归自我改进，达到L3级并在99个留出回合中多通过18-42个。
+  abstract_zh: 该文考察冻结语言模型的机器人智能体能否仅通过修改其自身读取的harness文本实现递归自我改进，并按六级物理RSI量表评级。智能体驱动模拟六轴机械臂执行9个低级工具的任务，提议者重写harness中的规则与带证据事实，静态门控与配对验证决定保留哪些改写，增益在流程从未见过的任务族上测量。结果为：跨任务达成L3；在'改进改进方式'元层面有一步被提升但优势在不同运行间未定论（L4）；未展示经过验证的安全递归增益（L5）。保留的harness在99个留出回合中比初始harness多通过18至42个，固定请求预算下学到的是请求经济性而非身体改进。元层面流程最初漂移向身体修改，在加入保持方法机器人无关的门控后才有改写被提升；所有留出回合的桌面接触事故均来自改进后的harness与一个无任何工具报告的手指部件，此类危害必须作为受保护约束处理。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 物理机器人智能体递归自我改进（RSI）与harness自进化的核心self_improvement工作，非音视频核心域，仅初筛摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-01'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 机器人智能体能将其自身框架递归改进到多远？
+relations:
+- type: same_topic
+  ref: paper:arxiv:2611.27689
+  note: 同属面向机器人操作的递归自我改进harness研究
+- type: same_topic
+  ref: paper:arxiv:2611.36868
+  note: 同为带门控的机器人策略递归自我改进
+- type: same_topic
+  ref: paper:arxiv:2610.10629
+  note: 同为以harness为唯一可变表面的自我改进设定
+- type: same_topic
+  ref: paper:arxiv:2310.02304
+  note: 同属递归自我改进（STOP）研究脉络

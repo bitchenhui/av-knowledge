@@ -1,0 +1,49 @@
+id: paper:arxiv:2611.39306
+status: reviewed
+score: 3
+track: self_improvement
+matched:
+- ref: concept:RSI
+  count: 3
+  weight: 1
+- ref: concept:SelfImprovement
+  count: 2
+  weight: 1
+- ref: concept:TrainingFree
+  count: 1
+  weight: 1
+meta:
+  title: 'RecurNav: A Vision-Language Navigation Harness with Recursively Evolving Spatio-temporal Memory'
+  authors:
+  - Zhikai Wang
+  - Yuhang Peng
+  - Jingzhi Huang
+  - Yuhao Wu
+  - Yutong Du
+  - Xiaoji Zheng
+  - Jiaru Zhong
+  - Yi Wang
+  - Jiangtao Gong
+  published: '2026-11-29'
+  updated: '2026-11-29'
+  categories:
+  - cs.RO
+  - cs.AI
+  abstract: Reliable vision-language navigation requires tracking instruction progress during execution
+    and using past failures to improve subsequent decisions. We present RecurNav, a training-free navigation
+    harness that combines spatio-temporal route memory with recursively evolving experience memory for
+    a frozen vision-language model (VLM). Within an attempt, route memory organizes task progress, visual
+    history, and local geometry around the active subgoal. Together with measured motion, this memory
+    enables the navigator to assess progress and correct its course during waypoint execution. Across
+    attempts, recursive self-improvement (RSI) distills failed trajectories into conditional lessons and
+    reviews them against the same trajectory observations and event records used for distillation. The
+    harness retrieves relevant cases and lessons to guide verification of subgoal completion and stopping.
+    Unresolved routes are retried with the updated memory, and their latest failures inform the next round
+    of distillation and review. With GPT-6.1-sol, RecurNav achieves 76% success on OpenNav-100 and 67%
+    on a 100-route RxR-CE subset, using 37% fewer tokens than MIP Minimal on RxR-CE. With Qwen3.8-27B,
+    experience-guided retries increase cumulative success on OpenNav-100 about 15%.
+  url: https://arxiv.org/abs/2611.39306
+  pdf_url: https://arxiv.org/pdf/2611.39306v1
+  version: v1
+fetched: '2026-12-01'
+llm_decision: summary_only

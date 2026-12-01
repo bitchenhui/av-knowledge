@@ -1,0 +1,48 @@
+id: paper:arxiv:2611.39893
+type: paper
+title: Tree Sampling for Reinforcement Learning in Automated Algorithm Design with LLMs
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.39893v1
+  url: https://arxiv.org/abs/2611.39893
+  pdf_url: https://arxiv.org/pdf/2611.39893v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-29'
+  collected: '2026-12-01'
+entities:
+- ref: concept:LLM
+  role: subject
+- ref: concept:FunSearch
+  role: uses
+- ref: concept:EoH
+  role: uses
+claims:
+- statement: ATPO通过树采样将每个思路扩展为多个可执行代码实现，利用评估结果在思路级与代码级提供结构化信用分配，弥补结果级监督的不足。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 将ATPO分别与FunSearch、EoH、OpenEvolve集成后，均优于对应的原始方法。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: ATPO学到的策略可迁移到留出的问题实例和替代搜索方法，表明其有在同一AAD任务内泛化的潜力。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: ATPO用树采样强化学习为LLM自动算法设计提供思路与代码两级信用分配，集成FunSearch/EoH/OpenEvolve均获提升。
+  abstract_zh: 基于LLM的自动算法设计（LLM-AAD）通过LLM与迭代搜索结合已取得进展，近期工作引入强化学习更新LLM，但仍主要依赖结果级监督，中间思路与计划得不到直接信用。作者提出ATPO，用树采样将每个思路扩展为多个可执行代码实现，并利用评估结果估计思路级质量，在思路与代码两级提供结构化信用分配。ATPO可作为算法生成阶段的插件集成到现有LLM-AAD方法中。实验将ATPO与FunSearch、EoH、OpenEvolve集成，均优于各自原始方法；学到的策略还可迁移到留出的问题实例与替代搜索方法，显示在同一AAD任务内的泛化潜力。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 属自我改进AI域：将树采样强化学习引入FunSearch/EoH/OpenEvolve等LLM自动算法设计框架，非音视频核心域，按基准只给summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-01'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 面向LLM自动算法设计的树采样强化学习
+relations:
+- type: same_topic
+  ref: paper:arxiv:2506.13131
+  note: ATPO集成的OpenEvolve为AlphaEvolve的开源实现，同属LLM代码进化式算法发现

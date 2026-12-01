@@ -1,0 +1,71 @@
+id: paper:arxiv:2611.41288
+type: paper
+title: 'BioMed Harness: A Traceable, Self-Improving Agentic Platform for Liquid-Biopsy Biomarker Discovery
+  and Patient Data Analytics'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.41288v1
+  url: https://arxiv.org/abs/2611.41288
+  pdf_url: https://arxiv.org/pdf/2611.41288v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-30'
+  collected: '2026-12-01'
+entities:
+- ref: concept:RSI
+  role: uses
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: 知识系统语义理解准确率达92.5%，显著优于常规知识库的约66.5%。
+  confidence: reported
+  metrics:
+  - name: 语义理解准确率
+    value: 92.5%
+    scope: 自建知识系统，三公开队列共821份样本/记录
+  - name: 基线准确率
+    value: ~66.5%
+    scope: 常规知识库对比锚点
+  evidence: abstract（初筛，未读全文）
+- statement: 正则化递归自我改进使平台执行分数在不同任务分布上均获提升，且在分布外任务上提升最大。
+  confidence: reported
+  metrics:
+  - name: 执行分数提升
+    value: ~23%
+    scope: 开发集任务
+  - name: 执行分数提升
+    value: ~41%
+    scope: 留出集任务
+  - name: 执行分数提升
+    value: ~47%
+    scope: 分布外任务
+  evidence: abstract（初筛，未读全文）
+- statement: 患者分析智能体从三个匹配患者队列生成78份供医生审阅的研究报告。
+  confidence: reported
+  metrics:
+  - name: 生成报告数
+    value: '78'
+    scope: 三个匹配患者队列
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 构建可追溯多智能体平台用于乳腺癌液体活检生物标志物发现，并以正则化递归自我改进修订harness提升工作流表现。
+  abstract_zh: 该工作构建了由生物标志物发现智能体（模态预处理、候选筛选、稀疏建模与循证解释）和患者分析智能体组成的多智能体平台，知识层结合LLM wiki与关键词、向量、图检索。harness负责管理工具、执行状态与溯源，并通过正则化递归自我改进（RSI）程序以有界编辑和度量保留方式修订自身。在三个公开队列共821份样本上，知识系统语义理解准确率达92.5%（对比常规知识库约66.5%），自我改进使开发、留出与分布外任务的执行分数分别提升约23%、41%和47%。患者分析智能体生成78份研究报告；论文仅声称方法学可行性，不声称临床有效性。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 自我改进AI域工作：将正则化递归自我改进（RSI）用于生物医学智能体harness修订，非音视频核心域，按基准仅收录摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-01'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: BioMed Harness：面向液体活检生物标志物发现与患者数据分析的可追溯自我改进智能体平台
+relations:
+- type: same_topic
+  ref: paper:arxiv:2609.24972
+  note: 同样采用正则化递归自我改进（regularized RSI）对agent harness做有界修订，方法族一致
+- type: same_topic
+  ref: paper:arxiv:2611.26806
+  note: 同属医疗/临床场景下递归自我改进智能体的应用研究

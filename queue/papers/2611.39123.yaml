@@ -1,0 +1,42 @@
+id: paper:arxiv:2611.39123
+status: reviewed
+score: 2
+track: self_improvement
+matched:
+- ref: concept:LLM
+  count: 1
+  weight: 1
+- ref: concept:SelfImprovement
+  count: 1
+  weight: 1
+meta:
+  title: Recursively Self-Improving LLM Agents with Causality-Driven Exploration
+  authors:
+  - Langzhou He
+  - Qitian Wu
+  - Junhua Liu
+  - Linjie Xu
+  - Philip S. Yu
+  - David Wipf
+  published: '2026-11-28'
+  updated: '2026-11-28'
+  categories:
+  - cs.LG
+  - cs.AI
+  abstract: 'Recursively self-improving LLM agents propose candidates, verify them against a reward, and
+    build on what works. Existing agents assume this reward can be queried repeatedly without consequence.
+    In this paper, we show that this assumption fails in randomized experiments, where the outcomes that
+    verify an agent''s proposals are also the evidence it reports: reusing them invalidates the reported
+    confidence intervals, and false positives reach 11% where 5% is expected. To address this, we propose
+    Lock Before Reveal (LBR), a simple rule that fixes the analysis of each batch before its outcomes
+    are revealed. The treatment-effect estimate then provably stays unbiased under any search policy,
+    and in our tests false positives return to the level of an analysis with no search. Building on LBR,
+    we develop a self-improving agent that searches for programs that sharpen the estimate, with exploration
+    driven by a causal reward. Across ten experiments built from real-world databases and twelve LLMs,
+    it preserves valid coverage while using 100% of the observations, reducing confidence interval widths
+    by up to 44% compared to unadjusted estimation.'
+  url: https://arxiv.org/abs/2611.39123
+  pdf_url: https://arxiv.org/pdf/2611.39123v1
+  version: v1
+fetched: '2026-12-01'
+llm_decision: summary_only

@@ -1093,3 +1093,103 @@ paper:arxiv:2611.36278:
   basis: ''
   statistic: ''
   value: 49.0
+paper:arxiv:2611.39683: []
+paper:openreview:YbtmhIfoyo:
+- dataset: CLIC 2025 验证集（32 张 2K 图）
+  anchor: PO-RTIntra fp16 / fp32 对照
+  metric: 解码总耗时
+  unit: s
+  setup: 单张 NVIDIA L4，PO-RTIntra，gs fp32；fp16 为 19 s
+  basis: ''
+  statistic: 32 张图解码总时间
+  value: 25.0
+- dataset: CLIC 2025 验证集（32 张 2K 图）
+  anchor: PO-RTIntraPro fp16 / fp32 对照
+  metric: 解码总耗时
+  unit: s
+  setup: 单张 NVIDIA L4，PO-RTIntraPro，gs fp32；fp16 为 22 s
+  basis: ''
+  statistic: 32 张图解码总时间
+  value: 32.0
+paper:arxiv:2605.05148:
+- dataset: CLIC 2020 test
+  anchor: 最终 PICO 模型
+  metric: BD-Rate
+  unit: '%'
+  setup: 禁用可学习主潜变量量化步长，改用固定步长；按表注降低训练学习率
+  basis: CMMD-CLIP
+  statistic: BD-rate 均值
+  value: 8.16
+- dataset: CLIC 2020 test
+  anchor: 最终 PICO 模型（Haar 方案）
+  metric: BD-Rate
+  unit: '%'
+  setup: 变换采用像素重排替代二维 Haar
+  basis: CMMD-CLIP
+  statistic: BD-rate 均值
+  value: 19.51
+- dataset: CLIC 2020 test
+  anchor: 最终 PICO 模型（Haar 方案）
+  metric: BD-Rate
+  unit: '%'
+  setup: 变换采用步幅为 2 的卷积/反卷积；按表注降低训练学习率
+  basis: CMMD-CLIP
+  statistic: BD-rate 均值
+  value: 8.9
+paper:arxiv:2611.07644:
+- dataset: Kodak
+  anchor: VTM-22.0-Intra
+  metric: BD-Rate
+  unit: '%'
+  setup: 基线消融配置
+  basis: RGB PSNR–bpp
+  statistic: BD-rate 均值
+  value: -13.43
+- dataset: Kodak
+  anchor: VTM-22.0-Intra
+  metric: BD-Rate
+  unit: '%'
+  setup: 基线 + RSCPF
+  basis: RGB PSNR–bpp
+  statistic: BD-rate 均值
+  value: -15.84
+- dataset: Kodak
+  anchor: VTM-22.0-Intra
+  metric: BD-Rate
+  unit: '%'
+  setup: 基线 + RSCPF + 字典
+  basis: RGB PSNR–bpp
+  statistic: BD-rate 均值
+  value: -15.97
+- dataset: Kodak
+  anchor: VTM-22.0-Intra
+  metric: BD-Rate
+  unit: '%'
+  setup: 基线 + RSCPF + 字典 + SDPA（完整模型）
+  basis: RGB PSNR–bpp
+  statistic: BD-rate 均值
+  value: -17.33
+- dataset: Kodak、CLIC Pro 验证、Tecnick 和 HEVC B–E 七组
+  anchor: VTM-22.0-Intra
+  metric: BD-Rate
+  unit: '%'
+  setup: 完整模型
+  basis: RGB PSNR–bpp
+  statistic: 七个测试集平均
+  value: -21.65
+- dataset: Kodak
+  anchor: 无自定义 CUDA 算子的普通实现
+  metric: 编码/解码耗时
+  unit: ms（编码）
+  setup: RTX 4090，24 张 Kodak 图像，含熵编码；普通实现解码为 64 ms，自定义 CUDA 算子后为 61/52 ms
+  basis: ''
+  statistic: 平均耗时
+  value: 74.0
+- dataset: Kodak
+  anchor: 无自定义 CUDA 算子的普通实现
+  metric: 解码耗时
+  unit: ms
+  setup: RTX 4090，24 张 Kodak 图像，含熵编码；自定义 CUDA 算子后为 52 ms
+  basis: ''
+  statistic: 平均耗时
+  value: 64.0

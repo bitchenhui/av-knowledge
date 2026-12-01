@@ -1,0 +1,55 @@
+id: paper:arxiv:2611.40408
+status: reviewed
+score: 3
+track: self_improvement
+matched:
+- ref: concept:RSI
+  count: 2
+  weight: 1
+- ref: concept:SelfImprovement
+  count: 2
+  weight: 1
+- ref: concept:LLM
+  count: 1
+  weight: 1
+meta:
+  title: 'Pushing the Error Frontier: Recursive Self-Improvement of Long-Horizon Agents via Frontier-Aligned
+    Self-Distillation'
+  authors:
+  - Yuyang Hu
+  - Yashu Liu
+  - Tong Zhao
+  - Xuanyu Zhou
+  - Hongjin Qian
+  - Jiajie Jin
+  - Ling Huang
+  - Zhicheng Dou
+  published: '2026-11-30'
+  updated: '2026-11-30'
+  categories:
+  - cs.AI
+  - cs.CL
+  abstract: 'LLM-based agents can now handle longer tasks, such as web shopping and browser navigation.
+    They often do well in the early steps but get stuck later. Outcome-based training such as group relative
+    policy optimization (GRPO) offers little feedback about where these bottlenecks lie or how to overcome
+    them. Another recent approach, on-policy distillation (OPD), provides dense feedback, but dense feedback
+    alone does not specify where teaching should begin or when a rule should stop supervising. We argue
+    that teaching should focus on the current bottleneck and advance as the agent learns. We introduce
+    the error frontier: the position separating a mastered prefix, which the agent executes reliably,
+    from an unmastered suffix, where progress becomes less reliable and success less likely. Our insight
+    is to turn hindsight at this position into supervision for overcoming the bottleneck. We propose FRONTIERSD
+    to combine frontier localization with local self-distillation. Entropy recall and action-support comparison
+    select the teaching position, where the agent extracts a hindsight rule and distills rule-guided predictions
+    in the original decision context. Rule influence controls teaching strength and scope, alongside full-trajectory
+    GRPO. After initialization with externally labeled examples, the same agent generates fresh trajectories
+    and rules for successive updates, forming a recursive self-improvement loop. We evaluate Qwen3-1.7B
+    and Qwen3-4B in four environments without guidance at test time. FrontierSD improves success on WebShop,
+    ALFWorld seen, and MiniHack at both scales. The 4B gains over the strongest reported baselines are
+    4.3 and 10.8 percentage points on WebShop and ALFWorld seen, respectively; success on ALFWorld unseen
+    reaches 91.8%. During training, teaching generally moves to later positions and guidance is triggered
+    less often, consistent with an expanding mastered prefix.'
+  url: https://arxiv.org/abs/2611.40408
+  pdf_url: https://arxiv.org/pdf/2611.40408v1
+  version: v1
+fetched: '2026-12-01'
+llm_decision: summary_only

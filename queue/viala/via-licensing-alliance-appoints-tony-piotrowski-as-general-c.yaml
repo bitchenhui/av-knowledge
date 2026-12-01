@@ -1,6 +1,6 @@
 id: industry_news:viala:via-licensing-alliance-appoints-tony-piotrowski-as-general-c
 kind: news
-status: reviewed
+status: pending
 score: 1
 matched:
 - ref: org:Via-LA
@@ -11,5 +11,4 @@ meta:
   published: '2026-09-15'
   url: https://www.via-la.com/via-licensing-alliance-appoints-tony-piotrowski-as-general-counsel/
   outlet: Via LA News
-fetched: '2026-11-30'
-llm_decision: summary_only
+fetched: '2026-12-01'

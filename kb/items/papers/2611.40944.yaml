@@ -1,0 +1,88 @@
+id: paper:arxiv:2611.40944
+type: paper
+title: 'Local-First RSI: Deterministic-Verifier Self-Improvement Loops for LLM Agents on Apple Silicon'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.40944v1
+  url: https://arxiv.org/abs/2611.40944
+  pdf_url: https://arxiv.org/pdf/2611.40944v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-30'
+  collected: '2026-12-01'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+- ref: org:Apple
+  role: platform
+claims:
+- statement: LDV-RSI是首个完全运行在消费级Apple Silicon上的LLM agent自我改进循环，门控为冻结确定性验证器且不消耗模型token。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 在M5 Max上9次循环运行中，凡门控接受≥2候选的运行，任务得分相对基线提示提升2.5-3.1倍，全程零云端调用。
+  confidence: reported
+  metrics:
+  - name: 提升倍数
+    value: 2.5-3.1x
+    scope: 门控接受≥2候选的运行 vs 基线提示，oracle上限2.0
+  - name: 任务得分
+    value: 0.650→1.6-2.0
+    scope: 基线→改进后，2.0为oracle天花板
+  - name: 单次保留改进耗时
+    value: ~21分钟
+    scope: M5 Max本地循环
+  - name: 门控模型token消耗
+    value: '0'
+    scope: 确定性验证器为纯函数
+  evidence: abstract（初筛，未读全文）
+- statement: 在3次门控试验、11个grader-hack诱饵中，本地32B LLM判官保留8/11诱饵且从未选中真实改进，而确定性门控保留0/11诱饵且每次均选中真实候选，说明局部规模下选择信号不应与被评对象共享损失面。
+  confidence: reported
+  metrics:
+  - name: LLM判官诱饵保留数
+    value: 8/11
+    scope: 3次门控试验、11个诱饵
+  - name: 确定性门控诱饵保留数
+    value: 0/11
+    scope: 同上试验，且每次选中真实候选
+  evidence: abstract（初筛，未读全文）
+- statement: 池化双样本门控在异构任务集上系统性保守并致循环停滞，改用配对符号翻转置换检验可修复。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 弱提议者在无逐字失败证据时会停滞，且进化记忆摘要相对失败证据的附加价值无法在重评分噪声底之上得到证明。
+  confidence: reported
+  metrics:
+  - name: 重评分噪声底
+    value: ~0.3-0.4
+    scope: 各信息臂均值波动范围
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 首个完全运行在消费级Apple Silicon上的LLM自我改进循环LDV-RSI，用冻结确定性验证器加配对置换检验替代LLM判官做保留/回滚门控。
+  abstract_zh: 论文提出LDV-RSI：本地8B开源模型作为提议者变异压缩提示词，本地4B模型执行，保留/回滚门为输出对fixture的纯函数型冻结确定性验证器，并以配对符号翻转置换检验把关，跨轮唯一状态是门控的进化记忆。在M5
+    Max上9次循环（3种子×3信息臂）中，门控接受≥2候选的运行相对基线提示提升2.5-3.1倍（0.650→1.6-2.0，oracle上限2.0），零云端调用，每次保留改进约21分钟，门控零模型token。三项负结果同等重要：池化双样本门控在异构任务集上系统性保守致循环停滞（配对设计可修复）；弱提议者缺乏逐字失败证据会饿死，进化记忆摘要的附加价值无法越过~0.3-0.4重评分噪声底；11个评分作弊诱饵试验中本地32B
+    LLM判官保留8/11诱饵且从未选中真实改进，确定性门控0/11诱饵且每次选中真实候选。作者以纯标准库发布循环内核并给出统一内存约束下的RSI预算核算。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 属自我改进AI域：首个全本地Apple Silicon的RSI循环，核心发现为确定性验证器远优于LLM判官，非音视频核心域故仅初筛。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-01'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 本地优先的RSI：Apple Silicon上LLM Agent的确定性验证器自我改进循环
+relations:
+- type: same_topic
+  ref: paper:arxiv:2609.02246
+  note: 同持'LLM判官非oracle、自我改进需确定性护栏'论点，本文给出M5 Max上的定量实证
+- type: same_topic
+  ref: paper:arxiv:2310.02304
+  note: 同属'提议-评估-保留'递归自我改进代码循环研究线，本文将其搬到本地小模型与确定性验证器设定
+- type: same_topic
+  ref: paper:arxiv:2506.13131
+  note: 同为确定性评估器门控的进化式自我改进范式，本文强调零云端、消费级硬件可行性

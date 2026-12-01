@@ -1,0 +1,56 @@
+id: paper:arxiv:2611.39683
+type: paper
+title: 'Compression as an Action: Agentic Joint Restoration and Compression for Degraded Images'
+domain: video_image_coding
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.39683v1
+  url: https://arxiv.org/abs/2611.39683
+  pdf_url: https://arxiv.org/pdf/2611.39683v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-29'
+  collected: '2026-12-01'
+entities:
+- ref: concept:IQA
+  role: subject
+- ref: dataset:Kodak
+  role: evaluated_on
+claims:
+- statement: 在 MiO100 上，ARC 的重建质量优于单独使用的编解码器，并在全部三个退化组的压缩管线对比中取得最低 PieAPP，其他指标表现具竞争力。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: ARC 将编解码器选择、部署位置与质量工作点建模为智能体动作，在执行-反思循环中以局部失真、无参考质量和输出相对码率的加权目标进行预算化搜索决策。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 在干净 Kodak 图像上存在失败模式：不必要的复原步骤会降低保真度。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 该框架可在不重训练复原或压缩模型的前提下扩展支持新编解码器与新的率失真权衡。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 把编解码器选择与质量工作点当作智能体动作，在执行-反思循环中联合图像复原与压缩，兼顾失真、无参考质量与码率。
+  abstract_zh: 该文提出 ARC 框架，将有损图像压缩中的编解码器选择、部署位置与质量工作点视为智能体复原流程中的动作，在执行-反思循环中依据局部失真、无参考质量与相对输出码率构成的联合目标进行决策，并用预算化搜索与复原/压缩分离的接受阈值约束质量损失。传输表示由编解码器码流和解码端复原计划组成。在
+    MiO100 上，ARC 优于单独使用的编解码器，并在全部三个退化组中取得所比较压缩管线中最低的 PieAPP，其他指标亦具竞争力。在干净 Kodak 图像上暴露出失败模式：不必要的复原反而降低保真度。框架支持在不重训练复原或压缩模型的情况下接入新编解码器与新的率失真权衡。
+assessment:
+  relevance: high
+  decision: deep_read
+  reason: 核心域图像编码工作：将有损压缩决策嵌入智能体复原流程并联合优化码率-质量，属压缩与增强交叉的新框架，值得深读。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-01'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 压缩即动作：面向退化图像的智能体式联合复原与压缩
+relations:
+- type: same_topic
+  ref: paper:arxiv:2111.14474
+  note: 同属联合深度压缩与增强（编码+质量增强一体化）方向
+- type: same_topic
+  ref: paper:arxiv:2305.04844
+  note: 均研究编解码器与超分/复原联合的码率-质量优化管线
+- type: same_topic
+  ref: paper:arxiv:2609.37328
+  note: 同为面向编解码输出的内容自适应神经增强后处理方向

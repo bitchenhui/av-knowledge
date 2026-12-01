@@ -1,0 +1,37 @@
+id: paper:arxiv:2611.40527
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+meta:
+  title: Adversarial Vulnerability of Relational Reasoning in LVLMs
+  authors:
+  - Kawshik Banerjee
+  - Khaled Mohammed Saifuddin
+  published: '2026-11-30'
+  updated: '2026-11-30'
+  categories:
+  - cs.CV
+  abstract: Large Vision-Language Models (LVLMs) are increasingly deployed in safety-critical applications,
+    like medical image understanding, yet remain vulnerable to adversarial image perturbations. While
+    prior work has primarily focused on LVLMs' overall robustness, we investigate whether adversarial
+    attacks disproportionately affect relational understanding compared to object recognition in Visual
+    Question Answering (VQA) tasks. Evaluating six LVLMs, including adversarially fine-tuned defense models,
+    across four benchmarks requiring object-level and relational visual reasoning under adversarial attacks,
+    we frequently observe greater accuracy loss in relation-based tasks than in object-based ones. We
+    quantify this disparity by presenting two complementary diagnostic metrics defined as the ratio and
+    gap of these two capability-specific drops under attack. A controlled image-paired evaluation provides
+    further evidence of this disparity while reducing potential confounding from differences in the evaluated
+    images, and a comparison against Gaussian noise reaffirms that the vulnerability is specific to adversarial
+    optimization rather than general image corruption. A similar relational gap in domain-specific medical
+    LVLMs highlights potential concern that capability-level disparities warrant further investigation
+    in medical image understanding. Finally, our analysis of three adversarially fine-tuned models reveals
+    a persistent residual capability-level gap, motivating more fine-grained robustness evaluation strategies
+    for LVLMs.
+  url: https://arxiv.org/abs/2611.40527
+  pdf_url: https://arxiv.org/pdf/2611.40527v1
+  version: v1
+fetched: '2026-12-01'

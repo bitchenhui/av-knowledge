@@ -1,4 +1,4 @@
-generated: '2026-11-30'
+generated: '2026-12-01'
 note: 仅对原始数据集、锚点、单位、配置、质量基准与统计方式一致且方向明确的组标注最优
 groups:
 - dataset: JVET CTC
@@ -150,7 +150,7 @@ groups:
 - dataset: Kodak
   anchor: VTM
   metric: BD-Rate
-  n: 8
+  n: 13
   best: null
   entries:
   - date: '2023-07-28'
@@ -233,6 +233,75 @@ groups:
       anchor: VTM-17.1, PSNR
       metric: BD-Rate
       unit: '%'
+  - date: '2026-11-05'
+    method: DCVC-X-Intra：融合和对齐内外先验的学习式图像编码
+    value: -13.43
+    item: paper:arxiv:2611.07644
+    scope: Kodak，RGB PSNR–bpp，相对 VTM-22.0-Intra，基线
+    claim_id: kodak-ablation
+    conditions:
+      dataset: Kodak
+      anchor: VTM-22.0-Intra
+      metric: BD-Rate
+      unit: '%'
+      setup: 基线消融配置
+      basis: RGB PSNR–bpp
+      statistic: BD-rate 均值
+  - date: '2026-11-05'
+    method: DCVC-X-Intra：融合和对齐内外先验的学习式图像编码
+    value: -15.84
+    item: paper:arxiv:2611.07644
+    scope: Kodak，RGB PSNR–bpp，相对 VTM-22.0-Intra，加 RSCPF
+    claim_id: kodak-ablation
+    conditions:
+      dataset: Kodak
+      anchor: VTM-22.0-Intra
+      metric: BD-Rate
+      unit: '%'
+      setup: 基线 + RSCPF
+      basis: RGB PSNR–bpp
+      statistic: BD-rate 均值
+  - date: '2026-11-05'
+    method: DCVC-X-Intra：融合和对齐内外先验的学习式图像编码
+    value: -15.97
+    item: paper:arxiv:2611.07644
+    scope: Kodak，RGB PSNR–bpp，相对 VTM-22.0-Intra，再加字典
+    claim_id: kodak-ablation
+    conditions:
+      dataset: Kodak
+      anchor: VTM-22.0-Intra
+      metric: BD-Rate
+      unit: '%'
+      setup: 基线 + RSCPF + 字典
+      basis: RGB PSNR–bpp
+      statistic: BD-rate 均值
+  - date: '2026-11-05'
+    method: DCVC-X-Intra：融合和对齐内外先验的学习式图像编码
+    value: -17.33
+    item: paper:arxiv:2611.07644
+    scope: ''
+    conditions:
+      dataset: Kodak
+      anchor: VTM-22.0-Intra
+      metric: BD-Rate
+      unit: '%'
+      setup: 基线 + RSCPF + 字典 + SDPA（完整模型）
+      basis: RGB PSNR–bpp
+      statistic: BD-rate 均值
+  - date: '2026-11-05'
+    method: DCVC-X-Intra：融合和对齐内外先验的学习式图像编码
+    value: -21.65
+    item: paper:arxiv:2611.07644
+    scope: Kodak、CLIC Pro 验证、Tecnick 和 HEVC B–E 七组的平均值，相同锚点
+    claim_id: benchmark-rd
+    conditions:
+      dataset: Kodak、CLIC Pro 验证、Tecnick 和 HEVC B–E 七组
+      anchor: VTM-22.0-Intra
+      metric: BD-Rate
+      unit: '%'
+      setup: 完整模型
+      basis: RGB PSNR–bpp
+      statistic: 七个测试集平均
 - dataset: CLIC
   anchor: VTM
   metric: BD-Rate
@@ -411,5 +480,5 @@ groups:
       metric: 码率节省
       unit: '%'
 stats:
-  items_covered: 211
+  items_covered: 215
   groups: 6

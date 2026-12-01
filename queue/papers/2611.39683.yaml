@@ -1,0 +1,39 @@
+id: paper:arxiv:2611.39683
+status: reviewed
+score: 2
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+- ref: dataset:Kodak
+  count: 1
+  weight: 1
+meta:
+  title: 'Compression as an Action: Agentic Joint Restoration and Compression for Degraded Images'
+  authors:
+  - Jonas Brenig
+  - Radu Timofte
+  published: '2026-11-29'
+  updated: '2026-11-29'
+  categories:
+  - cs.CV
+  abstract: Lossy image compression and blind image restoration are typically optimized and executed separately.
+    We introduce Agentic Restoration and Compression (ARC), a modular framework that treats codec selection,
+    codec placement, and codec operating point as actions within an agentic image-restoration workflow.
+    Compression differs from restoration because it intentionally reduces some quality measures to lower
+    the bitrate. Within the execution-reflection loop, ARC jointly selects the codec and quality level
+    using an objective that balances local distortion, no-reference quality, and output-relative bitrate.
+    A budgeted search limits codec evaluations, while separate acceptance thresholds for restoration and
+    compression permit bounded quality losses. The transmitted representation contains the codec bitstream
+    together with the decoder-side restoration plan. On MiO100, ARC improves reconstruction quality over
+    standalone codecs and achieves the lowest PieAPP among the evaluated compression pipelines across
+    all three degradation groups, while performing competitively across a broad set of other metrics.
+    Experiments on clean Kodak images expose a failure mode in which unnecessary restoration reduces fidelity.
+    The framework supports additional codecs and rate-distortion trade-offs without retraining the restoration
+    or compression models.
+  url: https://arxiv.org/abs/2611.39683
+  pdf_url: https://arxiv.org/pdf/2611.39683v1
+  version: v1
+fetched: '2026-12-01'
+llm_decision: deep_read

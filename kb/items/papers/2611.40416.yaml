@@ -1,0 +1,60 @@
+id: paper:arxiv:2611.40416
+type: paper
+title: 'TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.40416v1
+  url: https://arxiv.org/abs/2611.40416
+  pdf_url: https://arxiv.org/pdf/2611.40416v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-30'
+  collected: '2026-12-01'
+entities:
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: subject
+claims:
+- statement: TAME将自我改进循环的接受规则统一为四要素：类别容差η、比较锚点、平均分边际与评估数据，适用于从单次编辑到整轮优化器的任意提议者。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 起始锚点保证各类别距离起始水平不超过容差加估计误差，记录锚点保证不劣于历史最佳水平；常用的现任锚点因损失累积无法提供这两类保证，只靠边际高于估计噪声可保平均分不下降。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 在Reasoning Gym任务的LLM提示编辑循环中，无锚点时类别丢失频发且平均分掩盖退化，使用起始或记录锚点可完全避免。
+  confidence: reported
+  metrics:
+  - name: 类别丢失运行数
+    value: 13/30
+    scope: 无锚点条件下LLM提示编辑循环30次运行，在某部署状态丢失类别而平均分上升
+  - name: 类别丢失运行数
+    value: 0/30
+    scope: 使用起始或记录锚点条件下30次运行
+  evidence: abstract（初筛，未读全文）
+- statement: 统计保证要求在提议者未见的数据上决策，代价为接受更少更新与更多评估数据；在强制满足定理条件的仿真中无失败且循环仍能改进。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出TAME统一建模自改进循环的接受规则（容差/锚点/边际/评估数据四要素），提供平均分不降与类别不退化的统计保证。
+  abstract_zh: 语言模型系统可通过按反馈重写自身答案、提示或上下文实现自我改进，但现有循环的接受规则很少有部署层面的保证。论文提出统一模型TAME：接受规则由四要素构成——类别容差η、比较锚点（起始/记录/现任）、平均分边际、评估数据，且保证对任意提议者、循环中每个已部署状态成立。边际高于估计噪声可保证平均分不下降；起始锚点保证各类别不超过起始水平加容差加估计误差，记录锚点保证不劣于历史最佳，而常用的现任锚点因损失累积两者皆不成立。保证要求在提议者未见的数据上决策，代价是接受更少的更新与更多评估数据。在Reasoning
+    Gym任务的LLM提示编辑循环中，无锚点时30次运行有13次在某部署状态丢失类别（平均分仍上升、最终状态不可见），使用起始或记录锚点时30次均未发生。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 属自我改进AI领域的理论统一工作（接受规则统计保证），非核心编码域，按基准仅给summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-01'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: TAME：具有统计保证的自我改进循环统一接受模型
+relations:
+- type: same_topic
+  ref: paper:arxiv:2610.09239
+  note: 同为LLM自我改进循环中的接受规则与选择噪声问题研究
+- type: same_topic
+  ref: paper:arxiv:2611.10787
+  note: 同为带统计保证的可信（递归）自我改进框架

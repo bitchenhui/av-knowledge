@@ -1,0 +1,45 @@
+id: paper:arxiv:2611.38120
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+meta:
+  title: Seeing or Guessing? An Empirical Study of Spatial Bias in Vision-Language Models via Counterfactuals
+  authors:
+  - Jirong Zha
+  - Jiarui Zhang
+  - Yaoshen Yu
+  - Lesi Wei
+  - Yanwei Liao
+  - Feng Lu
+  - Chun Yuan
+  published: '2026-11-27'
+  updated: '2026-11-27'
+  categories:
+  - cs.CV
+  - cs.AI
+  abstract: Spatial intelligence is essential for embodied tasks such as navigation, manipulation, and
+    agentic interaction. Vision-Language Models (VLMs) increasingly exhibit spatial reasoning capabilities,
+    yet priors learned from large-scale vision-language pre-training may override current visual evidence
+    and induce systematic spatial errors. While social bias and visual hallucination have been widely
+    studied, spatial bias remains underexplored. We define spatial bias as the systematic tendency of
+    VLMs toward prior-aligned spatial predictions despite conflicting visual evidence. To investigate
+    this phenomenon, we construct SpatialCF-Bench, a paired counterfactual embodied visual question answering
+    (VQA) benchmark spanning diverse spatial tasks and bias priors, and introduce a multi-stage diagnostic
+    framework that distinguishes counterfactual failures from prior-retention bias, language-aligned bias,
+    and non-bias errors. We further investigate how input organization, contrastive context, background
+    information, and visual guidance affect spatial bias, and evaluate multiple mitigation strategies.
+    Experiments on diverse VLMs reveal widespread spatial bias that varies across model family, spatial
+    task, prior source, and contextual conditions such as memory and visual information. Input and background
+    configurations affect counterfactual robustness, while selective context suppression and explicit
+    visual guidance can reduce bias. Prompt-based interventions yield limited and inconsistent gains,
+    whereas supervised fine-tuning provides more reliable mitigation. These findings underscore the limitations
+    of accuracy-only evaluation and the need to explicitly diagnose and mitigate spatial bias in embodied
+    VLMs.
+  url: https://arxiv.org/abs/2611.38120
+  pdf_url: https://arxiv.org/pdf/2611.38120v1
+  version: v1
+fetched: '2026-12-01'

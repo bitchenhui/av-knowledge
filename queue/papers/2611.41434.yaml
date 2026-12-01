@@ -1,0 +1,83 @@
+id: paper:arxiv:2611.41434
+status: reviewed
+score: 3
+track: self_improvement
+matched:
+- ref: concept:LLM
+  count: 2
+  weight: 1
+- ref: concept:RSI
+  count: 2
+  weight: 1
+- ref: concept:SelfImprovement
+  count: 2
+  weight: 1
+meta:
+  title: 'AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks'
+  authors:
+  - Dongrui Liu
+  - Qingyu Liu
+  - Tianyi Zhou
+  - Donghang Duan
+  - Yilian Shi
+  - Qinghua Mao
+  - Yu Li
+  - Xinhao Li
+  - Haoyu Wang
+  - Dadi Guo
+  - Zhonghao Yang
+  - Jiachen Ma
+  - Peng Huang
+  - Xingbang He
+  - Ruiyang Qin
+  - Peng Wang
+  - Leitao Yuan
+  - Yuejin Xie
+  - Jinchen He
+  - Ning Wu
+  - Junfeng Fang
+  - Yueming Lyu
+  - Wen Shen
+  - Wenjie Wang
+  - Le Yang
+  - Qiaosheng Zhang
+  - Xiang Wang
+  - Bo Zhang
+  - Mingjie Li
+  - Yinpeng Dong
+  - Zhuosheng Zhang
+  - Zhongjie Ba
+  - Shangding Gu
+  - Jie Zhang
+  - Na Zou
+  - Tianhang Zheng
+  - Quanshi Zhang
+  - Xingjun Ma
+  - Hui Xue
+  - Xiangnan He
+  - Xia Hu
+  published: '2026-11-30'
+  updated: '2026-11-30'
+  categories:
+  - cs.AI
+  - cs.CL
+  - cs.CR
+  - cs.CV
+  - cs.LG
+  abstract: Recent large language model (LLM) agents exhibit promising capabilities on complex long-horizon
+    tasks yet introduce more challenging and covert safety risks. In this work, we propose an efficient
+    framework for characterizing, evaluating, and mitigating these risks in long-horizon agent tasks.
+    Specifically, we update the agentic safety taxonomy to accommodate emergent risks from long-horizon
+    execution scenarios with ATBench-Pro. We further develop ManipulationArena and introduce goal manipulation
+    attack methods, which frequently occur in long-horizon agent tasks. To identify these risks more efficiently,
+    we train AgentDoG2, AgentDoG-Jev, and AgentDoG-Step (0.8B, 2B, 4B, 8B, and 9B parameters) for trajectory-
+    and step-level safety evaluation, outperforming closed-source models (\emph{e.g.,} GPT-6.1-Sol) with
+    almost 100x speedup compared to AgentDoG1.5. Finally, we explore a preliminary safe agentic recursive
+    self-improvement method with AgentDoG for auto-alignment. Extensive experimental results indicate
+    that the AgentDoG2 family and the proposed attack method achieve state-of-the-art performance in diverse
+    and complex long-horizon agentic scenarios. All models and datasets are openly released.
+  url: https://arxiv.org/abs/2611.41434
+  pdf_url: https://arxiv.org/pdf/2611.41434v1
+  version: v1
+fetched: '2026-12-01'
+llm_decision: summary_only

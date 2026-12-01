@@ -1,0 +1,46 @@
+id: paper:arxiv:2611.38775
+status: skipped_by_llm
+score: 2
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+- ref: concept:LLM
+  count: 1
+  weight: 1
+meta:
+  title: 'Lost in the Slots: Revisiting Object-Centric Representations in the era of Foundation Models'
+  authors:
+  - Priyam Dey
+  - Aditya Sahdev
+  - Omkar Mahesh Kashyap
+  - R. Venkatesh Babu
+  published: '2026-11-28'
+  updated: '2026-11-28'
+  categories:
+  - cs.LG
+  - cs.CV
+  abstract: 'Object-centric representation learning (OCL) has long been proposed as a principled solution
+    to the binding problem, promising improved compositional reasoning and robustness. Yet its effectiveness
+    in the era of foundation models remains unclear. We systematically evaluate whether explicit object-centric
+    (OC) representations improve binding by pairing slot-based representations with pretrained foundation
+    LLMs and evaluating them on diverse open-ended VQA, grounding, and hallucination benchmarks. Contrary
+    to common assumptions, we find that slot-based OC representations consistently underperform dense
+    patch-based features across all settings. To understand these failures, we analyze slot representations
+    through the lens of the core components of binding: scene segregation and object representation, and
+    identify three key limitations: (i) inferior scene segregation compared to the implicit grouping already
+    present in pretrained visual backbones, (ii) inherent information loss introduced during slot encoding
+    that degrades downstream reasoning, and (iii) weak attribute encoding of fine-grained object properties
+    such as category, color, and spatial position. Extending our analysis beyond slot representations,
+    we find that although dense visual representations exhibit stronger binding, they are themselves imperfect,
+    with additional binding failures arising in the LLM. Overall, our findings challenge the practical
+    utility of existing OCL methods in foundation models and suggest that future approaches should preserve
+    rich visual information while introducing object-centric mechanisms that enable more reliable multimodal
+    binding.'
+  url: https://arxiv.org/abs/2611.38775
+  pdf_url: https://arxiv.org/pdf/2611.38775v1
+  version: v1
+fetched: '2026-12-01'
+llm_decision: skip
+llm_reason: 该论文研究槽基对象中心表示与基础LLM的多模态绑定问题，属通用视觉/多模态表征学习，与音视频编码、传输、质量评估等八大域均不相关，判为跳过；规则阶段的IQA匹配为噪声，仅保留LLM实体。

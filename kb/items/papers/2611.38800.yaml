@@ -1,0 +1,89 @@
+id: paper:arxiv:2611.38800
+type: paper
+title: 'AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt?'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.38800v1
+  url: https://arxiv.org/abs/2611.38800
+  pdf_url: https://arxiv.org/pdf/2611.38800v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-28'
+  collected: '2026-12-01'
+entities:
+- ref: concept:LLM
+  role: subject
+- ref: concept:SelfImprovement
+  role: uses
+- ref: concept:RSI
+  role: compared_against
+claims:
+- statement: AAAWorld 是包含 1001 款游戏、覆盖 15 个一级与 42 个二级题材的人类评分锚定游戏生成基准。
+  confidence: reported
+  metrics:
+  - name: 基准游戏数
+    value: '1001'
+    scope: AAAWorld 基准总量
+  - name: 题材层级
+    value: 15/42
+    scope: 一级/二级题材数
+  evidence: abstract（初筛，未读全文）
+- statement: 认证标注者对 979 个可玩版本贡献了 11794 次合格评估，覆盖 8 个模型与 5 种 harness。
+  confidence: reported
+  metrics:
+  - name: 合格评估数
+    value: '11794'
+    scope: 主研究认证标注
+  - name: 可玩版本数
+    value: '979'
+    scope: 主研究
+  - name: 模型/harness 数
+    value: 8/5
+    scope: 主研究覆盖范围
+  evidence: abstract（初筛，未读全文）
+- statement: GPT-6 Astra 在全部三个 OpenCode 层级取得最高 RA，并在 Easy 与 Medium 任务上优于 Opus 5.5，尽管其 Auto checklist 分数更低。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 多轮反馈实验中，玩家反馈在可玩性瓶颈与整体体验两方面均优于 Auto 报告引导的 RSI 策略。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 训练的 Game Reviewer Agent 打分更接近人类判断：GRA-35B 对共享人类回放的 DEV/TEST MAE 为 6.92/7.45，GRA-GRPO-9B 对自身轨迹为
+    7.58/7.85。
+  confidence: reported
+  metrics:
+  - name: MAE
+    value: 6.92/7.45
+    scope: GRA-35B 对共享人类回放打分，DEV/TEST
+  - name: MAE
+    value: 7.58/7.85
+    scope: GRA-GRPO-9B 边玩边评自身轨迹，DEV/TEST
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出人类评分锚定的 AAAWorld 游戏生成基准，用"先玩再评"协议衡量生成游戏相对参考游戏的质量达成率。
+  abstract_zh: 论文指出已有游戏生成评测多依赖程序化检查或 LLM 评审，忽视了玩家体验的开放性与主观性，因此构建了覆盖 15 个一级、42 个二级题材共 1001 款游戏的 AAAWorld
+    基准。其"先玩再评"协议将同步的游戏录像与操作输入配对人类评分，以参考达成率（RA）衡量生成游戏质量，并提出高效淘汰式评测（EEE）机制，覆盖 Easy/Medium/Hard 三档任务及 15
+    任务挑战。主研究中认证标注者在 8 个模型、5 种 harness 下对 979 个可玩版本贡献了 11794 次合格评估，结果显示 GPT-6 Astra 在三个 OpenCode 层级均获最高
+    RA，并在 Easy/Medium 上超过 Opus 5.5。多轮分析发现玩家反馈在可玩性瓶颈与整体体验上均优于 Auto 报告引导的 RSI；训练的 Game Reviewer Agent（GRA）打分比冻结基线更接近人类，GRA-35B
+    在共享人类回放上 DEV/TEST MAE 为 6.92/7.45，GRA-GRPO-9B 在自打回放轨迹上为 7.58/7.85。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: LLM 复杂游戏生成评测基准，多轮实验对比玩家反馈与 RSI 自改进策略，属自我改进 AI 范畴而非核心编码域，仅做初筛摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-01'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: AAAWorld：距用单一提示词生成 AAA 级游戏还有多远？
+relations:
+- type: same_topic
+  ref: paper:arxiv:2609.39045
+  note: 同为 LLM 游戏生成与递归自改进（RSI）评测主题
+- type: same_topic
+  ref: paper:arxiv:2610.33845
+  note: 同为自改进 LLM 智能体在游戏场景的能力对比
+- type: same_topic
+  ref: paper:arxiv:2410.10934
+  note: 同属以代理/人类回放为锚点的评测方法（play-before-judge 与 Agent-as-a-Judge 思路相近）

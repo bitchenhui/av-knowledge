@@ -1,0 +1,49 @@
+id: paper:arxiv:2611.41353
+status: reviewed
+score: 3
+track: immersive_media
+matched:
+- ref: concept:VolumetricVideo
+  count: 2
+  weight: 1
+- ref: concept:3DGS
+  count: 1
+  weight: 1
+- ref: metric:PSNR
+  count: 1
+  weight: 1
+meta:
+  title: 'Foresight: Post-hoc Predictive Uncertainty for Dynamic Gaussian Splatting at Novel Views and
+    Times'
+  authors:
+  - Chamuditha Jayanga Galappaththige
+  - Peter Stehr
+  - Thomas Gottwald
+  - Edgar Heinert
+  - Niko Suenderhauf
+  - Matthias Rottmann
+  - Dimity Miller
+  published: '2026-11-30'
+  updated: '2026-11-30'
+  categories:
+  - cs.CV
+  abstract: Dynamic Gaussian splatting renders a captured event from any viewpoint at any instant, enabling
+    free-viewpoint replay and volumetric video. Its render quality varies by several decibels across viewpoints
+    and time, yet at novel viewpoints and times no ground truth is available to assess it, so applications
+    must estimate where, and by how much, a render is wrong before showing it. Post-hoc estimators of
+    the rendering error exist for static scenes, and dynamic methods use uncertainty during training to
+    improve the reconstruction; neither estimates the error of an already trained dynamic model. We therefore
+    present Foresight, a post-hoc method that estimates the per-pixel variance of the rendering error
+    of an already trained dynamic Gaussian splatting model at any viewpoint and time, even beyond the
+    captured span. Inspired by regression prediction intervals, it multiplies the error observed on the
+    training views by one plus a leverage, a measure of how poorly those views constrain a novel render,
+    and calibrates the result on one held-out camera. In five settings, from dense and sparse rigs to
+    monocular capture and future frames, each with a different backbone family, Foresight localizes the
+    error with 11-35% lower AUSE than the best of three post-hoc methods for static scenes adapted to
+    these backbones, with a better likelihood (NLL). Because the variance is calibrated, its mean over
+    a view estimates the view's PSNR with a mean absolute error of 0.61-2.03 dB.
+  url: https://arxiv.org/abs/2611.41353
+  pdf_url: https://arxiv.org/pdf/2611.41353v1
+  version: v1
+fetched: '2026-12-01'
+llm_decision: summary_only

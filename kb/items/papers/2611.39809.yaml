@@ -1,0 +1,55 @@
+id: paper:arxiv:2611.39809
+type: paper
+title: 'Self-Improving Embodied Agents: Making the Leap from Virtual to Real Worlds'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.39809v1
+  url: https://arxiv.org/abs/2611.39809
+  pdf_url: https://arxiv.org/pdf/2611.39809v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-29'
+  collected: '2026-12-01'
+entities:
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:RSI
+  role: uses
+claims:
+- statement: 提出EVA概念框架：以递归自我改进为路线，具身智能体先在初始环境反复交互中改进，环境再逐步复杂化并接近现实，循环直至智能体可进入真实世界并持续改进
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 该综述属早期概念性工作，汇集语言模型、智能体与机器人研究，为EVA路径各环节梳理候选技术方案，并标明已有方法覆盖的组件与尚未解决的连接
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 指出的开放挑战：如何在模拟环境与真实环境之间持续维持自我改进过程
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出EVA概念框架，以递归自我改进为实现路径，推动具身智能体从虚拟智能向物理智能渐进过渡。
+  abstract_zh: 该综述提出具身虚拟到现实智能体（EVA）概念框架，以环境与具身智能体为基本要素，将递归自我改进作为实现路径：智能体先在初始环境中通过反复交互改进自身，随后环境被提升复杂度并更贴近现实，智能体在其间继续改进，循环往复直至能够进入真实世界并在其中持续进化。作者梳理了语言模型、智能体与机器人领域的近期研究，为该路径的每一步整理可能的技术方案，并分析现有方法已建立的组件与连接以及尚未解决的问题。综述勾勒了通向通用物理智能的潜在路径，指出在模拟与真实环境间维持自我改进的开放挑战。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 具身智能体递归自我改进（RSI）概念综述，属自我改进AI域而非核心编码域，按收录基准仅做初筛摘要
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-01'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 自我改进的具身智能体：从虚拟世界迈向真实世界
+relations:
+- type: same_topic
+  ref: paper:arxiv:2611.31117
+  note: 同为具身智能体自我升级方向的具体系统工作，可视为EVA框架路径的实例化
+- type: same_topic
+  ref: paper:arxiv:2611.27689
+  note: 同为面向机器人操作的递归自我改进研究，属该综述所整合的具身/机器人技术线
+- type: same_topic
+  ref: paper:arxiv:2506.01551
+  note: LLM具身导航的自我改进推理，与EVA中虚拟智能体自我改进环节同属具身自我改进方向
+- type: same_topic
+  ref: paper:arxiv:2210.11610
+  note: LLM自我改进代表作，该综述将此类语言模型自我改进研究纳入具身智能体改进的技术方案池

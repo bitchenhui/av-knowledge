@@ -1,0 +1,74 @@
+id: paper:arxiv:2611.39123
+type: paper
+title: Recursively Self-Improving LLM Agents with Causality-Driven Exploration
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.39123v1
+  url: https://arxiv.org/abs/2611.39123
+  pdf_url: https://arxiv.org/pdf/2611.39123v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-28'
+  collected: '2026-12-01'
+entities:
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: 在随机实验中复用验证结果作为报告证据会使置信区间失效，假阳性率可达11%，而预期仅为5%。
+  confidence: reported
+  metrics:
+  - name: 假阳性率
+    value: 11%
+    scope: 复用验证结果的随机实验场景，预期5%
+  - name: 名义假阳性率
+    value: 5%
+    scope: 统计检验预期水平
+  evidence: abstract（初筛，未读全文）
+- statement: LBR规则使处理效应估计在任意搜索策略下保持无偏，测试中假阳性恢复至无搜索分析的水平。
+  confidence: reported
+  metrics:
+  - name: 假阳性率
+    value: 5%水平
+    scope: 采用LBR后与无搜索分析一致
+  evidence: abstract（初筛，未读全文）
+- statement: 基于LBR的自改进智能体在10个真实数据库实验与12个LLM上保持有效覆盖、100%利用观测，相比未调整估计最多收窄置信区间44%。
+  confidence: reported
+  metrics:
+  - name: 实验数量
+    value: '10'
+    scope: 基于真实世界数据库构建的实验
+  - name: LLM数量
+    value: '12'
+    scope: 评测覆盖的语言模型
+  - name: 观测利用率
+    value: 100%
+    scope: 保持有效覆盖的同时
+  - name: 置信区间宽度缩减
+    value: 44%
+    scope: 相比未调整估计的最大值
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出LBR锁定分析规则修复自改进智能体的统计失效，因果奖励驱动探索，最多收窄置信区间44%。
+  abstract_zh: 论文指出递归自改进LLM智能体在随机实验中反复查询奖励存在隐患：验证智能体提案的结果同时是它报告的证据，复用会使置信区间失真，假阳性率达11%（预期为5%）。为此提出Lock
+    Before Reveal（LBR）规则：在每批结果揭示前锁定分析方案，使处理效应估计在任意搜索策略下保持无偏，假阳性恢复到无搜索分析的标称水平。在此基础上构建以因果奖励驱动探索的自改进智能体，搜索能锐化估计的程序。在基于真实数据库构建的10个实验、12个LLM上测试，该智能体在保持有效覆盖的同时100%利用观测，相比未调整估计最多收窄置信区间44%。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 论文聚焦递归自改进LLM智能体在随机实验中的统计有效性问题，属自我改进AI域，与音视频技术无关。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-01'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 基于因果驱动探索的递归自改进LLM智能体
+relations:
+- type: same_topic
+  ref: paper:arxiv:2611.10787
+  note: 同为为递归自改进循环提供统计/置信保证的研究方向
+- type: same_topic
+  ref: paper:arxiv:2510.07841
+  note: 同为LLM智能体自改进方法体系

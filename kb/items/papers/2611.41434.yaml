@@ -1,0 +1,65 @@
+id: paper:arxiv:2611.41434
+type: paper
+title: 'AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.41434v1
+  url: https://arxiv.org/abs/2611.41434
+  pdf_url: https://arxiv.org/pdf/2611.41434v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-30'
+  collected: '2026-12-01'
+entities:
+- ref: concept:LLM
+  role: subject
+- ref: concept:RSI
+  role: uses
+- ref: concept:SelfImprovement
+  role: uses
+claims:
+- statement: 训练的 AgentDoG2 家族（AgentDoG2/Jev/Step，0.8B–9B）安全评估模型在长程智能体场景上超越 GPT-6.1-Sol 等闭源模型，且相对 AgentDoG1.5
+    有近100倍加速。
+  confidence: reported
+  metrics:
+  - name: 推理加速比
+    value: almost 100x
+    scope: 相对 AgentDoG1.5 的评估速度
+  - name: 模型参数规模
+    value: 0.8B–9B
+    scope: AgentDoG2/Jev/Step 家族
+  evidence: abstract（初筛，未读全文）
+- statement: 提出 ManipulationArena 与目标操纵攻击方法，该类攻击在长程智能体任务中频繁发生，所提方法在多样复杂场景达到 SOTA。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 初步探索了基于 AgentDoG 的安全智能体递归自改进方法用于自动对齐。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 构建长程智能体安全基准与小型安全评估模型族，以近100倍加速识别涌现风险并初步探索安全递归自改进对齐。
+  abstract_zh: 该工作更新了智能体安全分类法，发布 ATBench-Pro 基准以刻画长程执行场景中的涌现风险；并提出 ManipulationArena 与目标操纵攻击方法，模拟长程智能体任务中频发的攻击模式。作者训练了
+    AgentDoG2、AgentDoG-Jev、AgentDoG-Step（0.8B/2B/4B/8B/9B 参数）用于轨迹级与步骤级安全评估，性能超越 GPT-6.1-Sol 等闭源模型，且相对
+    AgentDoG1.5 有近100倍加速。论文还初步探索了基于 AgentDoG 的安全智能体递归自改进（auto-alignment）方法，实验表明所提模型族与攻击方法在多样复杂长程智能体场景达到
+    SOTA。全部模型与数据集开源。
+assessment:
+  relevance: low
+  decision: summary_only
+  reason: LLM长程智能体安全评估与安全递归自改进论文，属自我改进AI域但与音视频技术无关，仅摘要收录。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-01'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: AgentDoG2：面向长程智能体任务涌现风险的高效对齐框架
+relations:
+- type: same_topic
+  ref: paper:arxiv:2610.40751
+  note: 同属安全导向的递归自改进与对齐研究
+- type: same_topic
+  ref: paper:arxiv:2608.30207
+  note: 同属智能体安全风险的自改进评估/红队方向
+- type: same_topic
+  ref: paper:arxiv:2410.10934
+  note: 同属用专用模型对智能体轨迹做评估的 judge 范式

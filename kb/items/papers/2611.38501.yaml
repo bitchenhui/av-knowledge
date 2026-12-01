@@ -1,0 +1,95 @@
+id: paper:arxiv:2611.38501
+type: paper
+title: 'From Software Factory to Solution Factory: Bounded, Human-Gated Recursive Self-Improvement of
+  an LLM Agent Pipeline Across Projects'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.38501v1
+  url: https://arxiv.org/abs/2611.38501
+  pdf_url: https://arxiv.org/pdf/2611.38501v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-28'
+  collected: '2026-12-01'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: 生产级有界RSI闭环规模可观：跨6个仓库累计104条规则、仓库间迁移123份规则副本、收到96条改进提案
+  confidence: reported
+  metrics:
+  - name: 积累规则数
+    value: '104'
+    scope: 跨6个仓库累计
+  - name: 规则副本迁移数
+    value: '123'
+    scope: 仓库间移植
+  - name: 改进提案数
+    value: '96'
+    scope: 人工审批闭环收到
+  evidence: abstract（初筛，未读全文）
+- statement: 迁移规则在新仓库无一记录复发，而104条规则中有5条在其编写仓库记录复发，迁移防止复发效应的自报支持较弱
+  confidence: reported
+  metrics:
+  - name: 迁移规则复发数
+    value: '0'
+    scope: 新仓库中记录的复发
+  - name: 原地规则复发数
+    value: 5/104
+    scope: 规则编写仓库中的记录复发
+  evidence: abstract（初筛，未读全文）
+- statement: 具名机械检查的规则复发频率不低于散文式规则，短Poisson模型显示该比较受被防护失败的发生频率混淆
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 守护闭环的确定性守门存在自身测试未能捕获的缺陷：10个守门缺陷中harness发现0个、独立第二个智能体发现8个
+  confidence: reported
+  metrics:
+  - name: 守门缺陷发现数(harness)
+    value: 0/10
+    scope: 10个守门缺陷中
+  - name: 守门缺陷发现数(独立第二agent)
+    value: 8/10
+    scope: 10个守门缺陷中
+  evidence: abstract（初筛，未读全文）
+- statement: 人工负载代理指标'每交付任务提案数'未随迭代下降，反而从0.40升至1.50
+  confidence: reported
+  metrics:
+  - name: 每交付任务提案数
+    value: 0.40→1.50
+    scope: 跨4个项目间步骤的人工负载代理指标
+  evidence: abstract（初筛，未读全文）
+- statement: 同一自我改进闭环构建了一个非软件流水线（即撰写本文的流水线），体现从软件工厂向解决方案工厂的扩展
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 生产级有界RSI实证：LLM软件工厂将失败转为人工审批规则并跨项目迁移，但防复发证据弱、人工负载未降
+  abstract_zh: 该文研究生产环境中的有界递归自我改进：LLM软件工厂把失败写成书面规则并跨项目携带，自身脚本修改仅经人工批准的提案进行。系统跨6个仓库累计104条规则、迁移123份规则副本、收到96条改进提案；预注册检验显示迁移规则在新仓库零复发，而104条中有5条在其编写仓库复发，迁移收益的自报证据较弱。具名机械检查的规则复发频率不低于散文式规则，Poisson模型提示该比较受被防护失败的发生基频混淆。10个确定性守门缺陷中，自有harness发现0个、独立第二个智能体发现8个；作为人工负载代理的每交付任务提案数从0.40升至1.50，并未下降。同一闭环还构建了撰写本文的非软件流水线，展示从软件工厂向解决方案工厂的演进。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 生产环境中有界、人工把关的LLM智能体递归自我改进实证研究，属自我改进域（非核心编码域），按基准给summary_only
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-01'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 从软件工厂到解决方案工厂：跨项目的LLM智能体流水线有界、人工把关递归自我改进
+relations:
+- type: same_topic
+  ref: paper:arxiv:2609.02246
+  note: 同样论证自我改进智能体需要确定性护栏，本文实证了守门机制自身的缺陷盲区
+- type: same_topic
+  ref: paper:arxiv:2310.02304
+  note: 同为代码生成类递归自我改进，本文以有界+人工审批形式与开放式自我重写形成对照
+- type: same_topic
+  ref: paper:arxiv:2611.37168
+  note: 同属可靠递归自我改进的评估与验证议题
+- type: same_topic
+  ref: paper:arxiv:2601.04620
+  note: 都以软件工程/生产化视角审视自进化LLM智能体

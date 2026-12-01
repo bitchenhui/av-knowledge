@@ -1,0 +1,37 @@
+id: paper:arxiv:2611.40894
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+meta:
+  title: 'Object-Centric Learning for Part-Whole Hierarchies: Promises, Limitations, and Open Challenges'
+  authors:
+  - Amir Mohammad Karimi Mamaghan
+  - Ferdinand Kapl
+  - Andrea Dittadi
+  - Karl Henrik Johansson
+  - Stefan Bauer
+  published: '2026-11-30'
+  updated: '2026-11-30'
+  categories:
+  - cs.CV
+  - cs.LG
+  abstract: 'Object-centric (OC) learning aims to decompose visual scenes into reusable entity-like representations,
+    making it a natural candidate for modeling part-whole structure. However, most OC methods produce
+    a flat set of slots rather than an explicit hierarchy. We study this gap through two hierarchical
+    Slot Attention variants: a top-down model that first forms object-level slots and then extracts finer
+    slots within each object region, and a bottom-up model that first forms part-level slots and then
+    groups them into object-level slots. We evaluate the resulting representations on captioning and visual
+    question answering (VQA) tasks and observe that hierarchical slots can provide useful multi-level
+    representations, with modest captioning gains and clearer VQA gains for the top-down model. However,
+    hierarchy does not by itself provide a general advantage in downstream tasks, and its benefits depend
+    on the architecture, representation level, task, and backbone. These models also show limited alignment
+    with annotated parts and their parent relationships despite their downstream usefulness. We use these
+    results as a case study to discuss the broader limitations of current OC learning for part-whole modeling.'
+  url: https://arxiv.org/abs/2611.40894
+  pdf_url: https://arxiv.org/pdf/2611.40894v1
+  version: v1
+fetched: '2026-12-01'

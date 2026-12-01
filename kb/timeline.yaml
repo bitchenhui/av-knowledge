@@ -1,10 +1,64 @@
-generated: '2026-11-30'
-count: 1107
+generated: '2026-12-01'
+count: 1119
 by_kind:
-  research: 606
+  research: 618
   release: 55
   standard: 446
 facts:
+- date: '2026-11-30'
+  entity: concept:SelfImprovement
+  kind: research
+  fact: 提出TAME统一建模自改进循环的接受规则（容差/锚点/边际/评估数据四要素），提供平均分不降与类别不退化的统计保证。
+  evidence: paper:arxiv:2611.40416
+  url: https://arxiv.org/abs/2611.40416
+- date: '2026-11-30'
+  entity: concept:SelfImprovement
+  kind: research
+  fact: 提出内外双层自改进循环，让LLM智能体凭自身经验迭代改写装配Skill，自动完成铰接式3D资产组装。
+  evidence: paper:arxiv:2611.40798
+  url: https://arxiv.org/abs/2611.40798
+- date: '2026-11-30'
+  entity: concept:RSI
+  kind: research
+  fact: 提出误差前沿概念，通过前沿定位与局部自蒸馏实现长时程LLM智能体的递归自我改进闭环。
+  evidence: paper:arxiv:2611.40408
+  url: https://arxiv.org/abs/2611.40408
+- date: '2026-11-30'
+  entity: concept:RSI
+  kind: research
+  fact: 首个完全运行在消费级Apple Silicon上的LLM自我改进循环LDV-RSI，用冻结确定性验证器加配对置换检验替代LLM判官做保留/回滚门控。
+  evidence: paper:arxiv:2611.40944
+  url: https://arxiv.org/abs/2611.40944
+- date: '2026-11-29'
+  entity: concept:SelfImprovement
+  kind: research
+  fact: 提出EVA概念框架，以递归自我改进为实现路径，推动具身智能体从虚拟智能向物理智能渐进过渡。
+  evidence: paper:arxiv:2611.39809
+  url: https://arxiv.org/abs/2611.39809
+- date: '2026-11-29'
+  entity: concept:RSI
+  kind: research
+  fact: 冻结LLM的机械臂智能体仅通过重写自身harness实现物理递归自我改进，达到L3级并在99个留出回合中多通过18-42个。
+  evidence: paper:arxiv:2611.39595
+  url: https://arxiv.org/abs/2611.39595
+- date: '2026-11-29'
+  entity: concept:LLM
+  kind: research
+  fact: ATPO用树采样强化学习为LLM自动算法设计提供思路与代码两级信用分配，集成FunSearch/EoH/OpenEvolve均获提升。
+  evidence: paper:arxiv:2611.39893
+  url: https://arxiv.org/abs/2611.39893
+- date: '2026-11-29'
+  entity: concept:IQA
+  kind: research
+  fact: 把编解码器选择与质量工作点当作智能体动作，在执行-反思循环中联合图像复原与压缩，兼顾失真、无参考质量与码率。
+  evidence: paper:arxiv:2611.39683
+  url: https://arxiv.org/abs/2611.39683
+- date: '2026-11-28'
+  entity: concept:SelfImprovement
+  kind: research
+  fact: 提出LBR锁定分析规则修复自改进智能体的统计失效，因果奖励驱动探索，最多收窄置信区间44%。
+  evidence: paper:arxiv:2611.39123
+  url: https://arxiv.org/abs/2611.39123
 - date: '2026-11-27'
   entity: concept:VolumetricVideo
   kind: research
@@ -293,6 +347,12 @@ facts:
   fact: 数百个低成本智能体在潜在空间蜂群协作、以KV缓存共享信息的进化程序搜索框架，速度与得分均超AlphaEvolve等SOTA。
   evidence: paper:arxiv:2611.08483
   url: https://arxiv.org/abs/2611.08483
+- date: '2026-11-05'
+  entity: concept:EntropyModel
+  kind: research
+  fact: DCVC-X-Intra 用共享字典补充图内上下文，经线性复杂度融合与训练期先验对齐改善 RGB-PSNR 率失真。
+  evidence: paper:arxiv:2611.07644
+  url: https://arxiv.org/abs/2611.07644
 - date: '2026-11-04'
   entity: concept:IQA
   kind: research
@@ -1497,7 +1557,7 @@ facts:
 - date: '2026-06-25'
   entity: org:Via-LA
   kind: research
-  fact: WIPO通过与Via LA合作，扩展其专利池核验的标准必要专利数据。
+  fact: WIPO 与 Via LA 合作，扩展其经专利池核实的标准必要专利数据覆盖。
   evidence: industry_news:viala:wipo-expands-pool-verified-sep-data-with-via-licensing-allia
   url: https://ipfray.com/wipo-expands-pool-verified-sep-data-with-via-licensing-alliance-partnership/
 - date: '2026-06-23'
@@ -1794,6 +1854,12 @@ facts:
   fact: 训练LLM智能体自主创建、精炼与选择技能，在ALFWorld/WebShop上较SOTA成功率提升8.8%/9.3%。
   evidence: paper:arxiv:2605.08693
   url: https://arxiv.org/abs/2605.08693
+- date: '2026-05-06'
+  entity: concept:EntropyModel
+  kind: research
+  fact: PICO 以感知率失真、端侧真实延迟与跨设备实用性为目标，结合 Haar 重采样、逐元素量化步长和一次性尺度预测。
+  evidence: paper:arxiv:2605.05148
+  url: https://arxiv.org/abs/2605.05148
 - date: '2026-04-24'
   entity: org:JVET
   kind: standard
@@ -2478,6 +2544,12 @@ facts:
   fact: 提出用单一LLM对群智能优化算法与引导提示词协同进化的框架，在NP问题上超越EoH、FunSearch等自动设计方法。
   evidence: paper:arxiv:2512.09209
   url: https://arxiv.org/abs/2512.09209
+- date: '2025-12-08'
+  entity: impl:DCVC-RT
+  kind: research
+  fact: 在 DCVC-RT Intra 上加入感知训练、跨图像的预算优化和图像内部的 ROI 潜变量在线优化。
+  evidence: paper:openreview:YbtmhIfoyo
+  url: https://openreview.net/forum?id=YbtmhIfoyo
 - date: '2025-12-05'
   entity: impl:VTM
   kind: research

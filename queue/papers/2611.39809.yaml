@@ -1,0 +1,63 @@
+id: paper:arxiv:2611.39809
+status: reviewed
+score: 2
+track: self_improvement
+matched:
+- ref: concept:SelfImprovement
+  count: 3
+  weight: 1
+- ref: concept:RSI
+  count: 2
+  weight: 1
+meta:
+  title: 'Self-Improving Embodied Agents: Making the Leap from Virtual to Real Worlds'
+  authors:
+  - Chang Dong
+  - Jiatong Xia
+  - Wenxuan Song
+  - Lishan Yang
+  - Jiajun Liu
+  - King Hang Wong
+  - Fuhao Li
+  - Yikai Qin
+  - Wenze Wang
+  - Mingjian Liang
+  - Junlin Hao
+  - Yue Chen
+  - Yutao Ouyang
+  - Wenbo Zhang
+  - Huazhe Xu
+  - Chao Yu
+  - Hao Dong
+  - Flood Sung
+  - Xionghui Chen
+  - Haoang Li
+  - Shiyu Huang
+  - Feras Dayoub
+  - Minh Hoai
+  - Lingqiao Liu
+  - Mengdi Xu
+  published: '2026-11-29'
+  updated: '2026-11-29'
+  categories:
+  - cs.RO
+  - cs.AI
+  abstract: 'Embodied intelligence has long posed a formidable challenge and has often been regarded as
+    distinct from the intelligence exhibited by language models. Yet frontier models'' growing competence
+    as virtual agents and their emerging ability to interact with physical environments suggest a closer
+    connection between these forms of intelligence. We introduce Embodied Virtual-to-Real Agents (EVA),
+    a conceptual framework for a progressive transition from virtual agency to physical intelligence.
+    Environments and embodied agents are the basic elements of EVA, and recursive self-improvement is
+    the route by which it would be realised: an embodied agent first improves through repeated interaction
+    in an initial environment; the environment is then made more complex and closer to reality, and the
+    agent continues to improve within it. This cycle repeats until the agent is capable enough to enter
+    the real world, where the same process continues. As EVA is an early-stage concept, we gather recent
+    research across language models, agents, and robotics into possible technical solutions for each step
+    of this pathway, examining which components and connections existing approaches establish and which
+    remain unsolved. The survey outlines a potential pathway toward general-purpose physical intelligence
+    and identifies open challenges in sustaining self-improvement across simulated and real environments.'
+  url: https://arxiv.org/abs/2611.39809
+  pdf_url: https://arxiv.org/pdf/2611.39809v1
+  version: v1
+fetched: '2026-12-01'
+llm_decision: summary_only

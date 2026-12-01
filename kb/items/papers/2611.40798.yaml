@@ -1,0 +1,74 @@
+id: paper:arxiv:2611.40798
+type: paper
+title: 'AgentAssemble: Self-Improving Agents for Articulated 3D Asset Assembly'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.40798v1
+  url: https://arxiv.org/abs/2611.40798
+  pdf_url: https://arxiv.org/pdf/2611.40798v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-30'
+  collected: '2026-12-01'
+entities:
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: 仅通过自改进、无任何人工编辑，AgentAssemble将留出（held-out）类别铰接物体上的fitness从0.474提升至0.681。
+  confidence: reported
+  metrics:
+  - name: fitness（改进前）
+    value: '0.474'
+    scope: 留出类别物体，基线Skill
+  - name: fitness（改进后）
+    value: '0.681'
+    scope: 留出类别物体，自改进后Skill
+  - name: fitness提升幅度
+    value: '+0.207'
+    scope: 留出类别物体，绝对增益
+  evidence: abstract（初筛，未读全文）
+- statement: 自改进得到的Skill可迁移到其他Executor模型，跨模型通用。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 提出ArtiAssembly基准，包含300个带真值URDF与净化零件网格的铰接物体。
+  confidence: reported
+  metrics:
+  - name: 基准物体数量
+    value: '300'
+    scope: ArtiAssembly铰接物体，含GT URDF
+  evidence: abstract（初筛，未读全文）
+- statement: 采用双层嵌套循环结构：内层Runtime Assembly Loop由脚本化Validator提供无真值校验，外层Self-Improvement Loop由GT运动学评分驱动Skill
+    Evolver重写Skill。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出内外双层自改进循环，让LLM智能体凭自身经验迭代改写装配Skill，自动完成铰接式3D资产组装。
+  abstract_zh: 该论文提出AgentAssemble框架，LLM智能体依据零件网格、参考图像与运动学模板生成铰接式3D资产的URDF描述文件。框架含内层运行时装配循环（Executor在当前Skill下装配，脚本化Runtime
+    Validator在无真值下校验中间结果）与外层自改进循环（GT驱动的运动学Evaluator打分，Skill Evolver依据诊断重写Skill及其检查项和辅助工具）。两层循环运行于轻量级agent原生仿真渲染引擎，支持多智能体并行装配。同时发布ArtiAssembly基准，含300个带真值URDF与净化零件网格的铰接物体。实验显示，仅靠自改进、无任何人工编辑，留出类别物体的fitness从0.474提升至0.681，且改进后的Skill可迁移到其他Executor模型。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 属LLM智能体自改进领域（双层循环自我改写Skill），非核心音视频编码域，按基准仅收录为初筛摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-01'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: AgentAssemble：面向铰接式三维资产组装的自改进智能体
+relations:
+- type: same_topic
+  ref: paper:arxiv:2403.01248
+  note: 同为LLM智能体驱动的3D场景/资产生成组装任务
+- type: same_topic
+  ref: paper:arxiv:2608.15071
+  note: 同为以Skill/Harness为可变载体的自进化智能体工作
+- type: same_topic
+  ref: paper:arxiv:2512.17102
+  note: 同为面向自改进智能体的技能库/技能进化方法
+- type: same_topic
+  ref: paper:arxiv:2611.27689
+  note: 同为具身操作场景下的递归自改进智能体

@@ -1,0 +1,60 @@
+id: paper:arxiv:2611.41353
+type: paper
+title: 'Foresight: Post-hoc Predictive Uncertainty for Dynamic Gaussian Splatting at Novel Views and Times'
+domain: immersive_media
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2611.41353v1
+  url: https://arxiv.org/abs/2611.41353
+  pdf_url: https://arxiv.org/pdf/2611.41353v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-30'
+  collected: '2026-12-01'
+entities:
+- ref: concept:3DGS
+  role: subject
+- ref: concept:VolumetricVideo
+  role: uses
+- ref: metric:PSNR
+  role: measured_by
+claims:
+- statement: Foresight 在密集/稀疏机位、单目拍摄、未来帧等五种设置上，误差定位能力优于三种静态场景后验不确定性方法适配到动态骨干后的最优者，且 NLL 更优。
+  confidence: reported
+  metrics:
+  - name: AUSE 相对降幅
+    value: 11–35%
+    scope: 五种设置（密集/稀疏机位、单目、未来帧）vs. 三种静态场景后验方法适配后的最优者
+  evidence: abstract（初筛，未读全文）
+- statement: 由于方差经过校准，其在视角上的均值可作为该视角 PSNR 的估计，无需真值即可预估新视角渲染质量。
+  confidence: reported
+  metrics:
+  - name: PSNR 估计平均绝对误差
+    value: 0.61–2.03 dB
+    scope: 校准方差按视角平均估计视角 PSNR，跨五种设置
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 为已训练的动态高斯泼溅模型在新视角、新时刻（含采集范围外）提供校准的逐像素渲染误差方差估计。
+  abstract_zh: 动态高斯泼溅可从任意视角与时刻重放采集事件，支撑自由视角回放与体积视频，但其渲染质量随视角和时间波动达数 dB，而新视角/新时刻缺乏真值可评。作者提出 Foresight，一种事后方法，对已训练好的动态高斯泼溅模型估计任意视角与时刻（甚至超出采集跨度）逐像素渲染误差的方差。方法受回归预测区间启发，将训练视角上观测到的误差乘以（1+杠杆值，用于衡量训练视角对新渲染约束的不足），并用一个留出相机完成校准。在密集机位、稀疏机位、单目拍摄、未来帧等五种设置和多种动态GS骨干上，Foresight
+    的误差定位 AUSE 比适配后的三种静态场景后验方法的最优者低 11–35%，NLL 更优；校准方差按视角取均值估计视角 PSNR，平均绝对误差为 0.61–2.03 dB。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 属于沉浸式媒体（动态高斯泼溅）的渲染误差不确定性估计，面向体积视频/自由视角重放的质量预估，非核心编码域，按基准仅作初筛摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-01'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: Foresight：动态高斯泼溅在新视角与新时刻的后验预测不确定性估计
+relations:
+- type: same_topic
+  ref: paper:arxiv:2611.04498
+  note: 同属3DGS视频渲染质量评估方向（质量基准 vs. 本文不确定性估计）
+- type: same_topic
+  ref: paper:arxiv:2608.03279
+  note: 同为3DGS渲染质量评估/误差感知方向
+- type: same_topic
+  ref: paper:arxiv:2409.07759
+  note: 同为动态高斯泼溅的体积视频表征与应用场景
