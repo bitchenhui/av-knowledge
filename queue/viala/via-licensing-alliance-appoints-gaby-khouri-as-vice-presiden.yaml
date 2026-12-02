@@ -1,0 +1,15 @@
+id: industry_news:viala:via-licensing-alliance-appoints-gaby-khouri-as-vice-presiden
+kind: news
+status: reviewed
+score: 1
+matched:
+- ref: org:Via-LA
+  count: 1
+  weight: 1
+meta:
+  title: Via Licensing Alliance Appoints Gaby Khouri as Vice President of Business Development and Technology
+  published: '2026-12-02'
+  url: https://www.via-la.com/via-licensing-alliance-appoints-gaby-khouri-as-vice-president-of-business-development-and-technology/
+  outlet: Via LA News
+fetched: '2026-12-02'
+llm_decision: summary_only

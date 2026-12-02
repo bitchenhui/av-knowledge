@@ -1193,3 +1193,45 @@ paper:arxiv:2611.07644:
   basis: ''
   statistic: 平均耗时
   value: 64.0
+paper:arxiv:2612.00383:
+- dataset: VTM CTC Classes A-E
+  anchor: VTM 23.3
+  metric: LFNST索引分类准确率
+  unit: '%'
+  setup: VTM 23.3，All-Intra CTC，QP 22/27/32/37
+  basis: LFNST索引1/2分类
+  statistic: 准确率
+  value: 70.32
+- dataset: VTM CTC Classes A-E
+  anchor: VTM 23.3
+  metric: macro F1
+  unit: ''
+  setup: VTM 23.3，All-Intra CTC，QP 22/27/32/37
+  basis: LFNST索引1/2分类
+  statistic: macro平均
+  value: 0.7
+- dataset: VTM CTC Classes A-E
+  anchor: VTM 23.3（未集成基线）
+  metric: BD-Rate
+  unit: '%'
+  setup: VTM 23.3集成评估，All-Intra CTC
+  basis: PSNR亮度BD-rate
+  statistic: 整体平均
+  value: -0.07
+paper:arxiv:2612.01787:
+- dataset: Kodak24/DIV2K/CLIC 2020
+  anchor: Turbo-DDCM
+  metric: BD-Rate
+  unit: '%'
+  setup: 零样本编解码对比
+  basis: PSNR
+  statistic: 平均降幅
+  value: 31.4
+- dataset: Kodak24/DIV2K/CLIC 2020
+  anchor: Turbo-DDCM
+  metric: BD-Rate
+  unit: '%'
+  setup: 零样本编解码对比
+  basis: MS-SSIM
+  statistic: 平均降幅
+  value: 15.9

@@ -1,0 +1,57 @@
+id: paper:arxiv:2612.01787
+status: reviewed
+score: 7
+track: video_image_coding
+matched:
+- ref: concept:DiffusionPrior
+  count: 1
+  weight: 1
+- ref: metric:BD-Rate
+  count: 1
+  weight: 1
+- ref: metric:DISTS
+  count: 1
+  weight: 1
+- ref: metric:LPIPS
+  count: 1
+  weight: 1
+- ref: metric:MS-SSIM
+  count: 1
+  weight: 1
+- ref: metric:PSNR
+  count: 1
+  weight: 1
+- ref: metric:SSIM
+  count: 1
+  weight: 1
+meta:
+  title: 'Foresight-DDCM: Future Trajectory Guidance for Zero-Shot Diffusion-Based Image Compression'
+  authors:
+  - Xiangxu Wu
+  - Haidi Huang
+  - Hao Wang
+  - Jiarun Song
+  - Fuzheng Yang
+  published: '2026-12-01'
+  updated: '2026-12-01'
+  categories:
+  - eess.IV
+  abstract: Zero-shot diffusion-based image compression has made substantial progress in recent years.
+    Existing zero-shot methods compress an image by selecting diffusion noise vectors (atoms) from discrete
+    codebooks to guide the denoiser in reconstructing the target image. However, their atom selection
+    criteria do not account for how the selected atoms affect subsequent denoising, causing a loss of
+    fine details in reconstructed images at low bitrates. To address this, we introduce Foresight-DDCM,
+    a trajectory-aware method that uses future denoising information to guide codebook atom selection
+    for zero-shot diffusion-based image compression. First, future-step lookahead (FSL) evaluates how
+    codebook atom selection affects subsequent denoising. Then, future-to-current gradient transfer (FCGT)
+    converts this lookahead information into atom replacement scores for discrete atom selection. Furthermore,
+    to extend lookahead guidance to image reconstruction, RGB reconstruction feedback (RGB-FB) uses the
+    reconstruction error of the decoded clean-latent prediction to guide atom selection in the final denoising
+    steps. Experiments on Kodak24, DIV2K, and CLIC 2020 show that Foresight-DDCM achieves average BD-rate
+    reductions of 31.4% for PSNR and 15.9% for MS-SSIM relative to the latest zero-shot method Turbo-DDCM
+    and remains competitive in terms of LPIPS and DISTS. Our code will be released upon acceptance.
+  url: https://arxiv.org/abs/2612.01787
+  pdf_url: https://arxiv.org/pdf/2612.01787v1
+  version: v1
+fetched: '2026-12-02'
+llm_decision: deep_read

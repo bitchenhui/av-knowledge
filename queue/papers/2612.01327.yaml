@@ -1,0 +1,33 @@
+id: paper:arxiv:2612.01327
+status: skipped
+score: 1
+track: video_image_coding
+matched:
+- ref: concept:ICM
+  count: 1
+  weight: 1
+meta:
+  title: Task-Adaptive Local Rate Control for Neural Video Coding for Machines
+  authors:
+  - Marc Windsheimer
+  - Simon Deniffel
+  - André Kaup
+  published: '2026-12-01'
+  updated: '2026-12-01'
+  categories:
+  - eess.IV
+  abstract: Offloading resource-intensive computer vision tasks from edge devices to remote servers has
+    become a viable approach to meet constrained energy and computation budgets. Due to the large size
+    of raw visual data, lossy compression is inevitable for transmission, leading to compression artefacts,
+    which can impact the performance of machine analysis tasks. Task-optimized compression has surpassed
+    existing coding standards, which are optimized for human perception. However, the vast and continuously
+    increasing number of analysis tasks and algorithms makes it impossible to deploy dedicated task-optimized
+    solutions. In this paper, we introduce a task-optimized local rate allocation method for neural video
+    compression. Our method produces a task- and content-dependent quality map on the encoder side of
+    a task-independent compression network to distribute the rate towards the task-relevant regions in
+    the video frames. The method achieves average rate savings of 57~\% for instance segmentation and
+    about 30~\% for semantic segmentation. Code and model checkpoints are available at https://github.com/FAU-LMS/LRC-DHVC
+  url: https://arxiv.org/abs/2612.01327
+  pdf_url: https://arxiv.org/pdf/2612.01327v1
+  version: v1
+fetched: '2026-12-02'

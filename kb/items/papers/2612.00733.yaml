@@ -1,0 +1,56 @@
+id: paper:arxiv:2612.00733
+type: paper
+title: 'MESH: Co-Evolving Beliefs and Solutions for Recursively Self-Improving Discovery'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.00733v1
+  url: https://arxiv.org/abs/2612.00733
+  pdf_url: https://arxiv.org/pdf/2612.00733v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-01'
+  collected: '2026-12-02'
+entities:
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:RSI
+  role: subject
+claims:
+- statement: MESH在MLGym与MLE-bench的19个任务上，与线性、树形及图结构搜索控制器在相同worker模型和执行预算下比较，于其中17个任务取得最佳得分。
+  confidence: reported
+  metrics:
+  - name: 最佳得分任务数
+    value: '17'
+    scope: MLGym+MLE-bench共19个任务，相同worker模型与执行预算，对比线性/树形/图结构搜索控制器
+  evidence: abstract（初筛，未读全文）
+- statement: 评估结果不仅度量候选解质量，还提供关于激发该候选解之假设的证据；MESH利用这一信息在单次发现运行内实现基于已实现进展（而非智能体自我评估）的信念引导递归自我改进。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出信念引导的递归自我改进框架MESH，让候选解与显式工作假设协同演化，在MLGym/MLE-bench 19个任务中17个取得最佳得分。
+  abstract_zh: 针对现有树搜索智能体主要依赖评分、忽视评估结果对底层假设的支持或反驳，提出MESH框架：高层智能体维护全局信念状态，每个工作假设包含目标候选解、基于已有证据的机制、干预方式与预期结果；低层搜索进程发展候选解，各信念按其产生的改进竞争有限的执行预算，被选信念引导一段有界执行序列以迭代应用并细化其干预，使有前景的想法能超越初始弱实现持续发展。高层智能体周期性地基于共享搜索历史联合修订全部信念，使失败的执行也能修正、重定向或替换假设，形成基于实际进展而非自我评估的信念引导递归循环。在MLGym和MLE-bench的19个任务上，相同worker模型与执行预算下，MESH对比线性、树形与图结构搜索控制器在其中17个任务上取得最佳得分。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 非核心域：LLM智能体中信念与候选解协同演化的递归自我改进（RSI）发现框架，属自我改进AI方向，按基准仅收录为summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-02'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: MESH：信念与解协同演化的递归自我改进发现框架
+relations:
+- type: same_topic
+  ref: paper:arxiv:2310.02304
+  note: 同属递归自我改进（RSI）代码生成方向，均为LLM自我改进循环方法
+- type: same_topic
+  ref: paper:arxiv:2609.19526
+  note: 同为树搜索驱动的LLM自我改进方法，MESH针对树搜索仅依赖评分的局限引入信念协同演化
+- type: same_topic
+  ref: paper:arxiv:2506.13131
+  note: 同属LLM编码智能体自动化科学/算法发现方向，均通过迭代提出-实现-评估候选解进行发现
+- type: same_topic
+  ref: paper:arxiv:2510.07841
+  note: 同属测试时LLM智能体自我改进方向

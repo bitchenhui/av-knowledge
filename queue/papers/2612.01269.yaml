@@ -1,0 +1,37 @@
+id: paper:arxiv:2612.01269
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+meta:
+  title: 'TARS: Transferable Assembly of Reusable Subtasks via Reinforcement Learning'
+  authors:
+  - Namgi Kim
+  - Sungsu Hur
+  - Jinyoung Choi
+  - Dongwan Kim
+  - Bohyung Han
+  published: '2026-12-01'
+  updated: '2026-12-01'
+  categories:
+  - cs.LG
+  - cs.CV
+  abstract: We introduce TARS (Transferable Assembly of Reusable Subtasks), a reinforcement learning-based
+    approach that enables Vision-Language Models (VLMs) to solve complex problems by dynamically assembling
+    sequences of reusable, format-verifiable subtasks. To address the scarcity of supervisory signals
+    for intermediate steps, which is the core challenge in compositional reasoning, TARS employs a composite
+    reward function that couples final-answer accuracy with the structural adherence of intermediate subtask
+    outputs. This design encourages the model to decompose complex problems into parsed, format-compliant
+    segments, effectively turning reasoning into an automatically checkable process without requiring
+    costly human-annotated traces or external semantic verifiers. We evaluate cross-task transfer performance
+    across segmentation, counting, and spatial VQA benchmarks. Our results across multiple training seeds
+    and two VLM backbones demonstrate that TARS achieves superior transfer proficiency compared to supervised
+    fine-tuning and free-form reasoning RL. These findings suggest that learning to assemble typed, verifiable
+    subtasks is an effective strategy for improving cross-task transfer in VLMs.
+  url: https://arxiv.org/abs/2612.01269
+  pdf_url: https://arxiv.org/pdf/2612.01269v1
+  version: v1
+fetched: '2026-12-02'

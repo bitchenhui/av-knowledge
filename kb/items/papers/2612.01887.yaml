@@ -1,0 +1,58 @@
+id: paper:arxiv:2612.01887
+type: paper
+title: 'ReViSE: From Expert Intervention to Corrective Visual Supervision for Iterative Policy Improvement'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.01887v1
+  url: https://arxiv.org/abs/2612.01887
+  pdf_url: https://arxiv.org/pdf/2612.01887v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-01'
+  collected: '2026-12-02'
+entities:
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: ReViSE通过前沿VLM对失败rollout进行离线诊断并生成纠正性视觉语言（VQA）监督，与成功及指令重标注失败rollout的动作数据共训VLA策略，避免专家干预与直接轨迹纠正的高成本。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 在LIBERO-PRO基准上ReViSE经三轮迭代持续提升，在相同rollout预算与任务扰动条件下超过最强基线8.40%。
+  confidence: reported
+  metrics:
+  - name: 相对最强基线提升
+    value: 8.40%
+    scope: LIBERO-PRO任务扰动、相同rollout预算
+  evidence: abstract（初筛，未读全文）
+- statement: 在真实世界零售任务上，三轮ReViSE迭代使成功率较拒绝采样微调提升11.73%。
+  confidence: reported
+  metrics:
+  - name: 成功率提升
+    value: 11.73%
+    scope: 真实零售任务、三轮迭代、对比拒绝采样微调
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 用前沿VLM离线诊断失败rollout生成纠正性视觉监督，共训VLA策略实现无需专家干预的迭代自改进。
+  abstract_zh: 针对自改进方法中成功rollout集中于策略已会做的情形、对反复失败的困难样本缺乏直接监督的问题，论文提出ReViSE迭代框架。由前沿视觉语言模型离线诊断失败rollout，标注在原指令下应操作什么、如何接近及如何交互，据此生成纠正性VQA样本；策略在纠正性VQA与成功样本及指令重标注失败样本的动作数据上共训，共享backbone的动作预测得到改进，无需专家干预或反复查询外部模型。在LIBERO-PRO上三轮迭代持续提升，相同rollout预算与任务扰动下超过最强基线8.40%；真实零售任务上三轮迭代使成功率较拒绝采样微调提升11.73%。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 具身VLA策略迭代自改进工作，属自我改进AI方向但非音视频核心域，按规则仅摘要收录。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-02'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: ReViSE：从专家干预到纠正性视觉监督的迭代策略改进
+relations:
+- type: same_topic
+  ref: paper:arxiv:2506.01551
+  note: 同属基于自身rollout的具身/导航策略自改进方向
+- type: same_topic
+  ref: paper:arxiv:2611.36868
+  note: 同属机器人策略的自我实践式迭代改进
+- type: same_topic
+  ref: paper:arxiv:2611.39809
+  note: 同属具身智能体从虚拟到真实的自改进研究

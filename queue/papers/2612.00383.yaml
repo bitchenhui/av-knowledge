@@ -1,0 +1,48 @@
+id: paper:arxiv:2612.00383
+status: reviewed
+score: 8
+track: video_image_coding
+matched:
+- ref: codec:VVC
+  count: 2
+  weight: 3
+- ref: impl:VTM
+  count: 1
+  weight: 3
+- ref: concept:QP
+  count: 1
+  weight: 1
+- ref: metric:BD-Rate
+  count: 1
+  weight: 1
+meta:
+  title: Decision-Tree-Based LFNST Index Prediction Using Boundary-Residual Hypotheses in VVC
+  authors:
+  - Ashi Agarwal
+  - Saurabh Puri
+  - Chris Joslin
+  - Charles Bonnineau
+  published: '2026-11-30'
+  updated: '2026-11-30'
+  categories:
+  - eess.IV
+  - cs.MM
+  abstract: Low-Frequency Non-Separable Transform (LFNST) is an advanced transform-coding tool in Versatile
+    Video Coding (VVC) that applies a mode-dependent non-separable transform to low-frequency primary-transform
+    coefficients. When LFNST is active, the LFNST index explicitly conveys the selected kernel. This paper
+    investigates whether the active decision between LFNST index 1 and index 2 can instead be inferred
+    from decoder-available signal context. For each candidate index, we generate an inverse-LFNST hypothesis
+    and compare it with the already reconstructed top and left residual boundaries. Boundary mismatch
+    descriptors are combined with coefficient-domain statistics and relative hypothesis features, yielding
+    191 initial candidates. Feature selection based on decision-tree impurity and permutation importance
+    produces a compact deployment model with 4 signal-derived and 5 metadata features. Experiments using
+    VTM 23.3 under All-Intra Common Test Conditions across Classes A-E and QP 22, 27, 32, and 37 yield
+    approximately 70.32% classification accuracy, with macro F1 around 0.70. Integrated VTM evaluation
+    further achieves an overall luma BD-rate reduction of 0.07%, demonstrating that the decoder-side prediction
+    can translate into a small but measurable coding gain. The results show that the selected boundary
+    and coefficient features contain predictive information.
+  url: https://arxiv.org/abs/2612.00383
+  pdf_url: https://arxiv.org/pdf/2612.00383v1
+  version: v1
+fetched: '2026-12-02'
+llm_decision: deep_read

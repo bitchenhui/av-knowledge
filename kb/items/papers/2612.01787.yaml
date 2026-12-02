@@ -1,0 +1,110 @@
+id: paper:arxiv:2612.01787
+type: paper
+title: 'Foresight-DDCM: Future Trajectory Guidance for Zero-Shot Diffusion-Based Image Compression'
+domain: video_image_coding
+research_lines:
+- generative_compression
+source:
+  channel: arxiv
+  external_id: 2612.01787v1
+  url: https://arxiv.org/abs/2612.01787
+  pdf_url: https://arxiv.org/pdf/2612.01787v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-01'
+  collected: '2026-12-02'
+  updated: '2026-12-02'
+entities:
+- ref: concept:DiffusionPrior
+  role: subject
+- ref: metric:BD-Rate
+  role: measured_by
+- ref: metric:PSNR
+  role: measured_by
+- ref: metric:MS-SSIM
+  role: measured_by
+- ref: metric:LPIPS
+  role: measured_by
+- ref: metric:DISTS
+  role: measured_by
+claims:
+- statement: Foresight-DDCM 通过未来步前瞻（FSL）、未来到当前梯度转移（FCGT）与 RGB 重建反馈（RGB-FB），使码本原子选择考虑对后续去噪轨迹的影响，缓解低码率下的细节丢失。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 在 Kodak24、DIV2K、CLIC 2020 上，相对最新零样本方法 Turbo-DDCM，Foresight-DDCM 平均 BD-rate（PSNR）降低 31.4%。
+  confidence: reported
+  metrics:
+  - name: BD-Rate (PSNR)
+    value: 31.4%
+    scope: 平均降幅，相对 Turbo-DDCM，Kodak24/DIV2K/CLIC 2020
+  evidence: abstract（初筛，未读全文）
+- statement: 在相同测试集上，平均 BD-rate（MS-SSIM）降低 15.9%。
+  confidence: reported
+  metrics:
+  - name: BD-Rate (MS-SSIM)
+    value: 15.9%
+    scope: 平均降幅，相对 Turbo-DDCM，Kodak24/DIV2K/CLIC 2020
+  evidence: abstract（初筛，未读全文）
+- statement: Foresight-DDCM 在感知指标 LPIPS 与 DISTS 上保持竞争力。
+  confidence: reported
+  metrics:
+  - name: LPIPS
+    value: competitive
+    scope: 相对 Turbo-DDCM，无具体数值
+  - name: DISTS
+    value: competitive
+    scope: 相对 Turbo-DDCM，无具体数值
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 用未来去噪轨迹前瞻引导码本原子选择的零样本扩散图像压缩方法，较Turbo-DDCM显著降低BD-rate。
+  abstract_zh: 现有零样本扩散图像压缩通过从离散码本中选取噪声向量（原子）引导去噪器重建图像，但原子选择未考虑其对后续去噪的影响，导致低码率下细节丢失。Foresight-DDCM 引入轨迹感知引导：未来步前瞻（FSL）评估原子选择对后续去噪的影响，未来到当前梯度转移（FCGT）将前瞻信息转化为离散原子选择的替换分数；RGB重建反馈（RGB-FB）利用解码干净潜像预测的重建误差在最后去噪步引导原子选择。在
+    Kodak24、DIV2K 与 CLIC 2020 上，相对最新零样本方法 Turbo-DDCM 平均 BD-rate（PSNR）降低31.4%、（MS-SSIM）降低15.9%，LPIPS 与
+    DISTS 保持竞争力。
+  deep_dive: docs/auto/2612.01787.md
+  research_brief:
+    method: Foresight-DDCM 在 Turbo-DDCM 码本框架上做纯编码端前瞻引导：FSL 以两步后验均值误差 LFSL=‖A_{t−1}r_{t−1}+B_{t−1}(A_t
+      r_t−σ_t z′_t)‖² 评估原子组合 [p.5]，FCGT 经一次 VJP 把该损失梯度转为全码本原子替换分数做离散搜索 [p.5-6][p.12]，RGB-FB 在最后 r=3 个码本步反传
+      VAE 解码器的 RGB 重建误差与残差融合选码 [p.6][p.11]。
+    findings:
+    - 在 Kodak24/DIV2K/CLIC 2020（512×512、SD 2.1 Base fp16、T=30、K=16384、C=1）上，相对 Turbo-DDCM 三数据集平均 BD-rate：PSNR
+      −31.4%、MS-SSIM −15.9%，解码复杂度不变 [p.1][p.7]。
+    - 组件消融（与 Kodak/M=100/三种子口径一致的 25.29/0.120）：基线 24.39 dB → +FSL 24.56 → +RGB-FB 25.18 → 联合 25.29 dB（+0.90
+      dB），联合时 LPIPS 追平最低 0.120 但 DISTS 由 0.073 升至 0.075 [p.7]。
+    - FCGT 筛选与逐候选直接评估在报告精度下质量持平（PSNR 25.29、LPIPS 0.120）而编码时间 4.657 s vs 72.030 s（约 15.5× 提速）；条件为 Kodak、M=100、q=2、n=10、r=3、三种子均值
+      [p.7][p.8][p.15]。
+    - 迁移到 DiffC（联合配置）：PSNR BD-rate −14.40%、MS-SSIM −5.84%，LPIPS/DISTS 分别 +1.45%/+3.26%；单独 RGB-FB 时四指标全部改善（−12.98%/−6.75%/−1.37%/−4.37%）[p.7][p.15]。
+    - 低码率感知代价：0.0240 bpp 处三数据集 PSNR/MS-SSIM 均优于 Turbo-DDCM 但 LPIPS 与 DISTS 上升，主表未覆盖 0.024 bpp 以下操作点 [p.15][p.16]。
+    limitation: 收益集中于保真度侧且全部代价在编码端：编码时间约 12 倍于 Turbo-DDCM（4.657 s vs 0.392 s/512² 图），感知指标在低码率变差，FSL 接受准则只保证前瞻损失下降而非最终重建误差，多步前瞻扩展未评估
+      [p.7][p.13][p.15]。
+    review_status: model_extracted
+    source_sha256: 2902d205f4a45ec77295bdff3e7ed434ee52ee23a2a36a179007ff8eb9629509
+    source_locations:
+    - https://arxiv.org/pdf/2612.01787v1#page=1
+    - https://arxiv.org/pdf/2612.01787v1#page=5
+    - https://arxiv.org/pdf/2612.01787v1#page=6
+    - https://arxiv.org/pdf/2612.01787v1#page=7
+    - https://arxiv.org/pdf/2612.01787v1#page=8
+    - https://arxiv.org/pdf/2612.01787v1#page=11
+    - https://arxiv.org/pdf/2612.01787v1#page=12
+    - https://arxiv.org/pdf/2612.01787v1#page=15
+    - https://arxiv.org/pdf/2612.01787v1#page=16
+assessment:
+  relevance: high
+  decision: deep_read
+  reason: 核心域零样本扩散图像压缩方法创新，以未来去噪轨迹引导码本原子选择，相对最新零样本方法取得大幅BD-rate增益，值得深度阅读。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-02'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: Foresight-DDCM：面向零样本扩散图像压缩的未来轨迹引导
+relations:
+- type: same_topic
+  ref: paper:arxiv:2505.16687
+  note: 同属基于扩散模型的图像压缩研究线
+- type: same_topic
+  ref: paper:arxiv:2505.08281
+  note: 扩散先验辅助的低码率图像压缩，与本文扩散引导压缩主题相近
+- type: same_topic
+  ref: paper:arxiv:2606.22371
+  note: 零样本生成式（扩散先验）压缩，与本文零样本扩散压缩思路相关

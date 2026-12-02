@@ -1,10 +1,22 @@
-generated: '2026-12-01'
-count: 1119
+generated: '2026-12-02'
+count: 1122
 by_kind:
-  research: 618
+  research: 621
   release: 55
   standard: 446
 facts:
+- date: '2026-12-01'
+  entity: concept:SelfImprovement
+  kind: research
+  fact: 提出信念引导的递归自我改进框架MESH，让候选解与显式工作假设协同演化，在MLGym/MLE-bench 19个任务中17个取得最佳得分。
+  evidence: paper:arxiv:2612.00733
+  url: https://arxiv.org/abs/2612.00733
+- date: '2026-12-01'
+  entity: concept:DiffusionPrior
+  kind: research
+  fact: 用未来去噪轨迹前瞻引导码本原子选择的零样本扩散图像压缩方法，较Turbo-DDCM显著降低BD-rate。
+  evidence: paper:arxiv:2612.01787
+  url: https://arxiv.org/abs/2612.01787
 - date: '2026-11-30'
   entity: concept:SelfImprovement
   kind: research
@@ -29,6 +41,12 @@ facts:
   fact: 首个完全运行在消费级Apple Silicon上的LLM自我改进循环LDV-RSI，用冻结确定性验证器加配对置换检验替代LLM判官做保留/回滚门控。
   evidence: paper:arxiv:2611.40944
   url: https://arxiv.org/abs/2611.40944
+- date: '2026-11-30'
+  entity: codec:VVC
+  kind: research
+  fact: 利用解码端可得信号生成逆LFNST假设并与重建残差边界比对，用决策树预测LFNST索引，在VTM All-Intra下取得约0.07%亮度BD-rate增益。
+  evidence: paper:arxiv:2612.00383
+  url: https://arxiv.org/abs/2612.00383
 - date: '2026-11-29'
   entity: concept:SelfImprovement
   kind: research
@@ -1557,7 +1575,7 @@ facts:
 - date: '2026-06-25'
   entity: org:Via-LA
   kind: research
-  fact: WIPO 与 Via LA 合作，扩展其经专利池核实的标准必要专利数据覆盖。
+  fact: WIPO与Via LA达成合作，扩展其经专利池验证的标准必要专利数据资源。
   evidence: industry_news:viala:wipo-expands-pool-verified-sep-data-with-via-licensing-allia
   url: https://ipfray.com/wipo-expands-pool-verified-sep-data-with-via-licensing-alliance-partnership/
 - date: '2026-06-23'

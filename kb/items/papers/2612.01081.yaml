@@ -1,0 +1,55 @@
+id: paper:arxiv:2612.01081
+type: paper
+title: Student Decisions Also Matter in On-Policy Distillation
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.01081v1
+  url: https://arxiv.org/abs/2612.01081
+  pdf_url: https://arxiv.org/pdf/2612.01081v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-01'
+  collected: '2026-12-02'
+entities:
+- ref: concept:LLM
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: 在线策略蒸馏（OPD）会退化学生模型已有能力：在学生原本可正确求解的样例上，教师信号反而引导学生犯错。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: SSA通过识别学生答对轨迹、定位教师概率低于学生的token，并按师生分歧度自适应生成阻力，降低教师与学生能力冲突处的学习压力。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 在多组师生规模组合的数学推理任务上，SSA相较基线减少学生既有能力损失、学到更多新知识，并在多个测试基准上表现更优。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 发现在线策略蒸馏会损害学生既有能力，提出选择性自锚定SSA在师生分歧token处施加阻力以保护学生能力。
+  abstract_zh: 论文指出在线策略蒸馏（OPD）存在一个被忽视的问题：在学生原本能正确求解的样例上，教师信号会引导学生犯错，导致蒸馏后学生既有能力退化。为此提出Selective Self-Anchoring（SSA）：识别学生已能答对的轨迹，定位教师概率低于学生的token（即与学生选择相悖处），并按师生分歧程度自适应生成阻力，削弱教师在这些位置的监督压力。在多个数学推理任务、多组师生规模组合上的实验表明，相比基线，SSA在蒸馏中减少了既有能力损失，同时获取更多新知识，并在多个测试基准上取得更好成绩。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 属于LLM自改进方向（在线策略蒸馏），非音视频核心域，按基准收录为摘要级。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-02'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 在线策略蒸馏中学生的决策同样重要
+relations:
+- type: same_topic
+  ref: paper:arxiv:2609.33181
+  note: 同属基于在线策略蒸馏（OPD）的LLM自进化研究方向
+- type: same_topic
+  ref: paper:arxiv:2610.12855
+  note: 同样关注LLM自改进过程中的能力退化及缓解方法
+- type: same_topic
+  ref: paper:arxiv:2609.39306
+  note: 同属迭代自蒸馏中稳定性/能力坍缩防护问题
+- type: same_topic
+  ref: paper:arxiv:2210.11610
+  note: 同属LLM自改进（self-improvement）研究脉络

@@ -1,0 +1,77 @@
+id: paper:arxiv:2612.02192
+type: paper
+title: 'Beyond perceptual quality: estimating the fidelity of surgical video restoration from imperfect
+  re-observations'
+domain: quality_assessment
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.02192v1
+  url: https://arxiv.org/abs/2612.02192
+  pdf_url: https://arxiv.org/pdf/2612.02192v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-01'
+  collected: '2026-12-02'
+entities:
+- ref: concept:IQA
+  role: subject
+- ref: metric:LPIPS
+  role: compared_against
+- ref: codec:AVC
+  role: uses
+claims:
+- statement: 在88个测试视频、0.3px模糊条件下，ACE-D按保真度排序修复器的准确度比LPIPS对齐参考高出4.6个百分点（99%置信区间大于零）
+  confidence: reported
+  metrics:
+  - name: 排序准确度提升
+    value: 4.6个百分点
+    scope: 88个测试视频、0.3px模糊，对比LPIPS对齐参考，99%区间高于零
+  evidence: abstract（初筛，未读全文）
+- statement: 同一条件下ACE-D比warped-reference MSE的保真度排序准确度高出17.2个百分点
+  confidence: reported
+  metrics:
+  - name: 排序准确度提升
+    value: 17.2个百分点
+    scope: 88个测试视频、0.3px模糊，对比warped-reference MSE
+  evidence: abstract（初筛，未读全文）
+- statement: 对齐参考MSE在398个真实目标中将高斯平滑误判为改进的比例为57-75%，而ACE-D判定为0，显示其对模糊偏好具有免疫力
+  confidence: reported
+  metrics:
+  - name: 误判高斯平滑为改进比例
+    value: 57-75%
+    scope: 398个真实目标，warped-reference MSE
+  - name: 误判高斯平滑为改进比例
+    value: '0'
+    scope: 398个真实目标，ACE-D
+  evidence: abstract（初筛，未读全文）
+- statement: 尽管有损压缩破坏SURE类估计器的高斯噪声模型，ACE-D在0.6px模糊、H.264压缩至Cholec80十分之一码率下仍保持保真度优势
+  confidence: reported
+  metrics:
+  - name: 码率下限
+    value: Cholec80码率的十分之一
+    scope: 0.6px模糊，H.264压缩鲁棒性实验
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出ACE-D，无需真值即可从错位带噪的邻近帧重观测估计手术视频修复的像素保真度
+  abstract_zh: 论文指出两类无真值评估协议均有偏：对齐受限的邻近帧参考偏好模糊，无参考指标偏好凭空生成的细节。方法上，在未知模糊下保真度只能相对最锐利观测传递函数进行识别，可由带能量比估计相对传递而无需逐像素对应；ACE-D据此对修复输出的Stein无偏风险估计（SURE）做反卷积，并加入一致性校正的重观测项。在HeiChole、Cholec80与PitVis上的预注册验证中，88个测试视频、0.3px模糊下，ACE-D按保真度排序修复器比LPIPS对齐参考准确4.6个百分点、比对齐参考MSE准确17.2个百分点。398个真实目标中，对齐参考MSE将高斯平滑误判为改进的比例达57-75%，而ACE-D为0；且在0.6px模糊、H.264压缩至Cholec80十分之一码率时仍保持保真度优势。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 提出无真值估计手术视频修复保真度的ACE-D方法，属质量评估域而非核心编码域，且面向医学视频场景
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-02'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 超越感知质量：从不完美重观测估计手术视频修复的保真度
+relations:
+- type: same_topic
+  ref: paper:arxiv:2607.27628
+  note: 同为无参考保真度预测：BlindPSNR面向低照度增强的无参考保真度，ACE-D面向手术视频修复的无真值保真度估计
+- type: same_topic
+  ref: paper:arxiv:2605.25940
+  note: 均关注视频超分/修复场景下质量模型的准确性与偏差问题
+- type: same_topic
+  ref: paper:arxiv:2608.08508
+  note: 均涉及超分辨率修复与其质量评估方法的联合研究

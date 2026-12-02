@@ -1,0 +1,52 @@
+id: paper:arxiv:2612.02192
+status: reviewed
+score: 5
+track: quality_assessment
+matched:
+- ref: codec:AVC
+  count: 1
+  weight: 3
+- ref: concept:IQA
+  count: 1
+  weight: 1
+- ref: metric:LPIPS
+  count: 1
+  weight: 1
+meta:
+  title: 'Beyond perceptual quality: estimating the fidelity of surgical video restoration from imperfect
+    re-observations'
+  authors:
+  - Bowen Xiang
+  - Xiao Yu
+  - Mingze Xu
+  - Sunny Gu
+  - Yingxu Hao
+  - Haoran Zhang
+  published: '2026-12-01'
+  updated: '2026-12-01'
+  categories:
+  - eess.IV
+  - cs.CV
+  abstract: 'Restored surgical video is usually evaluated without ground truth, against neighbouring frames
+    warped onto the output or with no-reference quality scores. Clinically, what matters is fidelity to
+    the tissue. We show that both families of protocols are biased: registration-limited references reward
+    blur, and no-reference metrics reward invented detail. We then ask what imperfect re-observations
+    can verify: neighbouring frames that see the tissue more sharply but are misregistered and noisy.
+    Under unknown blur, fidelity is identifiable only relative to the sharpest observed transfer, and
+    relative transfers can be estimated from band-energy ratios without pixel-wise correspondence. ACE-D
+    estimates a restorer''s pixel fidelity without ground truth: it deconvolves the target''s Stein''s
+    unbiased risk estimate (SURE) by this relative transfer, adds a coherence-corrected re-observation
+    term, and reports its evidence coverage. A pre-registered programme on HeiChole, Cholec80 and PitVis
+    validated ACE-D on separate development and test data. On 88 test videos at 0.3px blur, ACE-D ordered
+    restorers by fidelity more accurately than LPIPS against a warped reference, by 4.6 percentage points,
+    and than warped-reference mean squared error (MSE), by 17.2 points (99% intervals above zero), also
+    among practical restorers. Where the ground-truth criteria disagreed, the protocols split along fidelity
+    versus perception. On 398 real targets, warped-reference MSE rated Gaussian smoothing an improvement
+    in 57-75% of targets; ACE-D did so on none. Lossy compression breaks the Gaussian noise model of SURE-type
+    estimators, yet at 0.6px blur ACE-D kept its fidelity advantage under H.264 down to a tenth of the
+    bit rate of Cholec80.'
+  url: https://arxiv.org/abs/2612.02192
+  pdf_url: https://arxiv.org/pdf/2612.02192v1
+  version: v1
+fetched: '2026-12-02'
+llm_decision: summary_only
