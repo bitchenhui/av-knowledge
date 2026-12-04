@@ -1,0 +1,78 @@
+id: paper:arxiv:2612.04773
+type: paper
+title: Self-Modification Without Self-Improvement? Self-Applying Improvers under Matched Budgets in LLM-Driven
+  Algorithm Design
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.04773v1
+  url: https://arxiv.org/abs/2612.04773
+  pdf_url: https://arxiv.org/pdf/2612.04773v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-03'
+  collected: '2026-12-04'
+entities:
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: 在嵌套调用上限相同的条件下，自应用改进器（R）与固定驱动器（F）在第5代达到统计等效（δ=0.05），自我改写未带来超越固定驱动器的收益。
+  confidence: reported
+  metrics:
+  - name: Δ(R−F)
+    value: '+0.003'
+    scope: IOHprofiler 六个伪布尔问题、30个区块、第5代；90% CI [-0.027, +0.032]，等效边界δ=0.05
+  evidence: abstract（初筛，未读全文）
+- statement: 固定驱动器相对冻结种子改进器的增益为+0.044，低于δ，因此等效性检验不能排除R在δ以内的优势。
+  confidence: reported
+  metrics:
+  - name: Δ(F−种子)
+    value: '+0.044'
+    scope: 第5代，低于等效边界δ=0.05
+  evidence: abstract（初筛，未读全文）
+- statement: 提高资源上限后，自应用路线反而略差于固定驱动器。
+  confidence: reported
+  metrics:
+  - name: Δ(R−F)
+    value: '-0.019'
+    scope: 更高资源上限；90% CI [-0.036, -0.002]，在±δ等效区间内
+  evidence: abstract（初筛，未读全文）
+- statement: 换用更弱的种子改进器时，自应用明显不及固定驱动器，但两者均优于该弱种子；差距主要来自三个问题，且在盲目补跑批次中比原批次更大。
+  confidence: reported
+  metrics:
+  - name: Δ(R−F)
+    value: '-0.055'
+    scope: 较弱种子设定；95% CI [-0.107, -0.003]
+  evidence: abstract（初筛，未读全文）
+- statement: 自应用确实引发了实质性的自我改写（改进器中位数代码量增长逾5倍），说明形态上的自我修改与功能上的自我改进可以分离。
+  confidence: reported
+  metrics:
+  - name: 改进器中位数行数
+    value: 24→127
+    scope: 自应用谱系，行数
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 在等资源预算下，LLM改进器自我改写虽发生，但并未优于固定驱动器，即自我修改未必带来自我改进。
+  abstract_zh: 论文在IOHprofiler的四个实验中，比较了LLM改进器自我应用（R）与基于冻结种子改进器的固定驱动器（F），两者嵌套调用上限相同，预设等效边界δ=0.05。R确实反复改写自身，改进器中位数代码量从24行增至127行，但第5代时R与F性能差Δ=+0.003（90%
+    CI [-0.027, +0.032]），落入等效区间；F相对种子仅+0.044（低于δ）。在更高资源上限下R略差于F（Δ=-0.019），换成更弱的种子时R显著不及F（Δ=-0.055，95%
+    CI [-0.107, -0.003]），且差距主要集中于三个问题。结论：自我修改不必然意味着自我改进，在共享资源约束下与固定驱动器对比可以区分二者。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: LLM驱动算法设计中的自我改写实证研究，属自我改进AI域（非核心编码域），按规则仅做初筛摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-04'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 自我修改不等于自我改进？预算匹配下LLM驱动算法设计中的改进器自应用
+relations:
+- type: same_topic
+  ref: paper:arxiv:2401.02051
+  note: 同属LLM驱动的自动算法/启发式设计（EoH类工作流），本文在其框架语境下检验自应用改写的效果
+- type: same_topic
+  ref: paper:arxiv:2610.27610
+  note: 同为对递归自我改进声明做受控实证审计的工作，强调以证据而非口号评估自改进

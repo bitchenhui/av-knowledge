@@ -1,0 +1,53 @@
+id: paper:arxiv:2612.03069
+type: paper
+title: 'From Self-Correction to Self-Evolution: Agentic Test-Time Learning for Mathematical Reasoning'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.03069v1
+  url: https://arxiv.org/abs/2612.03069
+  pdf_url: https://arxiv.org/pdf/2612.03069v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-02'
+  collected: '2026-12-04'
+entities:
+- ref: concept:RSI
+  role: builds_on
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: SC2SE在参数冻结且无需真值答案反馈的条件下，通过解题、逐步纠错、技能演化与角色校准四个协作智能体，形成纠错→技能积累→技能辅助答题→进一步纠错的测试时自进化闭环。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 技能辅助生成的初始答案平均准确率（ACC）高于所对比的RSI基线。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 经进一步纠错后，SC2SE平均ACC较对比基线中的最高平均ACC提升14.3个百分点。
+  confidence: reported
+  metrics:
+  - name: 平均准确率提升
+    value: +14.3个百分点
+    scope: 4个主流大语言模型×5个公开数学数据集同池评估，锚点为对比RSI基线中的最高平均ACC
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出SC2SE测试时自进化框架，将纠错经验蒸馏为可复用技能，数学推理平均ACC较对比基线最高值提升14.3个百分点。
+  abstract_zh: 论文提出SC2SE，一个面向数学推理的智能体式测试时学习框架，在模型参数冻结且无需真值答案反馈的条件下运行。框架由解题、逐步纠错、技能演化与角色校准四个协作智能体组成，将纠错经验蒸馏为技能，并在技能聚合前后校验其是否适配求解角色，形成"纠错→技能积累→技能辅助答题→进一步纠错"的测试时自进化闭环。在四个主流大语言模型与五个公开数学数据集上的同池评估显示，技能辅助的初始答案平均准确率已高于对比的RSI基线；经进一步纠错后，SC2SE平均ACC较基线中最高值提升14.3个百分点。组件对比与过程案例分析支持自我纠错与技能积累的互补作用。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 属于LLM自我纠错与递归自我改进（测试时技能积累）研究，与音视频核心技术无关，按非核心域以summary_only收录。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-04'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 从自我纠错到自我进化：面向数学推理的智能体测试时学习
+relations:
+- type: same_topic
+  ref: paper:arxiv:2210.11610
+  note: 同属LLM自我改进研究，本文以自我纠错结合技能积累并与其类RSI基线对比
+- type: same_topic
+  ref: paper:arxiv:2609.33867
+  note: 同属基于技能演化/积累的递归自我改进路线

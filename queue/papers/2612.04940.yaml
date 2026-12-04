@@ -1,0 +1,29 @@
+id: paper:arxiv:2612.04940
+status: skipped
+score: 0
+track: audio_coding
+matched: []
+meta:
+  title: 2D Learned Speech Compression with Content-Adaptive Time-Frequency Modeling
+  authors:
+  - Yuhan Liu
+  - Jun Xu
+  - Fengxi Zhang
+  - Zhengxue Cheng
+  - Li Song
+  published: '2026-12-03'
+  updated: '2026-12-03'
+  categories:
+  - eess.AS
+  abstract: Neural speech codecs often compress speech into a one-dimensional sequence, making it difficult
+    to model time and frequency explicitly across sampling rates. We introduce CA2D, a codec that applies
+    learned image compression to the two-dimensional time-frequency field of a complex short-time Fourier
+    transform. CA2D organizes tokens according to local content, stabilizes entropy skipping, and merges
+    coded streams into a compact bitstream. A single 69M-parameter model processes speech at 16, 24, and
+    48 kHz without sampling-rate-specific branches. At around 800 bps, CA2D achieves quality comparable
+    to or better than BigCodec (159M parameters, 1040 bps). At 48 kHz, its quality is comparable to that
+    of FlowDec operating at 6 kbps.
+  url: https://arxiv.org/abs/2612.04940
+  pdf_url: https://arxiv.org/pdf/2612.04940v1
+  version: v1
+fetched: '2026-12-04'

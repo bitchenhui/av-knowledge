@@ -1,0 +1,69 @@
+id: paper:arxiv:2612.04936
+type: paper
+title: 'Copanion: Towards a Trustworthy Autonomous Research Agent'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.04936v1
+  url: https://arxiv.org/abs/2612.04936
+  pdf_url: https://arxiv.org/pdf/2612.04936v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-03'
+  collected: '2026-12-04'
+entities:
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: 在开放式科研、ML 工程与 LLM 后训练任务上，Copanion 的论文评审得分较最强基线提升 7.0%
+  confidence: reported
+  metrics:
+  - name: 论文评审得分提升
+    value: 7.0%
+    scope: 相对最强基线，跨开放式科研/ML 工程/LLM 后训练任务
+  evidence: abstract（初筛，未读全文）
+- statement: 在 LLM 后训练任务上，Copanion 的推理准确率比 Codex 高 25%
+  confidence: reported
+  metrics:
+  - name: 推理准确率提升
+    value: 25%
+    scope: 相对 Codex，LLM 后训练任务
+  evidence: abstract（初筛，未读全文）
+- statement: 证据审计显示 Copanion 产出工件完整性更高，每条论断所需文件读取次数较最佳基线减少 51.7%
+  confidence: reported
+  metrics:
+  - name: 每论断文件读取次数减少
+    value: 51.7%
+    scope: 相对最佳基线，证据审计口径
+  evidence: abstract（初筛，未读全文）
+- statement: Copanion 开发的推荐模型性能超越人类设计的 SOTA 方法与 Codex 开发的方法
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出可信自动科研智能体 Copanion，融合自我改进、证据可审计与人机协同三原则。
+  abstract_zh: 针对现有自主科研系统易陷入局部探索、产生幻觉结论且难以监督干预的问题，作者提出可信自动研究的三大原则：自我改进、可审计性与人类能动性。Copanion 将自主探索与间歇性人类参与结合，集成经验驱动的方法演化、结构化证据契约、交互式生成式
+    UI 报告，以及主动/被动人类引导与预算感知执行。在开放式科研、ML 工程与 LLM 后训练任务上，其论文评审得分较最强基线提升 7.0%，开发的推荐模型超越人类设计 SOTA 与 Codex 方法，后训练推理准确率较
+    Codex 高 25%。证据审计显示每论断文件读取次数较最佳基线减少 51.7%，案例研究证明人类引导可纠正目标漂点并重启停滞探索。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 自主科研智能体工作，属自我改进 AI 域而非核心视频/图像编码域，按收录规则仅做初筛摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-04'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: Copanion：迈向可信的自主研究智能体
+relations:
+- type: same_topic
+  ref: paper:arxiv:2506.13131
+  note: 同为面向科学/算法发现的自主研究智能体（AlphaEvolve），与 Copanion 同属 Auto-Research 智能体方向
+- type: same_topic
+  ref: paper:arxiv:2504.18765
+  note: 同为基于 LLM 智能体的 Auto Research 愿景与系统工作
+- type: same_topic
+  ref: paper:arxiv:2507.17131
+  note: 同为自我改进智能体中引入人类在环引导（human agency）的工作

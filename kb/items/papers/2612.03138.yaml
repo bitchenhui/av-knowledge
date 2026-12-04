@@ -1,0 +1,97 @@
+id: paper:arxiv:2612.03138
+type: paper
+title: Lightweight No-Reference Video Quality Assessment for Consumer Devices With Dual Heterogeneously
+  Pre-Trained CNNs and Trainable-Range Control
+domain: quality_assessment
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.03138v1
+  url: https://arxiv.org/abs/2612.03138
+  pdf_url: https://arxiv.org/pdf/2612.03138v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-02'
+  collected: '2026-12-04'
+  updated: '2026-12-04'
+entities:
+- ref: concept:IQA
+  role: subject
+- ref: concept:QoE
+  role: uses
+- ref: dataset:ImageNet
+  role: uses
+claims:
+- statement: 在VSFA基线上叠加ImageNet-1k与KonIQ-10k双重预训练CNN特征提取及可训练范围控制微调，可在四个真实场景VQA数据库上显著提升SROCC，且不增加推理成本。
+  confidence: reported
+  metrics:
+  - name: SROCC
+    value: '0.840'
+    scope: KoNViD-1k，改进模型（基线VSFA为0.772）
+  - name: SROCC
+    value: '0.881'
+    scope: CVD2014，改进模型（基线VSFA为0.860）
+  - name: SROCC
+    value: '0.805'
+    scope: LIVE-Qualcomm，改进模型（基线VSFA为0.777）
+  - name: SROCC
+    value: '0.751'
+    scope: LIVE-VQC，改进模型（基线VSFA为0.708）
+  evidence: abstract（初筛，未读全文）
+- statement: 基于MobileNetV3的双分支设计在保持极低计算量的同时提升精度，适用于消费设备预算。
+  confidence: reported
+  metrics:
+  - name: SROCC
+    value: '0.818'
+    scope: KoNViD-1k，MobileNetV3双分支设计（基线0.781）
+  - name: 计算量
+    value: 4.4 GMACs
+    scope: 每帧960×540，约为单个ResNet-50的十分之一
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 双异构预训练CNN提取互补特征并仅微调末层的轻量NR-VQA，四大VQA库SROCC全面超越VSFA基线，算力约为单ResNet-50的1/10。
+  abstract_zh: 针对智能手机等消费设备上无需上传用户视频即可估计感知视频质量（进而管理QoE）的需求，提出轻量级无参考视频质量评估（NR-VQA）模型。方法仅在特征提取阶段改进：用任意两个数据库（ImageNet-1k分类与KonIQ-10k图像质量回归）预训练的两种CNN提取互补特征，时序模块保持不变；引入可训练范围控制，仅在视频帧上微调各CNN的末层，且只有当验证性能提升时才采纳，推理成本零增加。在KoNViD-1k、CVD2014、LIVE-Qualcomm、LIVE-VQC四个真实内容数据库上，将VSFA基线的SROCC分别从0.772、0.860、0.777、0.708提升到0.840、0.881、0.805、0.751。基于MobileNetV3的双分支设计在KoNViD-1k上达到0.818，每帧960×540仅需4.4
+    GMACs，约为单个ResNet-50的十分之一。
+  deep_dive: docs/auto/2612.03138.md
+  research_brief:
+    method: 在 VSFA 框架内仅替换特征提取级：两个同构 CNN 分别以 ImageNet-1k 分类与 KonIQ-10k 质量回归异构预训练、GAP⊕GSP 拼接为帧特征，三步解耦训练（时序模块
+      2000 epochs → 帧级标签微调末 n 层 5 epochs → 重训时序模块）中以验证 SROCC 在冻结/微调两候选间守卫采纳，n=9 按整块粒度微调、BN 统计冻结，推理结构不变
+      [p.2][p.3]
+    findings:
+    - ResNet-50 骨干、四库十随机 split（60/20/20、T=32 帧、4 参数 logistic 后）平均测试 SROCC 从 VSFA† 的 0.772/0.860/0.777/0.708
+      升至 0.840/0.881/0.805/0.751（KoNViD-1k/CVD2014/LIVE-Qualcomm/LIVE-VQC；配对 t 检验 p<0.001、0.014、0.021、<0.001）[p.3]
+    - MobileNetV3-Large 双骨干 4.4 GMACs/960×540 帧（约单 ResNet-50 的 1/10）、5.9 M 参数，KoNViD-1k 十 split 平均 SROCC
+      0.818，高于单 ImageNet（0.781）/单 KonIQ（0.805）/冻结双 CNN（0.805），逐 split 胜出 10/10、9/10、8/10（p<0.001、0.005、0.001）[p.1][p.4]
+    - 可训练范围 n 在双 ResNet-50、KoNViD-1k 上呈倒 U：n=0/3/9/18/48 对应 SROCC 0.803/0.815/0.840/0.839/0.798，n=48 全层微调时验证守卫在
+      10 个 split 中 8 个回退到冻结 CNN [p.4]
+    - 微调增益随库而异：相对冻结双 CNN，KoNViD-1k +0.037、CVD2014 +0.006，LIVE-Qualcomm 与 LIVE-VQC 在守卫下与冻结持平（差异 ≤0.002
+      SROCC），增益不随训练视频数单调 [p.3][p.4]
+    limitation: 结论限定于四个小规模 UGC 库（208–1,200 视频）、ImageNet-1k+KonIQ-10k 这一预训练对与 T=32 帧采样协议；最优微调深度 n 随库变化且机理未明，端上实测时延与能耗未报告，也未与
+      LSVQ 训练的重量级 SOTA 做同协议精度对比 [p.3][p.4]
+    review_status: model_extracted
+    source_sha256: a90b92bc9d91f28ddd31ffb00a5bd2108a89e460d487465ed0b9a5f24e9ead30
+    source_locations:
+    - https://arxiv.org/pdf/2612.03138v1#page=1
+    - https://arxiv.org/pdf/2612.03138v1#page=2
+    - https://arxiv.org/pdf/2612.03138v1#page=3
+    - https://arxiv.org/pdf/2612.03138v1#page=4
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 无参考视频质量评估论文，属质量评估域（非核心编码域，按规则仅摘要收录），端侧轻量NR-VQA直接服务于QoE管理，域内相关性高。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-04'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 面向消费设备的轻量级无参考视频质量评估：双重异构预训练CNN与可训练范围控制
+relations:
+- type: same_topic
+  ref: paper:arxiv:2202.12987
+  note: 同属视频质量/流媒体QoE评估研究方向，本工作为端侧无参考VQA方法
+- type: same_topic
+  ref: paper:arxiv:2408.11982
+  note: 同属视频质量评估（VQA）主题，本工作聚焦真实内容NR-VQA
+- type: same_topic
+  ref: paper:arxiv:2303.09818
+  note: 同属无参考/盲QoE与视频质量评估方向，均面向流媒体场景

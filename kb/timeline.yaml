@@ -1,10 +1,22 @@
-generated: '2026-12-02'
-count: 1122
+generated: '2026-12-04'
+count: 1124
 by_kind:
-  research: 621
+  research: 623
   release: 55
   standard: 446
 facts:
+- date: '2026-12-03'
+  entity: concept:SelfImprovement
+  kind: research
+  fact: 提出可信自动科研智能体 Copanion，融合自我改进、证据可审计与人机协同三原则。
+  evidence: paper:arxiv:2612.04936
+  url: https://arxiv.org/abs/2612.04936
+- date: '2026-12-02'
+  entity: concept:IQA
+  kind: research
+  fact: 双异构预训练CNN提取互补特征并仅微调末层的轻量NR-VQA，四大VQA库SROCC全面超越VSFA基线，算力约为单ResNet-50的1/10。
+  evidence: paper:arxiv:2612.03138
+  url: https://arxiv.org/abs/2612.03138
 - date: '2026-12-01'
   entity: concept:SelfImprovement
   kind: research

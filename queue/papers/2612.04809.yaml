@@ -1,0 +1,41 @@
+id: paper:arxiv:2612.04809
+status: skipped
+score: 2
+track: video_image_coding
+matched:
+- ref: concept:RDO
+  count: 2
+  weight: 1
+- ref: metric:PSNR
+  count: 1
+  weight: 1
+meta:
+  title: 'ZSHSI: Zero-Shot Hyperspectral Compression via Spectral Dimensionality Reduction'
+  authors:
+  - Mengyu Zhao
+  - Yongyu Xie
+  - Ali Zafari
+  - Shirin Jalali
+  published: '2026-12-03'
+  updated: '2026-12-03'
+  categories:
+  - eess.IV
+  abstract: Hyperspectral images (HSIs) capture scene information across numerous spectral bands, exhibiting
+    strong spectral redundancy that can be exploited for compression. We propose ZSHSI, a zero-shot HSI
+    compression framework that combines PCA-based spectral dimensionality reduction with two neural coding
+    interfaces, without requiring external HSI training data. PCA transforms the original HSI into a small
+    number of spatial coefficient maps, which are compressed using either pretrained or per-image neural
+    codecs. For pretrained coding, we develop a coefficient-map-level rate-distortion optimization (RDO)
+    scheme to select the coding model and quality level for each map, or skip it, based on reconstructed-HSI
+    distortion and bitrate. For per-image coding, we adapt per-image neural codecs to jointly encode coefficient
+    maps using shared latent representations and network parameters optimized under an HSI-domain rate-distortion
+    objective. We evaluate ZSHSI on four natural-image datasets and four remote-sensing scenes against
+    conventional, RGB-based, and HSI-specific compression baselines. Across the evaluated datasets and
+    scenes, both coding interfaces achieve improved PSNR relative to competing baselines in their respective
+    comparisons over common bitrate ranges. Ablation studies further show that RDO is critical to realizing
+    the benefits of PCA-based compression and reduces sensitivity to the number of retained principal
+    components at low bitrates.
+  url: https://arxiv.org/abs/2612.04809
+  pdf_url: https://arxiv.org/pdf/2612.04809v1
+  version: v1
+fetched: '2026-12-04'
