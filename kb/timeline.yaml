@@ -1,7 +1,7 @@
-generated: '2026-12-04'
-count: 1124
+generated: '2026-12-05'
+count: 1126
 by_kind:
-  research: 623
+  research: 625
   release: 55
   standard: 446
 facts:
@@ -11,6 +11,18 @@ facts:
   fact: 提出可信自动科研智能体 Copanion，融合自我改进、证据可审计与人机协同三原则。
   evidence: paper:arxiv:2612.04936
   url: https://arxiv.org/abs/2612.04936
+- date: '2026-12-03'
+  entity: concept:RSI
+  kind: research
+  fact: 将RSI引入脉冲神经网络设计：智能体同步进化模型与生成流程，在精度-算力权衡上超越EoH与FunSearch等基线。
+  evidence: paper:arxiv:2612.05516
+  url: https://arxiv.org/abs/2612.05516
+- date: '2026-12-03'
+  entity: concept:RSI
+  kind: research
+  fact: 重构LLM推理引擎，使编码智能体可在数秒内安全热更新调度器、缓存与GPU内核代码，支撑递归自我改进循环。
+  evidence: paper:arxiv:2612.05815
+  url: https://arxiv.org/abs/2612.05815
 - date: '2026-12-02'
   entity: concept:IQA
   kind: research

@@ -1,0 +1,98 @@
+id: paper:arxiv:2612.06134
+type: paper
+title: 'StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement
+  for Agentic Vulnerability Discovery'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.06134v1
+  url: https://arxiv.org/abs/2612.06134
+  pdf_url: https://arxiv.org/pdf/2612.06134v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-03'
+  collected: '2026-12-05'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: uses
+claims:
+- statement: 端到端漏洞发现代理存在修复后特异度崩塌：修复前召回很高但修复后特异度接近随机水平。
+  confidence: reported
+  metrics:
+  - name: 修复前召回率
+    value: 74.84%-76.96%
+    scope: 端到端代理在配对漏洞基准上的修复前（pre-fix）召回
+  - name: 修复后特异度
+    value: 39.22%-43.12%
+    scope: 端到端代理修复后（post-fix）特异度，接近随机猜测
+  evidence: abstract（初筛，未读全文）
+- statement: 样本级轨迹翻转率高导致朴素反思进化过拟合验证噪声或以召回换特异度。
+  confidence: reported
+  metrics:
+  - name: 每样本轨迹翻转率
+    value: 14%-15%
+    scope: 随机优化方差度量
+  evidence: abstract（初筛，未读全文）
+- statement: 阶段解耦归因显示相当比例的修复后误报源于Stage-1的修复后主题漂移。
+  confidence: reported
+  metrics:
+  - name: Stage-1主题漂移误报占比
+    value: 56.9%
+    scope: PairVuln-Single端到端修复后误报归因
+  evidence: abstract（初筛，未读全文）
+- statement: 前置（pre-fix）假设强制显著提升修复后特异度与配对准确率。
+  confidence: reported
+  metrics:
+  - name: 修复后特异度提升
+    value: +32.36个百分点（至75.48%）
+    scope: 前置假设强制相对端到端基线
+  - name: 配对准确率提升
+    value: +14.25个百分点（至73.23%）
+    scope: 前置假设强制相对端到端基线
+  evidence: abstract（初筛，未读全文）
+- statement: 仅位置（location-only）卡片下，多数Stage-2修复后误报转向无关的次级代码坏味。
+  confidence: reported
+  metrics:
+  - name: 误报转向次级坏味占比
+    value: 约70%
+    scope: location-only卡片条件下Stage-2修复后误报
+  evidence: abstract（初筛，未读全文）
+- statement: 统计门控RSI外环消除赢家诅咒与阈值漂移，实现确认的搜索与留出验证增益。
+  confidence: reported
+  metrics:
+  - name: 确认搜索增益
+    value: 2.26个百分点
+    scope: section-bounded base rubric evolution的确认搜索集
+  - name: 留出验证增益
+    value: 1.83个百分点（特异度+6.67点）
+    scope: 留出验证集
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出StageGate-RSI框架，以零泄漏漏洞基准、阶段解耦归因与统计门控外环实现漏洞发现代理的递归自我改进。
+  abstract_zh: 针对LLM漏洞发现代理自我改进面临的三大障碍——历史基准污染、修复后特异度崩塌、高方差随机优化，作者构建了PairVuln-Multi（203对提交）与PairVuln-Single（1241对提交）两个零泄漏配对基准。方法上用教师强制假设卡将假设生成（Stage-1）与代理验证（Stage-2）解耦，并设计含四象限对比反思与预注册多重统计门控协议的七槽RSI外环。阶段解耦归因发现56.9%的修复后误报源于Stage-1主题漂移；前置假设强制使修复后特异度提升32.36个百分点至75.48%，配对准确率提升14.25点至73.23%。门控RSI外环消除了赢家诅咒与阈值漂移，取得确认搜索增益2.26个百分点、留出验证增益1.83个百分点（特异度6.67点）。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 面向LLM代理漏洞发现的递归自我改进（RSI）方法论文，属self_improvement域而非音视频核心域，按基准仅作初筛摘要收录。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-05'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: StageGate-RSI：面向代理式漏洞发现的阶段解耦归因与统计门控递归自我改进
+relations:
+- type: same_topic
+  ref: paper:arxiv:2610.09239
+  note: 两文均针对LLM自我改进环中的赢家诅咒与选择噪声，本文明确声称通过统计门控消除Winner's Curse
+- type: same_topic
+  ref: paper:arxiv:2611.10787
+  note: 同属带统计保证的可信递归自我改进方向，均采用预注册式统计验收协议
+- type: same_topic
+  ref: paper:arxiv:2610.40721
+  note: 同为代理式漏洞检测的harness/自我改进研究
+- type: same_topic
+  ref: paper:arxiv:2609.22792
+  note: 同为面向安全代理的自我改进优化方法

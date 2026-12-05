@@ -1,6 +1,6 @@
 id: industry_news:viala:via-licensing-alliance-formally-launches-first-patent-pool-i
 kind: news
-status: skipped_by_llm
+status: reviewed
 score: 1
 matched:
 - ref: org:Via-LA
@@ -12,6 +12,5 @@ meta:
   published: '2026-09-10'
   url: https://www.via-la.com/via-licensing-alliance-formally-launches-first-patent-pool-in-the-datacenter-space-with-signed-licensors-in-its-dram-memory-program-announces-plans-for-another/
   outlet: Via LA News
-fetched: '2026-12-04'
-llm_decision: skip
-llm_reason: 新闻为数据中心DRAM存储器专利池，属半导体存储领域，与音视频编解码标准及许可无关。
+fetched: '2026-12-05'
+llm_decision: summary_only

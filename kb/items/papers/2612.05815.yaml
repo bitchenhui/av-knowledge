@@ -1,0 +1,83 @@
+id: paper:arxiv:2612.05815
+type: paper
+title: 'RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.05815v1
+  url: https://arxiv.org/abs/2612.05815
+  pdf_url: https://arxiv.org/pdf/2612.05815v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-03'
+  collected: '2026-12-05'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: subject
+- ref: concept:MoE
+  role: evaluated_on
+claims:
+- statement: RSInfer将服务代码的加载与回滚重构为控制平面契约，单GPU代码/配置提交仅需1.00–2.22秒，比vLLM/SGLang热重启快32x–99x，4卡图重载中位耗时5.18秒；而现有引擎在1–4
+    GPU上重启需1–15.5分钟。
+  confidence: reported
+  metrics:
+  - name: 单GPU提交耗时
+    value: 1.00–2.22 s
+    scope: RSInfer，1 GPU代码/配置编辑
+  - name: 相对热重启加速
+    value: 32x–99x
+    scope: 对比warm vLLM/SGLang重启
+  - name: 4卡图重载耗时
+    value: 5.18 s
+    scope: median，4-GPU graph reload
+  - name: 现有引擎重启耗时
+    value: 1–15.5 min
+    scope: vLLM/SGLang/DeepInfer，1–4 GPU
+  evidence: abstract（初筛，未读全文）
+- statement: 在三个27B–1.0T模型、1–4 GPU、4–12小时自主实验中，RSInfer阻断12个静默损坏内核，实现零HBM残留的回归回滚，并捕获一个被热状态掩盖的冷启动bug。
+  confidence: reported
+  metrics:
+  - name: 阻断静默损坏内核数
+    value: '12'
+    scope: 4–12 h自主campaign，3个27B–1.0T模型，1–4 GPU
+  - name: 回滚残留
+    value: '0'
+    scope: 回归回滚，HBM残留为零
+  evidence: abstract（初筛，未读全文）
+- statement: 由RSI演化得到的三个引擎性能均超过SGLang与前缀缓存的DeepInfer，在未见256K AgentX流量上输出吞吐提升19.0%–31.8%，在共置1.0T MoE流量上峰值吞吐达1.74倍。
+  confidence: reported
+  metrics:
+  - name: 输出吞吐提升
+    value: 19.0%–31.8%
+    scope: 256K AgentX未见流量，对比SGLang与前缀缓存DeepInfer
+  - name: 峰值吞吐倍数
+    value: 1.74x
+    scope: 共置（colocated）1.0T MoE流量
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 重构LLM推理引擎，使编码智能体可在数秒内安全热更新调度器、缓存与GPU内核代码，支撑递归自我改进循环。
+  abstract_zh: 针对智能体驱动的递归自我改进（RSI）场景，论文指出现有LLM推理引擎（vLLM、SGLang、DeepInfer）将可变代码与GPU权重、内存池、通信器、CUDA图强绑定，导致1–15.5分钟的重启开销，且原地补丁会引发陈旧图重放、多卡集合通信死锁与热状态掩盖缺陷等问题。RSInfer将状态所有权、绑定与身份改造为静态检查的控制平面契约，以领域无关微内核解耦常驻状态单元与无状态逻辑单元，实现全部服务代码秒级原地重载（快）；带类型的GPU绑定配合经TLA+验证的epoch对齐多卡事务驱动最小重建（安全），规范状态身份实现无残留回滚与异步冷启动验证（可问责）。实测单GPU代码/配置提交耗时1.00–2.22秒（比热重启快32x–99x），4卡图重载中位数5.18秒；在三个27B–1.0T模型、1–4
+    GPU的4–12小时自主实验中，阻断12个静默损坏内核、零HBM残留回滚回归，并捕获一个被热状态掩盖的冷启动bug。三个演化后的引擎在未见256K AgentX流量上输出吞吐较SGLang与前缀缓存DeepInfer高19.0%–31.8%，共置1.0T
+    MoE流量峰值吞吐达1.74倍。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 面向递归自我改进（RSI）的LLM推理引擎重构，属自我改进AI的支撑系统工作，非核心视频/图像编码域，按基准仅收录摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-05'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: RSInfer：面向快速、安全、可问责自我改进的LLM推理引擎重构
+relations:
+- type: same_topic
+  ref: paper:arxiv:2611.11558
+  note: 同为面向基础设施（训练/推理侧）的递归自我改进系统工作
+- type: same_topic
+  ref: paper:arxiv:2511.15915
+  note: 同样涉及LLM智能体自我改进驱动的加速器内核优化，与RSInfer的GPU内核演化目标相近

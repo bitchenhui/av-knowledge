@@ -1,0 +1,76 @@
+id: paper:arxiv:2612.05516
+type: paper
+title: 'SpikeRSI: Recursive Self-Improvement for Spiking Neural Network Design'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.05516v1
+  url: https://arxiv.org/abs/2612.05516
+  pdf_url: https://arxiv.org/pdf/2612.05516v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-03'
+  collected: '2026-12-05'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+- ref: concept:EoH
+  role: compared_against
+- ref: concept:FunSearch
+  role: compared_against
+claims:
+- statement: 在相同初始模型、LLM与100个候选训练预算下，SpikeRSI在4个数据集、软硬两种SynOps约束设置中均优于EoH、FunSearch与OpenArchEvo。
+  confidence: reported
+  metrics:
+  - name: 训练候选预算
+    value: '100'
+    scope: 相同初始模型与LLM下的候选训练数量
+  - name: 覆盖数据集
+    value: '4'
+    scope: 软/硬SynOps约束两种设置下的基线对比
+  evidence: abstract（初筛，未读全文）
+- statement: 硬约束（SynOps上限）下，SpikeRSI将初始模型准确率提升6.5至19.7个百分点。
+  confidence: reported
+  metrics:
+  - name: 准确率提升
+    value: 6.5–19.7个百分点
+    scope: 相对初始模型，硬SynOps约束，跨4个数据集
+  evidence: abstract（初筛，未读全文）
+- statement: 软约束下，SpikeRSI所选模型的突触操作数（SynOps）仅为初始模型的6%至13%。
+  confidence: reported
+  metrics:
+  - name: SynOps占比
+    value: 6%–13%
+    scope: 软约束下所选模型相对初始模型
+  evidence: abstract（初筛，未读全文）
+- statement: 在CIFAR10-DVS上，SpikeRSI对含残差与Transformer结构的更大初始模型同样能实现改进。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 将RSI引入脉冲神经网络设计：智能体同步进化模型与生成流程，在精度-算力权衡上超越EoH与FunSearch等基线。
+  abstract_zh: 提出SpikeRSI，将递归自我改进（RSI）应用于脉冲神经网络（SNN）设计：以LLM为引擎的智能体基于训练后模型的脉冲级信息（如各层输入脉冲率与SynOps）进行推理，同时改进完整的脉冲模型及其生成流程。流程包含筛选运行、设计规则与计划，并在后续迭代中继承与精化；目标以准确率与突触操作数（SynOps）联合衡量，用软约束权衡二者、硬约束封顶SynOps。在相同初始模型、LLM与100个候选训练预算下，SpikeRSI在4个数据集上于两种约束设置中均优于EoH、FunSearch与OpenArchEvo：硬约束下较初始模型提升6.5至19.7个百分点准确率，软约束下所选模型SynOps仅为初始模型的6%至13%；在CIFAR10-DVS上对含残差与Transformer结构的更大初始模型同样有效。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: LLM智能体以递归自我改进方式同步进化脉冲神经网络模型与生成流程，属自改进AI域与EoH/FunSearch同族的方法工作，非音视频核心域故仅初筛。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-05'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: SpikeRSI：面向脉冲神经网络设计的递归自我改进
+relations:
+- type: same_topic
+  ref: paper:arxiv:2401.02051
+  note: EoH原始论文；SpikeRSI将EoH作为基线在SNN设计任务上对比并超越
+- type: same_topic
+  ref: paper:arxiv:2310.02304
+  note: 同为LLM递归自我改进/代码生成进化范式的相关工作
+- type: same_topic
+  ref: paper:arxiv:2506.13131
+  note: AlphaEvolve所代表的LLM编程智能体算法发现范式，与SpikeRSI同属RSI程序进化路线

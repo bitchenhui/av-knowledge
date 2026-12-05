@@ -1,0 +1,43 @@
+id: paper:arxiv:2612.06237
+status: skipped_by_llm
+score: 2
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+- ref: org:NVIDIA
+  count: 1
+  weight: 1
+meta:
+  title: 'QAPT: Question-Aware Path Tracing for Vision-Language Models'
+  authors:
+  - Jiahui Fan
+  - Matthias Nießner
+  published: '2026-12-03'
+  updated: '2026-12-03'
+  categories:
+  - cs.CV
+  - cs.GR
+  abstract: Vision-language models (VLMs) are widely applied and evaluated on rendered images inside embodied-AI
+    or agentic loops, where they serve as a reward or critic model. Recently, physically based path tracing
+    (PT) is increasingly adopted in such pipelines for higher-fidelity rendering, but at considerable
+    sampling cost, especially for difficult light transports. We observe that a visually satisfying full
+    rendering is not always necessary for a VLM to answer the question, and not all pixels and samples
+    contribute equally to the answer accuracy. We propose QAPT, a question-aware PT pipeline that allocates
+    samples with emphasis on the regions and path components that are most relevant to the question. We
+    first introduce a relevance module that predicts the significance of each pixel and path component
+    to the question, and a budget module that predicts the sampling budget. We allocate the samples according
+    to the question relevance. After that, our renderings allow for a fine-tuned sample-aware VLM that
+    ignores regions without useful samples to answer the question more efficiently and accurately. In
+    evaluations on our controlled synthetic VQA dataset, QAPT achieves higher VLM accuracy than rendering
+    and VLM acceleration baselines, using only 0.8 samples per pixel per frame on average. QAPT enables
+    PT with VLM in the loop at an interactive frame rate ($\sim$10 frames per second) on an NVIDIA RTX
+    4090 GPU, with $\sim$+20/54 p.p. success rates and $\sim$1.6-2.8$\times$ end-to-end speedup, compared
+    to other rendering baselines in two agentic scenarios.
+  url: https://arxiv.org/abs/2612.06237
+  pdf_url: https://arxiv.org/pdf/2612.06237v1
+  version: v1
+fetched: '2026-12-05'
+llm_decision: skip
+llm_reason: 论文核心是面向VLM智能体回路的问题感知路径追踪采样加速，属图形渲染与具身AI方向，与音视频编码/传输/质量评估整体无关（IQA匹配为VQA误报噪声，已剔除）。
