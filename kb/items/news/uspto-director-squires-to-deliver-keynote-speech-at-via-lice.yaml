@@ -10,24 +10,24 @@ source:
   url: https://ipfray.com/uspto-director-squires-to-deliver-keynote-speech-at-via-licensing-alliances-marquee-bridge-summit-this-october/
 time:
   published: '2026-07-22'
-  collected: '2026-12-05'
+  collected: '2026-12-06'
 entities:
 - ref: org:Via-LA
   role: subject
 claims:
-- statement: 美国专利商标局局长Squires将于今年10月在Via LA举办的Bridge Summit上发表主题演讲。
+- statement: 美国专利商标局局长Squires将在Via Licensing Alliance今年十月举办的Bridge Summit上发表主题演讲
   confidence: inferred
   evidence: abstract（初筛，未读全文）
 summaries:
-  one_liner_zh: USPTO局长Squires受邀在10月Via LA Bridge Summit发表主题演讲。
-  abstract_zh: 据ip fray报道，美国专利商标局局长Squires将于今年10月在Via Licensing Alliance的旗舰峰会Bridge Summit上发表主题演讲，显示官方对许可生态活动的参与。
+  one_liner_zh: 美国专利商标局局长Squires将在Via LA十月的Bridge Summit发表主题演讲。
+  abstract_zh: 据ip fray报道，美国专利商标局局长Squires将在Via Licensing Alliance今年十月举办的旗舰活动Bridge Summit上发表主题演讲。标题仅涉及活动安排，未透露具体议题内容。
 assessment:
-  relevance: medium
+  relevance: high
   decision: summary_only
-  reason: 涉及专利池运营方Via LA的许可生态峰会及美国专利局局长演讲，属专利池/许可政策生态动态。
+  reason: 涉及专利池许可组织Via LA的旗舰峰会及美国专利商标局局长演讲，属专利许可生态动态
   reviewer: glm-5.3-flash(llm_review)
 provenance:
-  created: '2026-12-05'
+  created: '2026-12-06'
   actor: pipeline-v0
   pipeline: llm_review
-title_zh: ip fray：美国专利商标局局长Squires将于今年10月在Via Licensing Alliance旗舰活动Bridge Summit上发表主题演讲
+title_zh: ip fray：美国专利商标局局长Squires将在Via Licensing Alliance十月旗舰活动Bridge Summit上发表主题演讲
