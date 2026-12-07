@@ -1,10 +1,22 @@
-generated: '2026-12-06'
-count: 1127
+generated: '2026-12-07'
+count: 1129
 by_kind:
-  research: 626
+  research: 628
   release: 55
   standard: 446
 facts:
+- date: '2026-12-04'
+  entity: concept:RSI
+  kind: research
+  fact: 提出CoEvo-RSI，基于对侧更新效果的度量与加权失败归因为模型与执行框架双向分配任务，实现长程递归协同进化并超越现有方法。
+  evidence: paper:arxiv:2612.06756
+  url: https://arxiv.org/abs/2612.06756
+- date: '2026-12-04'
+  entity: concept:LLM
+  kind: research
+  fact: 提出SkillRSI：将技能引导轨迹编译为任务级预制件（槽位+规则），测试时选模板填槽，形成无需更新骨干模型的技能级递归自我改进。
+  evidence: paper:arxiv:2612.07398
+  url: https://arxiv.org/abs/2612.07398
 - date: '2026-12-03'
   entity: concept:SelfImprovement
   kind: research
@@ -1376,7 +1388,7 @@ facts:
 - date: '2026-07-22'
   entity: org:Via-LA
   kind: research
-  fact: 美国专利商标局局长Squires将在Via LA十月的Bridge Summit发表主题演讲。
+  fact: 美国专利商标局局长Squires将于今年10月在Via LA旗舰活动Bridge Summit上发表主旨演讲。
   evidence: industry_news:viala:uspto-director-squires-to-deliver-keynote-speech-at-via-lice
   url: https://ipfray.com/uspto-director-squires-to-deliver-keynote-speech-at-via-licensing-alliances-marquee-bridge-summit-this-october/
 - date: '2026-07-21'

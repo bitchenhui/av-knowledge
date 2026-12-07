@@ -1,0 +1,44 @@
+id: paper:arxiv:2612.07398
+status: reviewed
+score: 3
+track: self_improvement
+matched:
+- ref: concept:LLM
+  count: 2
+  weight: 1
+- ref: concept:RSI
+  count: 2
+  weight: 1
+- ref: concept:SelfImprovement
+  count: 2
+  weight: 1
+meta:
+  title: 'Rethinking Agent Skill Orchestration: Do we Need to Compile Skills Before Each Execution?'
+  authors:
+  - Jiayang Yu
+  - Jialun Zhong
+  - Lei Zou
+  published: '2026-12-04'
+  updated: '2026-12-04'
+  categories:
+  - cs.CL
+  abstract: As agent skills become widely adopted, the prevailing practice is to retrieve relevant skills
+    for each task and orchestrate them on the fly. When an agent repeatedly solves tasks of the same type,
+    however, recompilng skills for every instance incurs extra LLM calls and latency, and discards the
+    memory accumulated in earlier executions. Prior work compiles skills into dependency graphs or induces
+    reusable skills from trajectories offline, yet still leaves orchestration to test time, performed
+    anew for each task. We observe that successful executions of the same task type follow a highly consistent
+    composition, so composition can be done once, at induction time. Building on this observation, we
+    propose SkillRSI, which compiles an agent's skill-guided trajectories into one prefab per task type,
+    pairing a slotted, task-level procedure with rules verified against the trajectories. At test time,
+    the agent only selects the matching prefab and fills in its slots. Recompiling prefab-guided trajectories
+    forms a feedback loop for skill-level recursive self-improvement without updating the backbone model.
+    On ALFWorld, ScienceWorld, WebShop and MedCalc-Bench, SkillRSI outperforms existing methods in all
+    evaluation settings with DeepSeek-V3.2, while taking fewer interaction steps than the strongest baseline.
+    Prefabs compiled by a stronger model can also be reused directly by a smaller one, demonstrating cross-model
+    distillation and the benefit of amortizing skill composition across executions.
+  url: https://arxiv.org/abs/2612.07398
+  pdf_url: https://arxiv.org/pdf/2612.07398v1
+  version: v1
+fetched: '2026-12-07'
+llm_decision: summary_only

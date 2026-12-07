@@ -1,0 +1,70 @@
+id: paper:arxiv:2612.07235
+type: paper
+title: 'Trade-off Experiments in Efficient Blind Video Quality Assessment: An Analysis on Sampling Strategies
+  across CPU and GPU'
+domain: quality_assessment
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.07235v1
+  url: https://arxiv.org/abs/2612.07235
+  pdf_url: https://arxiv.org/pdf/2612.07235v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-03'
+  collected: '2026-12-07'
+entities:
+- ref: concept:IQA
+  role: subject
+- ref: org:Intel
+  role: platform
+- ref: org:NVIDIA
+  role: platform
+claims:
+- statement: 帧间隔采样（间隔4）使VSFA盲VQA在KoNViD-1k上的精度-时间权衡系数达到峰值，SROCC仅从0.7553降至0.7538（损失0.20%）
+  confidence: reported
+  metrics:
+  - name: SROCC
+    value: '0.7538'
+    scope: KoNViD-1k，采样间隔4（逐帧基线为0.7553）
+  - name: 预测时间
+    value: 13.68 s
+    scope: Intel Xeon CPU，间隔4（逐帧基线44.73 s）
+  - name: 预测时间
+    value: 4.02 s
+    scope: NVIDIA A100 GPU，间隔4（逐帧基线5.70 s）
+  evidence: abstract（初筛，未读全文）
+- statement: 在8秒播放时限约束下，采样间隔16可在CPU上按时完成预测且精度损失极小
+  confidence: reported
+  metrics:
+  - name: CPU预测时间
+    value: 6.07 s
+    scope: Intel Xeon CPU，间隔16
+  - name: SROCC损失
+    value: 0.77%
+    scope: KoNViD-1k，间隔16相对逐帧推理
+  evidence: abstract（初筛，未读全文）
+- statement: 提出高效BVQA系数（权衡预测时间缩减与SROCC损失），在KoNViD-1k上CPU与GPU均在间隔4处取得峰值，表明帧采样使CNN盲VQA在纯CPU与低配GPU设备上具备实时质量评估可行性
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 帧间隔采样令VSFA盲VQA提速：间隔4时SROCC仅降0.20%，CPU预测时间从44.73s降至13.68s
+  abstract_zh: 针对CNN盲视频质量评估（如VSFA）逐帧推理导致CPU预测时间超过视频时长的问题，本文在CPU与GPU上系统测量了仅取每第n帧的采样间隔与精度/速度的权衡。作者提出'高效BVQA系数'，将预测时间缩减与SROCC损失加权合并。在KoNViD-1k上，CPU与GPU的最优间隔均为4：SROCC仅从0.7553降至0.7538（损失0.20%），预测时间从44.73秒降至13.68秒（Intel
+    Xeon CPU）、从5.70秒降至4.02秒（NVIDIA A100 GPU）。若要求在8秒播放时限内完成预测，间隔16可将CPU时间压至6.07秒，SROCC损失仅0.77%。结果表明帧采样使CNN盲VQA在纯CPU和低配GPU设备上具备实时可行性。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 属质量评估域的盲视频质量评估（BVQA）效率权衡实证研究，非核心编码域，按基准仅收summary_only
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-07'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 高效盲视频质量评估中的权衡实验：CPU与GPU上的采样策略分析
+relations:
+- type: same_topic
+  ref: paper:arxiv:2303.09818
+  note: 同属面向实时部署的无参考视频质量/QoE评估研究，本文关注CPU/GPU受限设备的采样加速
+- type: same_topic
+  ref: paper:arxiv:2612.03138
+  note: 同属消费级设备上的轻量无参考视频质量评估方向，均以推理效率为核心权衡目标

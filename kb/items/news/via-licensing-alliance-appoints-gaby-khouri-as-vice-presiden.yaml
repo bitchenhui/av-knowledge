@@ -9,24 +9,24 @@ source:
   url: https://www.via-la.com/via-licensing-alliance-appoints-gaby-khouri-as-vice-president-of-business-development-and-technology/
 time:
   published: '2026-12-02'
-  collected: '2026-12-06'
+  collected: '2026-12-07'
 entities:
 - ref: org:Via-LA
   role: subject
 claims:
-- statement: Via Licensing Alliance 任命 Gaby Khouri 为业务发展与技术副总裁
+- statement: Via Licensing Alliance 任命 Gaby Khouri 担任业务发展与技术副总裁
   confidence: inferred
   evidence: abstract（初筛，未读全文）
 summaries:
-  one_liner_zh: 专利池组织 Via LA 任命 Gaby Khouri 担任业务发展与技术副总裁。
-  abstract_zh: 根据标题，Via Licensing Alliance 宣布任命 Gaby Khouri 为负责业务发展与技术的副总裁，属该许可联盟的组织人事动态，具体职责范围与战略方向暂无从标题确认。
+  one_liner_zh: Via LA 任命 Gaby Khouri 出任业务发展与技术副总裁。
+  abstract_zh: 据标题，Via Licensing Alliance 宣布任命 Gaby Khouri 为业务发展与技术副总裁。该任命具体职责与背景需以正式公告为准。
 assessment:
   relevance: medium
   decision: summary_only
-  reason: 专利池许可组织 Via LA 的高管任命新闻，属专利池生态动态但未涉及具体标准或许可政策内容
+  reason: 专利池运营组织Via LA的高管任命，属许可生态动态但非直接涉及编解码标准或许可政策内容
   reviewer: glm-5.3-flash(llm_review)
 provenance:
-  created: '2026-12-06'
+  created: '2026-12-07'
   actor: pipeline-v0
   pipeline: llm_review
 title_zh: Via Licensing Alliance 任命 Gaby Khouri 为业务发展与技术副总裁

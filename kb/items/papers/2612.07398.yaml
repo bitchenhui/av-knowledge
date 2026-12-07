@@ -1,0 +1,60 @@
+id: paper:arxiv:2612.07398
+type: paper
+title: 'Rethinking Agent Skill Orchestration: Do we Need to Compile Skills Before Each Execution?'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.07398v1
+  url: https://arxiv.org/abs/2612.07398
+  pdf_url: https://arxiv.org/pdf/2612.07398v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-04'
+  collected: '2026-12-07'
+entities:
+- ref: concept:LLM
+  role: subject
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: SkillRSI在ALFWorld、ScienceWorld、WebShop和MedCalc-Bench四个基准上，配合DeepSeek-V3.2在所有评测设置中优于现有方法
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: SkillRSI完成任务的交互步数少于最强基线
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 更强模型编译的预制件可被更小模型直接复用，实现跨模型蒸馏并将技能组合成本摊销到多次执行
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 预制件由槽位化任务级流程加经轨迹验证的规则组成，测试时仅需选择匹配预制件并填槽，省去逐任务的技能重编译
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出SkillRSI：将技能引导轨迹编译为任务级预制件（槽位+规则），测试时选模板填槽，形成无需更新骨干模型的技能级递归自我改进。
+  abstract_zh: 现有做法为每个任务即时检索并编排技能，重复编译带来额外LLM调用与延迟，并丢弃早期执行积累的记忆。作者观察到同一任务类型的成功执行呈现高度一致的技能组合，故将组合提前到归纳期一次性完成。SkillRSI把技能引导的轨迹编译为每类任务一个'预制件'，包含槽位化任务级流程与经轨迹验证的规则；测试时智能体只需选择匹配预制件并填槽。对预制件引导轨迹的再编译构成反馈回路，实现不更新骨干模型的技能级递归自我改进；在ALFWorld、ScienceWorld、WebShop与MedCalc-Bench上以DeepSeek-V3.2在全部评测设置中超越现有方法且交互步数更少，强模型编译的预制件还可被小模型直接复用，实现跨模型蒸馏。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 论文核心是LLM智能体技能编排的技能级递归自我改进（RSI），属自我改进AI域而非音视频核心域，按规则仅做摘要收录。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-07'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 反思智能体技能编排：我们真的需要在每次执行前编译技能吗？
+relations:
+- type: same_topic
+  ref: paper:arxiv:2512.17102
+  note: 同属技能库驱动LLM智能体自我改进方向
+- type: same_topic
+  ref: paper:arxiv:2610.25114
+  note: 同样主张'一次编译、多次执行'的技能固化路线以替代逐次编排
+- type: same_topic
+  ref: paper:arxiv:2609.02217
+  note: 同属将轨迹/程序族整合为可复用技能结构的智能体自我改进
+- type: same_topic
+  ref: paper:arxiv:2607.05297
+  note: 同属技能级递归自我改进（RSI）研究方向

@@ -1,0 +1,61 @@
+id: paper:arxiv:2612.07372
+type: paper
+title: 'Beyond Brute-Force AutoML: An AI-Driven Autonomous Method for Time-Series Model Discovery'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.07372v1
+  url: https://arxiv.org/abs/2612.07372
+  pdf_url: https://arxiv.org/pdf/2612.07372v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-04'
+  collected: '2026-12-07'
+entities:
+- ref: concept:LLM
+  role: subject
+- ref: concept:FunSearch
+  role: builds_on
+- ref: concept:AlphaEvolve
+  role: builds_on
+claims:
+- statement: LLM驱动的提出-执行-评估闭环在M5竞赛基准上自动发现的模型显著优于季节朴素基线
+  confidence: reported
+  metrics:
+  - name: WRMSSE（季节朴素基线）
+    value: '0.807'
+    scope: M5官方12级美元加权指标
+  - name: WRMSSE（智能体最终结果）
+    value: '0.542'
+    scope: M5官方12级美元加权指标
+  evidence: abstract（初筛，未读全文）
+- statement: 运行中智能体选定全局梯度提升模型、短自回归滞后、Tweedie损失与非活跃商品零掩码；最大单项改进来自从预测起点可用信息重建SNAP日历信号，而未读取被禁止的日历表
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 作者指出预测评估缺乏精确验证器、依赖单一经验留出窗口，改进的解释存在局限，需要跨窗口与跨数据集的更强验证；实验日志同时记录了被拒绝的思路（如商品级类别特征、年度季节性滞后、Poisson损失）
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: LLM驱动的测量门控自主迭代用于时序预测模型发现，M5基准WRMSSE从0.807降至0.542
+  abstract_zh: 该文研究LLM驱动的"提出-执行-评估"自主循环能否适配时序预测这一依赖经验留出窗口而非精确验证器的场景。智能体仅修改一个数据集无关的predict函数，且只在改进冻结的留出评估框架时才保留变更，以防泄漏与过拟合。在M5竞赛基准上，实验序列将官方12级美元加权的季节朴素WRMSSE从0.807降至0.542。运行中智能体选择了全局梯度提升模型、短自回归滞后、Tweedie损失与零掩码，最大单项改进来自仅凭预测起点信息重建SNAP日历信号而未读取被禁日历表；实验日志同时记录了被测试并拒绝的思路，作者指出单一经验留出评估的解释局限，并开源发布系统。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 属自我改进AI域的LLM驱动自动研究发现工作，方法学谱系（FunSearch/AlphaEvolve）在收录范围内，但应用于时序预测、与音视频技术链路无直接关联
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-07'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 超越暴力AutoML：一种AI驱动的时序模型自主发现方法
+relations:
+- type: same_topic
+  ref: paper:arxiv:2506.13131
+  note: 摘要明确引用AlphaEvolve作为同类LLM驱动迭代发现系统的先例
+- type: same_topic
+  ref: paper:arxiv:2406.04824
+  note: 同为基于FunSearch范式的LLM迭代发现方法研究
+- type: same_topic
+  ref: paper:arxiv:2611.36174
+  note: 同为LLM/自改进方法应用于长程时序预测任务

@@ -1,0 +1,55 @@
+id: paper:arxiv:2612.06756
+type: paper
+title: 'CoEvo-RSI: A Recursive Self-Improvement Framework for Long-Horizon Model--Harness Co-Evolution'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.06756v1
+  url: https://arxiv.org/abs/2612.06756
+  pdf_url: https://arxiv.org/pdf/2612.06756v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-04'
+  collected: '2026-12-07'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: CoEvo-RSI在四个基准上经过40轮进化仍持续改进，而已发布的若干任务分配策略同期停滞或下降。
+  confidence: reported
+  metrics:
+  - name: 进化轮数
+    value: '40'
+    scope: 四个基准上的长程对比实验
+  evidence: abstract（初筛，未读全文）
+- statement: CoEvo-RSI一致优于现有协同进化与RSI方法，作者声称在递归模型-框架协同进化方向取得最先进性能。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出CoEvo-RSI，基于对侧更新效果的度量与加权失败归因为模型与执行框架双向分配任务，实现长程递归协同进化并超越现有方法。
+  abstract_zh: 论文指出仅演化执行框架（harness）会造成模型与执行接口间失配扩大，而现有协同进化方法在长程进化中因全量轨迹喂入引入噪声、易崩溃，人工归因规则也会随系统演化而失效。CoEvo-RSI根据对侧组件最近更新产生的可测效果，以及由既往干预结果加权的失败归因，为每个任务对接收组件进行打分，从而决定更新方向。在四个基准上40轮进化中，CoEvo-RSI持续改进，而已发布的任务分配策略趋于停滞或下降，并一致优于现有协同进化与RSI方法，达到递归模型-框架协同进化的SOTA。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 核心递归自我改进（RSI）框架论文，提出长程模型-执行框架协同进化机制，属自我改进AI方向的重要工作，按收录基准给 summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-07'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: CoEvo-RSI：面向长程模型-执行框架协同进化的递归自我改进框架
+relations:
+- type: same_topic
+  ref: paper:arxiv:2609.33398
+  note: 同为模型与上下文/参数协同进化的递归自我改进方法（COEVO）
+- type: same_topic
+  ref: paper:arxiv:2609.24972
+  note: 同属智能体执行框架的递归自我改进方向（RRSI）
+- type: same_topic
+  ref: paper:arxiv:2604.21725
+  note: 同属执行框架（harness）演化方向（AEL）

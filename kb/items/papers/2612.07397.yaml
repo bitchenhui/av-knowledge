@@ -1,0 +1,77 @@
+id: paper:arxiv:2612.07397
+type: paper
+title: 'DeltaSR: Spiking Video Upscaling with Online Alertness Tuning'
+domain: processing_enhancement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.07397v1
+  url: https://arxiv.org/abs/2612.07397
+  pdf_url: https://arxiv.org/pdf/2612.07397v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-04'
+  collected: '2026-12-07'
+entities:
+- ref: concept:SuperResolution
+  role: subject
+- ref: codec:AVC
+  role: uses
+claims:
+- statement: DeltaSR-C在五个固定机位基准（H.264 CRF23）上亮度PSNR均超过CDA-VSR，且事件计算量仅为其11-33%
+  confidence: reported
+  metrics:
+  - name: 亮度PSNR（视频通话）
+    value: 31.89 vs 31.62 dB
+    scope: H.264 CRF23通话基准，对比CDA-VSR
+  - name: 亮度PSNR（门铃）
+    value: 37.29 vs 36.70 dB
+    scope: H.264 CRF23门铃基准，对比CDA-VSR
+  - name: 亮度PSNR（网络摄像头）
+    value: 38.34 vs 37.77 dB
+    scope: H.264 CRF23网络摄像头基准，对比CDA-VSR
+  - name: 事件计算量占比
+    value: 11-33%
+    scope: 相对CDA-VSR的78.7 GMAC/帧
+  evidence: abstract（初筛，未读全文）
+- statement: 推理时调节警觉度参数tau（1→8）可免重训练地用约0.83dB质量换取约66%事件计算量下降
+  confidence: reported
+  metrics:
+  - name: 事件计算量
+    value: 49.5→17.0 G/frame
+    scope: 干净视频通话，tau=1→8
+  - name: PSNR
+    value: 34.23→33.40 dB
+    scope: 干净视频通话，tau=1→8
+  evidence: abstract（初筛，未读全文）
+- statement: 脉冲DeltaSR在单张RTX 2080 Ti上平均延迟为21.5-23.2ms
+  confidence: reported
+  metrics:
+  - name: 平均延迟
+    value: 21.5-23.2 ms
+    scope: RTX 2080 Ti，脉冲版DeltaSR
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 事件驱动脉冲网络x4视频超分，在线调参换取算力，用编解码器运动矢量替代光流增强固定机位H.264流
+  abstract_zh: 论文提出DeltaSR，一个1.8M参数的因果脉冲循环x4上采样网络（180×320→720×1280），用可学习的逐通道阈值控制量化电荷神经元何时发送激活变化，并引入推理期警觉度参数tau控制4×4瓦片是否复用上帧输出，从而免重训练地在质量与算力间权衡。针对真实压缩流，DeltaSR-C用H.264解码器运动矢量替代光流，并通过零初始化1×1适配器注入残差幅值、块有效性与I帧先验。在H.264
+    CRF 23的五个固定机位基准上，DeltaSR-C的亮度PSNR全面超过CDA-VSR，事件计算量仅为其（78.7 GMAC/帧）的11-33%。脉冲版DeltaSR在单卡RTX 2080 Ti上平均延迟21.5-23.2ms；稠密与帧复用基线在高运动和极低算力预算场景仍占优。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 面向压缩流的脉冲网络视频超分辨率属于编码链路处理与增强域，非核心编码域，按基准给初筛摘要
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-07'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: DeltaSR：在线警觉度可调的脉冲视频超分辨率
+relations:
+- type: same_topic
+  ref: paper:arxiv:2104.02322
+  note: 直接与CDA-VSR（内容自适应超分）对比并报告PSNR与算力双重优势
+- type: same_topic
+  ref: paper:arxiv:2210.08229
+  note: 同为编解码器信息辅助的压缩视频超分辨率路线
+- type: same_topic
+  ref: paper:arxiv:2309.07376
+  note: 评估使用VCD数据集（VCD2网络摄像头片段）
