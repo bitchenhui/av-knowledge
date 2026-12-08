@@ -1,0 +1,62 @@
+id: paper:arxiv:2612.09183
+type: paper
+title: An Empirical Measurement Study of ECN and L4S for WebRTC
+domain: streaming_delivery
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.09183v1
+  url: https://arxiv.org/abs/2612.09183
+  pdf_url: https://arxiv.org/pdf/2612.09183v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-05'
+  collected: '2026-12-08'
+entities:
+- ref: concept:WebRTC
+  role: subject
+- ref: metric:FPS
+  role: measured_by
+claims:
+- statement: ECN 与 L4S 对 RTC 应用并非即插即用，L4S 传输信令与媒体应用需求之间存在根本性失配。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 持续拥塞下，简单将 ECN 信号适配到 GCC 与 L4S 算法会因激进的 CE 驱动回退导致严重速率饥饿。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 底层 AQM 方案对低延迟 RTC 表现起关键作用，DualPI2 并非其严格必要条件。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 设计良好的 L4S 感知控制器相比原版 GCC，可显著增加 WebRTC 高分辨率高帧率传输时长占比。
+  confidence: reported
+  metrics:
+  - name: ≥1080p 且 ≥20fps 时长占比提升
+    value: 17–64 percentage points
+    scope: L4S 控制器 vs 原版 GCC，三种 AQM 环境，FABRIC 物理测试床
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 首个系统实测表明 ECN/L4S 对 WebRTC 并非即插即用，需与拥塞控制器和 AQM 协同设计才能显著提升分辨率与帧率。
+  abstract_zh: 该文在物理 FABRIC 测试床上首次系统评估 ECN 显式拥塞通知与 L4S 架构对 WebRTC 的效果，比较原版 Google 拥塞控制（GCC）与四种 ECN/L4S
+    感知控制器在多种主动队列管理（AQM）环境下的表现。研究发现 L4S 传输信令与媒体应用需求之间存在根本性失配，ECN/L4S 对 RTC 并非即插即用：持续拥塞下简单将 ECN 信号接入 GCC
+    与 L4S 算法会因激进的 CE 驱动回退造成严重速率饥饿。实验还表明底层 AQM 方案影响关键，例如 DualPI2 并非低延迟 RTC 的严格必要条件。设计良好的 L4S 控制器使 ≥1080p
+    且 ≥20fps 的时长占比相对原版 GCC 在三种测试 AQM 下提升 17–64 个百分点。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: WebRTC 实时传输中 ECN/L4S 拥塞信令的实测研究，属流媒体与传输域但非核心编码域，按基准给 summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-08'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: ECN 与 L4S 在 WebRTC 中的实证测量研究
+relations:
+- type: same_topic
+  ref: paper:arxiv:2308.03643
+  note: 同属 WebRTC 实时传输优化（ABR 与拥塞控制）
+- type: same_topic
+  ref: paper:arxiv:2307.03436
+  note: 同属 RTC 场景码率自适应与传输质量改进
+- type: same_topic
+  ref: paper:arxiv:2310.18159
+  note: 同涉 AQM 主动队列管理对网络传输的影响

@@ -1235,3 +1235,28 @@ paper:arxiv:2612.01787:
   basis: MS-SSIM
   statistic: 平均降幅
   value: 15.9
+paper:arxiv:2612.08177:
+- dataset: HEVC Class B
+  anchor: GVC1D
+  metric: BD-Rate
+  unit: '%'
+  setup: 匹配LPIPS口径
+  basis: LPIPS
+  statistic: BD-Rate节省
+  value: -62.8
+- dataset: HEVC Class B
+  anchor: GVC1D
+  metric: BD-Rate
+  unit: '%'
+  setup: 匹配DISTS口径
+  basis: DISTS
+  statistic: BD-Rate节省
+  value: -41.0
+- dataset: 1080p分辨率
+  anchor: GVC1D
+  metric: 解码时延
+  unit: s/帧
+  setup: 1080p解码
+  basis: 对比GVC1D
+  statistic: 每帧解码时间
+  value: 0.098

@@ -1,0 +1,109 @@
+id: paper:arxiv:2612.09570
+type: paper
+title: Making Self-Play Generalize for LLM Recursive Self-Improvement
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.09570v1
+  url: https://arxiv.org/abs/2612.09570
+  pdf_url: https://arxiv.org/pdf/2612.09570v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-06'
+  collected: '2026-12-08'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: subject
+claims:
+- statement: GRSP 将 Qwen3-8B 在五项数学 OOD 基准的平均成绩从 45.83% 提升至 62.80%，较 R-Zero 高出 7.14 个百分点，并以一半轮数（5 轮）超越
+    10 轮 R-Zero
+  confidence: reported
+  metrics:
+  - name: 数学OOD平均
+    value: 62.80%
+    scope: Qwen3-8B，5基准平均，5轮GRSP
+  - name: 相对R-Zero提升
+    value: +7.14%
+    scope: Qwen3-8B，5基准数学OOD平均，5轮vs10轮
+  evidence: abstract（初筛，未读全文）
+- statement: GRSP 跨模型迁移有效：在 GLM-4-9B-0414 上较 R-Zero 提升 6.56%，代码自博弈较 AZR 提升 3.80%
+  confidence: reported
+  metrics:
+  - name: 相对R-Zero提升
+    value: +6.56%
+    scope: GLM-4-9B-0414
+  - name: 相对AZR提升
+    value: +3.80%
+    scope: 代码自博弈测试床
+  evidence: abstract（初筛，未读全文）
+- statement: R_gen 与深度跨度注意力快权重（元）梯度在 12 层×36 块全量验证中相关 r=+0.407（p=1.8×10⁻⁴），计算成本约低 100 倍
+  confidence: reported
+  metrics:
+  - name: 相关系数
+    value: r=+0.407, p=1.8×10⁻⁴
+    scope: 36块×12层注意力快权重梯度验证
+  - name: 成本比
+    value: ~100x更低
+    scope: 相对直接元梯度计算
+  evidence: abstract（初筛，未读全文）
+- statement: GRSP 可 23 轮无坍缩扩展：数学 66.00%、零样本代码 67.98%、AIME 24/25 Pass@32 达 80.0%/66.7%
+  confidence: reported
+  metrics:
+  - name: 数学
+    value: 66.00%
+    scope: 23轮扩展后
+  - name: 零样本代码
+    value: 67.98%
+    scope: 23轮扩展后
+  - name: AIME24 Pass@32
+    value: 80.0%
+    scope: 23轮扩展后
+  - name: AIME25 Pass@32
+    value: 66.7%
+    scope: 23轮扩展后
+  evidence: abstract（初筛，未读全文）
+- statement: 稀疏转移稀释定律表明全面板平均下信号以 s/√M→0 坍缩，而 Top-k 截断保持 Ω(√(M/s)) 信噪比，据此设计奖励
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 零人工自举探针成绩 65.40%，代码引导数学 60.38%
+  confidence: reported
+  metrics:
+  - name: 零人工自举探针
+    value: 65.40%
+    scope: GRSP 自生成探针
+  - name: 代码引导数学
+    value: 60.38%
+    scope: 跨域迁移测试
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出以跨任务泛化信号 R_gen 直接奖励命题者的自博弈范式 GRSP，替代仅以约50%通过率定难度的 RSI 目标
+  abstract_zh: 论文指出既有 LLM 自博弈 RSI 方法仅以中间求解器约50%通过率奖励命题者，该难度导向目标存在方向性盲区：二元策略梯度下通过率只控制奖励方差因子 √(p(1-p))（经
+    GRPO 优势归一化后抵消），且不约束与分布外目标梯度的对齐。作者提出 GRSP，用共享前缀 KV-cache 在未见困难前沿探针上诱导的 Top-k 尾部对数概率增益作为直接跨任务泛化奖励。理论上
+    R_gen 是前向元梯度代理，在 12 层×36 块注意力快权重梯度上以约百倍低成本验证相关性 r=+0.407（p=1.8×10⁻⁴），并由稀疏转移稀释定律解释全面板平均失效而 Top-k 截断保持信噪比。实验在
+    Qwen3-8B 五项数学 OOD 基准上从 45.83% 升至 62.80%，较 R-Zero 高 7.14 个百分点并以一半轮数超越 10 轮 R-Zero，迁移到 GLM-4-9B-0414（较
+    R-Zero +6.56%）与代码自博弈（较 AZR +3.80%），23 轮无坍缩扩展至数学 66.00%、零样本代码 67.98%、AIME 24/25 Pass@32 为 80.0%/66.7%。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: LLM 递归自我改进的自博弈泛化方法，属自我改进 AI 域重要工作，但非音视频核心域，按规则仅收录为初筛摘要
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-08'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 让自博弈为 LLM 递归自我改进实现泛化
+relations:
+- type: supersedes
+  ref: paper:arxiv:2508.05004
+  note: 同为自博弈自进化推理 LLM 工作，GRSP 在 Qwen3-8B 数学 OOD 五基准上较 R-Zero 高 7.14 个百分点且以一半轮数超越 10 轮 R-Zero
+- type: same_topic
+  ref: paper:arxiv:2210.08229
+  note: 同属 LLM 自我改进研究方向，GRSP 是自博弈路线的最新泛化化改进
+- type: same_topic
+  ref: paper:arxiv:2310.02304
+  note: 同属递归自我改进（RSI）范式，STOP 为代码生成递归自改进早期工作

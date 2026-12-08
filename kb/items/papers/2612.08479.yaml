@@ -1,0 +1,59 @@
+id: paper:arxiv:2612.08479
+type: paper
+title: 'World-P$^3$: Plan, Place, and Prompt for Entity-Consistent World Video Generation'
+domain: immersive_media
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.08479v1
+  url: https://arxiv.org/abs/2612.08479
+  pdf_url: https://arxiv.org/pdf/2612.08479v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-05'
+  collected: '2026-12-08'
+entities:
+- ref: concept:TrainingFree
+  role: subject
+claims:
+- statement: World-P³ 相比 LiveWorld 基线在事件问答、地标到达与身份一致性三项指标上均显著提升
+  confidence: reported
+  metrics:
+  - name: Event VQA
+    value: +35.8%
+    scope: 100 场景 / 800 次相机回访，三个 VLM 评判，相对 LiveWorld 基线
+  - name: Landmark Arrival
+    value: +39.9%
+    scope: 100 场景 / 800 次相机回访，三个 VLM 评判，相对 LiveWorld 基线
+  - name: Identity Consistency
+    value: +26.8%
+    scope: 100 场景 / 800 次相机回访，三个 VLM 评判，相对 LiveWorld 基线
+  evidence: abstract（初筛，未读全文）
+- statement: World-P³ 为免训练框架，通过 Plan（物体全局路径）、Place（3D 放置）、Prompt（回访状态）三模块显式控制生成过程，同时保留屏外监视器生成的自然肢体动作
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 现有屏外监视方法失效的根因是无约束生成模型不擅长全局路径规划与身份跟踪，但擅长生成局部肢体姿态
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 免训练的 Plan-Place-Prompt 框架，显式控制物体路径、3D 放置与回访状态，解决相机回访时世界视频生成的实体一致性问题。
+  abstract_zh: 针对世界模型视频生成中相机离开再返回时出现的目标未达、物体复制与外观漂移问题，作者指出根因在于完全依赖无约束生成模型决定物体去向与身份。提出免训练框架 World-P³，包含三个模块：Plan
+    负责全局物体路径规划，Place 负责 3D 放置，Prompt 负责回访状态提示，同时保留屏外监视器擅长的自然肢体动作生成。在 100 个场景（800 次回访）、由三个 VLM 评判的设置下，相比
+    LiveWorld 基线，Event VQA 提升 35.8%，Landmark Arrival 提升 39.9%，身份一致性提升 26.8%。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 面向具身AI仿真的世界模型视频生成，属三维场景一致性方向而非编码核心域，仅作初筛摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-08'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: World-P³：通过规划、放置与提示实现实体一致的世界视频生成
+relations:
+- type: same_topic
+  ref: paper:arxiv:2608.14022
+  note: 均属动作/世界条件驱动的视频世界模型生成方向
+- type: same_topic
+  ref: paper:arxiv:2605.03475
+  note: 均涉及生成式视频模型的评测与生成质量

@@ -1,0 +1,74 @@
+id: paper:arxiv:2612.10515
+type: paper
+title: 'BioMedEureka: Turning Real-World Patient Journeys Into A Self-Improving Biomedical Discovery Engine'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.10515v1
+  url: https://arxiv.org/abs/2612.10515
+  pdf_url: https://arxiv.org/pdf/2612.10515v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-07'
+  collected: '2026-12-08'
+entities:
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: 以真实临床结局为可验证奖励的自改进强化学习，使开源权重LLM发现的生存分层关联数量超过前沿模型的两倍
+  confidence: reported
+  metrics:
+  - name: 关联发现数量倍数
+    value: '>2x'
+    scope: 51个癌症-治疗队列（>36,000患者、8种癌症类型、29种药物），对比GPT-6.2 Astra等前沿模型
+  evidence: abstract（初筛，未读全文）
+- statement: 82%的统计学支持关联经大规模文献检索无先前报道
+  confidence: reported
+  metrics:
+  - name: 无先例关联占比
+    value: 82%
+    scope: 对超过3.32亿（332,000,000+）科学文献的检索
+  evidence: abstract（初筛，未读全文）
+- statement: 评估覆盖8种癌症类型、29种药物、51个癌症-治疗队列、超过36,000名患者
+  confidence: reported
+  metrics:
+  - name: 患者规模
+    value: '>36,000'
+    scope: Providence健康系统（51家医院、1000+诊所）
+  - name: 队列数
+    value: '51'
+    scope: 癌症类型-治疗队列
+  - name: 癌症类型/药物数
+    value: 8种癌症类型、29种药物
+    scope: 肿瘤学案例研究
+  evidence: abstract（初筛，未读全文）
+- statement: 框架融合临床记录、实验室值、肿瘤基因组测序、免疫组化、HLA分型及H&E病理切片衍生的肿瘤微环境特征等多模态患者数据进行假设探索
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 以真实临床结局为可验证奖励的自改进LLM框架，从人群规模患者数据发现有统计支持的生存分层关联与候选机制。
+  abstract_zh: BioMedEureka是一个自改进agentic AI框架，核心思想是把人群规模真实世界临床结局作为强化学习的可验证奖励，驱动LLM探索指数级假设空间，发现有临床意义的患者亚组和候选作用机制。在Providence健康系统的肿瘤学案例研究中，基于51家医院、1000多家诊所的超过36,000名患者数据，构建了覆盖8种癌症类型、29种药物的51个癌症-治疗队列，并利用临床记录、实验室值、基因组测序、免疫组化、HLA分型和病理切片肿瘤微环境特征等多模态数据挖掘生存分层关联。框架从标准开源权重语言模型初始化，经自改进强化学习发现的统计学支持关联数量超过GPT-6.2
+    Astra等前沿模型的两倍；对3.32亿以上科学文献的检索显示，82%的关联此前无报道，并给出肺癌TP53/PD-L1亚组、结直肠癌SMAD4-TCF7L2交互、乳腺癌三生物标志物组合等具体发现。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 自改进agentic AI在生物医学发现中的应用，属self_improvement域但非音视频核心域，仅收录摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-08'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: BioMedEureka：将真实世界患者旅程转化为自我改进的生物医学发现引擎
+relations:
+- type: same_topic
+  ref: paper:arxiv:2611.41288
+  note: 同为面向生物医学发现的自我改进agentic平台（BioMed Harness，液体活检生物标志物发现）
+- type: same_topic
+  ref: paper:arxiv:2510.03687
+  note: 同属医学LLM自我改进方向（MedReflect反思式自纠错）
+- type: same_topic
+  ref: paper:arxiv:2611.26806
+  note: 同为医疗领域递归自我改进智能体（MedicalRSI临床模型-框架协同进化）

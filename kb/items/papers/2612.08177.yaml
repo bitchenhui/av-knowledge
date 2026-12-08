@@ -1,0 +1,90 @@
+id: paper:arxiv:2612.08177
+type: paper
+title: 'ClipFactor: Generative Video Compression with Shared Appearance and Compact Motion Latents'
+domain: video_image_coding
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.08177v1
+  url: https://arxiv.org/abs/2612.08177
+  pdf_url: https://arxiv.org/pdf/2612.08177v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-04'
+  collected: '2026-12-08'
+entities:
+- ref: codec:HEVC
+  role: subject
+- ref: dataset:UVG
+  role: evaluated_on
+- ref: dataset:MCL-JCV
+  role: evaluated_on
+- ref: metric:BD-Rate
+  role: measured_by
+- ref: metric:LPIPS
+  role: measured_by
+- ref: metric:DISTS
+  role: measured_by
+claims:
+- statement: 在HEVC Class B上，ClipFactor在匹配LPIPS口径下相对GVC1D节省62.8%的BD-rate。
+  confidence: reported
+  metrics:
+  - name: BD-Rate节省
+    value: 62.8%
+    scope: HEVC Class B，LPIPS匹配口径，对比GVC1D
+  evidence: abstract（初筛，未读全文）
+- statement: 在HEVC Class B上，ClipFactor在匹配DISTS口径下相对GVC1D节省41.0%的BD-rate。
+  confidence: reported
+  metrics:
+  - name: BD-Rate节省
+    value: 41.0%
+    scope: HEVC Class B，DISTS匹配口径，对比GVC1D
+  evidence: abstract（初筛，未读全文）
+- statement: 1080p分辨率下ClipFactor解码速度为每帧0.098秒，约比GVC1D快2倍。
+  confidence: reported
+  metrics:
+  - name: 解码时延
+    value: 0.098 s/帧
+    scope: 1080p，对比GVC1D约2倍加速
+  evidence: abstract（初筛，未读全文）
+- statement: 每个16帧片段以压缩中心帧参考加3D时空潜变量表示，潜变量位置数比原始视频少4096倍。
+  confidence: reported
+  metrics:
+  - name: 潜变量位置缩减
+    value: 4096倍
+    scope: 16帧片段，3D时空潜变量 vs 原始视频
+  evidence: abstract（初筛，未读全文）
+- statement: ClipFactor在HEVC Class B、UVG和MCL-JCV上感知率失真性能优于对比方法，优势集中在低于0.01 bpp的极低码率区间。
+  confidence: reported
+  metrics:
+  - name: 码率区间
+    value: <0.01 bpp
+    scope: HEVC Class B / UVG / MCL-JCV，感知率失真对比
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 片段级生成式视频编码器：外观仅编码一次、运动以极紧凑时空潜变量表示，在<0.01 bpp下感知率失真显著优于GVC1D。
+  abstract_zh: 论文提出ClipFactor，一种片段级生成式视频编解码器，针对clip内与clip间冗余利用不足的问题：每个16帧片段仅用压缩后的中心帧参考编码共享外观一次，同时用一个位置数比原视频少4096倍的3D时空潜变量表示时序变化。重建时通过交叉注意力从参考中检索多尺度外观特征以跨帧复用细粒度视觉细节，并采用解耦的时序记忆为编码与重建分别提供跨片段历史信息。在HEVC
+    Class B、UVG和MCL-JCV上的实验表明其感知率失真性能优于现有方法，尤其在0.01 bpp以下：HEVC Class B上相对GVC1D在匹配LPIPS与DISTS时分别取得62.8%和41.0%的BD-rate节省；1080p下解码每帧0.098秒，速度约为GVC1D的2倍。
+assessment:
+  relevance: high
+  decision: deep_read
+  reason: 核心域生成式视频编码工作，在低于0.01 bpp的极低码率感知质量上大幅超越GVC1D且解码速度约2倍提升，架构具原创性，建议深读。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-08'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: ClipFactor：基于共享外观与紧凑运动潜变量的生成式视频压缩
+relations:
+- type: same_topic
+  ref: paper:arxiv:2609.34725
+  note: 同为利用生成式先验的视频压缩工作（Gen2-VC）
+- type: same_topic
+  ref: paper:arxiv:2510.09987
+  note: 同为生成式潜变量视频压缩方向（Generative Latent Video Compression）
+- type: same_topic
+  ref: paper:arxiv:2607.28144
+  note: 同为超低码率生成式实时视频编码（ReGenVC）
+- type: same_topic
+  ref: paper:arxiv:2402.08934
+  note: 同为面向极低码率的生成式视频压缩思路（预训练扩散模型极端压缩）

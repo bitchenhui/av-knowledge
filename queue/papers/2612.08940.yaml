@@ -1,0 +1,48 @@
+id: paper:arxiv:2612.08940
+status: skipped
+score: 2
+track: video_image_coding
+matched:
+- ref: concept:EntropyModel
+  count: 1
+  weight: 1
+- ref: metric:FPS
+  count: 1
+  weight: 1
+meta:
+  title: 'GVC-LR: Loss-Resilient Generative Video Compression at Ultra-Low Bitrates'
+  authors:
+  - Tianjian Dang
+  - Sixian Wang
+  - Jincheng Dai
+  - Guo Lu
+  - Lei Luo
+  - Wenjun Zhang
+  - Ping Zhang
+  published: '2026-12-05'
+  updated: '2026-12-05'
+  categories:
+  - eess.IV
+  - cs.MM
+  - eess.SP
+  abstract: Delivering perceptually high-quality real-time video over unreliable networks remains challenging,
+    particularly under severe bandwidth constraints. Existing loss-resilient codecs generally trade compression
+    efficiency for robustness, limiting their effectiveness for ultra-low-bitrate transmission. Recent
+    advances in generative video compression provide a path to preserving perceptual quality at such low
+    bitrates. However, existing compression methods assume reliable bitstream delivery. Packet loss can
+    invalidate entropy decoding or severely degrade both fidelity and realism. The resulting errors also
+    propagate along the temporal prediction chain. To bridge this gap, we propose GVC-LR, a loss-resilient
+    generative video codec for real-time transmission over severely bandwidth-constrained networks with
+    packet loss. Unlike generative latent compression frameworks that assume complete latent delivery,
+    GVC-LR spatially interleaves the coding latent into balanced, independently decodable descriptions.
+    For unavailable descriptions, lightweight packet loss concealment (PLC) modules recover the missing
+    positions from spatial context in the received descriptions and reliable temporal context from the
+    last confirmed reference. A lookup-free quantization (LFQ) tokenizer is used only during training
+    to supervise the predicted generative codeword. A feedback-controlled synchronization strategy keeps
+    the entropy model, encoder, and decoder conditioned on the same confirmed reference state and excludes
+    newly concealed P-frame features from reference updates. Even under an extreme network condition with
+    78% link-level packet loss, GVC-LR still sustains 20 FPS without retransmission.
+  url: https://arxiv.org/abs/2612.08940
+  pdf_url: https://arxiv.org/pdf/2612.08940v1
+  version: v1
+fetched: '2026-12-08'

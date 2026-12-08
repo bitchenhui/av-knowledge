@@ -1,0 +1,38 @@
+id: paper:arxiv:2612.08104
+status: skipped
+score: 1
+track: audio_coding
+matched:
+- ref: concept:NeuralAudioCodec
+  count: 1
+  weight: 1
+meta:
+  title: Do We Need Autoregression for Token-Based Speech Enhancement?
+  authors:
+  - Jingyi Li
+  - Luca Della Libera
+  - Cem Subakan
+  - Mirco Ravanelli
+  published: '2026-11-22'
+  updated: '2026-11-22'
+  categories:
+  - cs.SD
+  - cs.AI
+  abstract: 'Autoregressive (AR) token generation has been increasingly adopted in neural audio codec-based
+    speech enhancement, yet its necessity to achieve high-quality speech enhancement remains unclear.
+    In this paper, we investigate a fundamental question: Is autoregressive prediction necessary for high-quality
+    token-based speech enhancement? To answer it, we explore a simple alternative: direct non-autoregressive
+    (NAR) prediction of clean speech tokens from noisy speech representations. Specifically, we leverage
+    pretrained WavLM features to predict clean discrete acoustic tokens in parallel, then convert them
+    into enhanced waveforms using a pretrained neural codec decoder. To evaluate different prediction
+    architectures, we investigate shallow and deep single-state Transformer predictors, as well as a dual-state
+    predictor. Experiments on the DNS Challenge 2020 benchmark show that all three architectures achieve
+    DNSMOS scores comparable to strong AR baselines such as Llase and UniSE, while requiring substantially
+    fewer predictor parameters, lower MACs, and fewer computational operations. These results provide
+    empirical evidence that autoregressive generation is not a prerequisite for competitive token-based
+    speech enhancement, highlighting direct parallel token prediction as a simple and efficient alternative.
+    Audio demosand source code are available online.'
+  url: https://arxiv.org/abs/2612.08104
+  pdf_url: https://arxiv.org/pdf/2612.08104v1
+  version: v1
+fetched: '2026-12-08'

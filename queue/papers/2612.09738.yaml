@@ -1,0 +1,42 @@
+id: paper:arxiv:2612.09738
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 3
+  weight: 1
+meta:
+  title: 'Paying Attention to Quality: Perceptual Optimization for Diffusion Sampling'
+  authors:
+  - Zhicheng Liao
+  - Sijie Mai
+  - Jieyu Zhan
+  - Lingyu Zhu
+  - Liang Xie
+  - Hao Liu
+  - Baoliang Chen
+  published: '2026-12-06'
+  updated: '2026-12-06'
+  categories:
+  - cs.CV
+  abstract: Text-to-image diffusion models have achieved remarkable progress, yet controlling the perceptual
+    quality of generated images remains challenging. Pretrained image quality assessment (IQA) models
+    offer a natural source of perceptual guidance, but incorporating them into diffusion optimization
+    typically requires either retraining the generator or repeatedly decoding intermediate latents, resulting
+    in higher computational costs and unreliable quality guidance. To address this, we propose a framework
+    that transfers pretrained IQA knowledge into diffusion sampling through intermediate attention. Specifically,
+    we introduce the Attention-to-Assessment Manifold Projector (AAMP), which maps structured attention
+    into the feature space of a pretrained IQA model and reuses its frozen assessment head. By aligning
+    quality scores and local gradient directions, AAMP provides a differentiable quality objective without
+    decoding intermediate images. Building on this objective, we develop IQA-Guided Attention Optimization
+    (IGAO), which integrates quality guidance into two stages of sampling. At initialization, it redistributes
+    spatial noise energy according to quality sensitivity while preserving the initial latent norm. During
+    denoising, it adaptively modulates latent gradients to reduce spatial imbalance in quality updates.
+    Experiments across different diffusion architectures and IQA backbones demonstrate that our framework
+    improves perceptual quality and compositional consistency through inference-time quality optimization
+    without modifying the generative model.
+  url: https://arxiv.org/abs/2612.09738
+  pdf_url: https://arxiv.org/pdf/2612.09738v1
+  version: v1
+fetched: '2026-12-08'

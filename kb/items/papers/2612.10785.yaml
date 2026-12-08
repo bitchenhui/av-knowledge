@@ -1,0 +1,76 @@
+id: paper:arxiv:2612.10785
+type: paper
+title: 'RSI4S-Bench: Benchmarking Recursive Self-Improvement for Science'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.10785v1
+  url: https://arxiv.org/abs/2612.10785
+  pdf_url: https://arxiv.org/pdf/2612.10785v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-07'
+  collected: '2026-12-08'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: evaluated_on
+claims:
+- statement: RSI4S-Bench在5个科学领域的48个研究项目上评测7个LLM（3个专有、4个开源权重）的递归自我改进能力，设L3/L4/L5三级评测
+  confidence: reported
+  metrics:
+  - name: 评测科研项目数
+    value: '48'
+    scope: 覆盖5个科学领域
+  - name: 评测LLM数量
+    value: '7'
+    scope: 3个专有+4个开源权重模型
+  evidence: abstract（初筛，未读全文）
+- statement: 前沿专有模型整体领先：Gemini-4-Argon在L3和L4居首，L3胜率份额达86%，开源模型最高仅52%；Qwen4-Max在医学领域和L5迁移评测领先
+  confidence: reported
+  metrics:
+  - name: L3胜率份额
+    value: 86%
+    scope: Gemini-4-Argon（专有模型）
+  - name: L3胜率份额上限
+    value: 52%
+    scope: 开源权重模型最高值
+  evidence: abstract（初筛，未读全文）
+- statement: 自我修改（L4）相对L3在强或弱模型上均无净增益，L5迁移仅在42个下游对比中的22个有效（Gemini-4-Argon仅6个中的1个），轨迹分析显示Gemini-4-Argon分阶段获取标注并构建新科学表征，而Deepseek-4.1-Flash持续打磨现有方法
+  confidence: reported
+  metrics:
+  - name: L5有效迁移对比数
+    value: 22/42
+    scope: 全部被评测模型的42个下游对比
+  - name: L5有效迁移对比数
+    value: 1/6
+    scope: Gemini-4-Argon的6个下游对比
+  evidence: abstract（初筛，未读全文）
+- statement: 得出结论：做好科研与改进科研方式是两种不同能力，RSI4S-Bench对二者均可度量
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出覆盖5个科学领域48个科研项目的RSI三级基准，评测7个LLM发现自我修改（L4）无净增益、做好科研与改进科研方式是不同能力。
+  abstract_zh: 该工作提出RSI4S-Bench，在5个科学领域的48个科研项目上评测递归自我改进：智能体从有限数据起步，过程中请求更多标注或实验，并在共享预算下修订研究程序。评测分三级：固定Meta
+    Agent下改进研究程序（L3）、Meta Agent自我修改（L4）、进化后智能体迁移到新任务（L5），覆盖7个LLM（3专有+4开源）。结果显示前沿专有模型整体领先：Gemini-4-Argon居L3、L4之首（L3胜率份额86%，开源模型最高52%），Qwen4-Max在医学领域和L5领先。但没有任何模型能可靠改进自己的研究方式：L4相对L3在强弱模型上均无净增益，L5迁移仅在42个下游对比中的22个有效（Gemini-4-Argon仅1/6），表明做好科研与改进科研方式是两种不同能力。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 科学与长程科研任务中的递归自我改进（RSI）基准评测，属自我改进AI核心议题，但与音视频技术无关联，按规则仅初筛收录。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-08'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: RSI4S-Bench：面向科学的递归自我改进基准
+relations:
+- type: same_topic
+  ref: paper:arxiv:2611.32508
+  note: 同为数据驱动科学研究中的递归自我改进基准评测工作
+- type: same_topic
+  ref: paper:arxiv:2607.25886
+  note: 同为面向递归自我改进的科研类基准（数据为中心的研究方向）

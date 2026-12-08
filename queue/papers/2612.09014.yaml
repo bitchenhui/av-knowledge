@@ -1,0 +1,38 @@
+id: paper:arxiv:2612.09014
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+meta:
+  title: 'SARA: Spatially-Aware Relation Alignment with Dynamic Scope Control for Retrieval-Augmented
+    Medical Vision-Language Models'
+  authors:
+  - Hong Wu
+  - Yajing Wu
+  - Yongqiang Tang
+  - Wensheng Zhang
+  published: '2026-12-05'
+  updated: '2026-12-05'
+  categories:
+  - cs.CV
+  abstract: Retrieval-Augmented Generation (RAG) provides medical vision-language models (Med-VLMs) with
+    external clinical evidence to reduce factual errors. However, retrievers in existing medical RAG approaches
+    may be insufficiently sensitive to differences in the locations of similar pathological findings and
+    their spatial relationships with surrounding anatomical structures. Moreover, fixed retrieval depths
+    may exclude useful reports or retain distracting ones, while adaptive alternatives may incur additional
+    supervised annotation costs or require preset truncation thresholds. To address these challenges,
+    we propose SARA, a Spatially-Aware Relation Alignment framework with dynamic scope control for retrieval-augmented
+    Med-VLMs. Specifically, for medical evidence retrieval and matching, SARA aligns within-modality feature
+    associations with targets induced by cross-modal correspondences, incorporating a position-guided
+    spatial prior into the visual target to preserve local spatial associations. SARA further introduces
+    an unsupervised scope control mechanism that determines the query-adaptive retrieval depth by detecting
+    the largest adjacent gap in the ranked evidence similarity distribution, which does not require annotation.
+    Extensive experiments on three benchmark datasets spanning radiology and ophthalmology demonstrate
+    that the proposed SARA achieves more favorable performance across medical VQA and report generation.
+  url: https://arxiv.org/abs/2612.09014
+  pdf_url: https://arxiv.org/pdf/2612.09014v1
+  version: v1
+fetched: '2026-12-08'

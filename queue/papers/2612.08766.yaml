@@ -1,0 +1,43 @@
+id: paper:arxiv:2612.08766
+status: skipped
+score: 1
+track: self_improvement
+matched:
+- ref: concept:SelfImprovement
+  count: 2
+  weight: 1
+meta:
+  title: 'Social Harness: Continual Self-Improvement for Robot Social Intelligence'
+  authors:
+  - Dong Won Lee
+  - Hae Won Park
+  - Chaitanya Ahuja
+  - Yoon Kim
+  - Paul Pu Liang
+  - Jon Ferguson
+  - Louis-Philippe Morency
+  - Cynthia Breazeal
+  published: '2026-12-05'
+  updated: '2026-12-05'
+  categories:
+  - cs.RO
+  - cs.AI
+  abstract: 'Social robots encounter diverse people, environments, and interaction contexts that cannot
+    be fully anticipated at design time. Consequently, both the failures that emerge and the social capabilities
+    needed to address them are often revealed only through real-world interactions. Yet, most deployed
+    social robotic systems remain static, relying on developers to manually identify failures, diagnose
+    their causes, and implement improvements.We introduce Social Harness, a framework that treats real-world
+    interactions as supervision for continual self-improvement of the robot''s harness (the stack that
+    integrates foundation models with the robot''s perception, context management, and action capabilities)
+    to improve robot social intelligence. The framework records multimodal interactions, diagnoses behavioral
+    failures, proposes harness improvements and integrates them. Counterfactual practice via experience
+    replay compares robot behaviors under the original and modified harnesses given identical recorded
+    sensory inputs, using video compositing and a vision-language model judge to assess improvements.
+    A five-day user study with six returning participants (18 sessions) demonstrates end-to-end feasibility:
+    the loop incorporated 40 new modifications, while mean perceived social intelligence ratings rose
+    across three visits. These findings provide promising evidence that Social Harness enables continual
+    improvement of robot social intelligence through real-world human--robot interactions.'
+  url: https://arxiv.org/abs/2612.08766
+  pdf_url: https://arxiv.org/pdf/2612.08766v1
+  version: v1
+fetched: '2026-12-08'

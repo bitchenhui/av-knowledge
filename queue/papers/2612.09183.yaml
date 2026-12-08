@@ -1,0 +1,40 @@
+id: paper:arxiv:2612.09183
+status: reviewed
+score: 2
+track: streaming_delivery
+matched:
+- ref: concept:WebRTC
+  count: 3
+  weight: 1
+- ref: metric:FPS
+  count: 1
+  weight: 1
+meta:
+  title: An Empirical Measurement Study of ECN and L4S for WebRTC
+  authors:
+  - Md. Mahir Ashhab
+  - Hyojoon Kim
+  published: '2026-12-05'
+  updated: '2026-12-05'
+  categories:
+  - cs.NI
+  - cs.MM
+  abstract: 'Real-time communication (RTC) applications such as WebRTC typically rely on delay- and loss-based
+    congestion control. Explicit Congestion Notification (ECN) and the Low Latency, Low Loss, Scalable
+    Throughput (L4S) architecture offer explicit congestion signals that promise lower latency. However,
+    the effectiveness of ECN and L4S for RTC applications remains poorly understood. We present the first
+    systematic empirical measurement study of ECN and L4S for WebRTC. Using a physical FABRIC testbed,
+    we evaluate vanilla Google Congestion Control (GCC) and four different ECN- and L4S-aware controller
+    designs across multiple Active Queue Management (AQM) environments. We uncover fundamental performance
+    mismatches between L4S transport signaling and media application requirements. Specifically, we show
+    that ECN and L4S are not plug-and-play for RTC: naïve adaptation of ECN signals to both GCC and L4S
+    algorithms causes severe rate starvation under persistent congestion due to aggressive CE-driven backoffs.
+    Furthermore, we demonstrate that the underlying Active Queue Management (AQM) scheme plays a critical
+    role. For example, DualPI2 is not a strict prerequisite for low-latency RTC. We show a well-designed
+    L4S-based controller increases the time spent at $\geq 1080$p and $\geq 20$ fps by 17--64 percentage
+    points over vanilla GCC across the three tested AQMs.'
+  url: https://arxiv.org/abs/2612.09183
+  pdf_url: https://arxiv.org/pdf/2612.09183v1
+  version: v1
+fetched: '2026-12-08'
+llm_decision: summary_only

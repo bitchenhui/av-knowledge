@@ -1,0 +1,48 @@
+id: paper:arxiv:2612.08390
+status: skipped_by_llm
+score: 2
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+- ref: concept:TrainingFree
+  count: 1
+  weight: 1
+meta:
+  title: Fail to See or Fail to Reason? Probing VLMs on Driving VQA with Tool-Derived Scene Text
+  authors:
+  - Jie Zhu
+  - Xingpeng Sun
+  - Yibo Yang
+  - Xin Li
+  - Wenbin He
+  - Xiaoming Liu
+  - Liu Ren
+  published: '2026-12-04'
+  updated: '2026-12-04'
+  categories:
+  - cs.CV
+  abstract: 'What limits vision-language models (VLMs) in driving visual question answering (VQA): perceiving
+    scene facts or reasoning with them? Prior studies identify weaker perceptual capabilities in smaller
+    models but focus on individual question types, leaving unexplored how incorrect scene facts affect
+    models of different sizes across diverse driving tasks. We introduce DriveTLM, a training-free probe
+    that replaces the image with structured scene text. Off-the-shelf tools extract objects, road layout,
+    relations, and motion from images or videos, and a deterministic textualizer writes their outputs
+    as the only input to a frozen VLM without any domain fine-tuning. The evidence thus becomes controllable:
+    we can replace estimates with ground truth, edit single facts, change their form and selection, or
+    restore the image. We first show that scene text can replace visual input: on DriveBench, it outperforms
+    direct image input and matched prompting baselines across models from small VLMs to GPT-5.5; on LingoQA
+    it also improves video answering. We then show that the representation of scene facts matters: the
+    same tool outputs help most once measurements are interpreted and facts are selected for the question.
+    With the text format fixed, ground-truth scene facts improve performance across all tasks, with the
+    largest gains in Perception. A stronger answering model primarily benefits Planning. These results
+    suggest that perception remains the primary bottleneck across model sizes, while planning also relies
+    on stronger reasoning capabilities. Finally, combining scene text with images further improves performance,
+    demonstrating their complementarity.'
+  url: https://arxiv.org/abs/2612.08390
+  pdf_url: https://arxiv.org/pdf/2612.08390v1
+  version: v1
+fetched: '2026-12-08'
+llm_decision: skip
+llm_reason: 研究对象是自动驾驶视觉问答（VQA=Visual Question Answering）中VLM感知与推理能力的探查诊断，与音视频编码、传输及媒体质量评估技术无关，故skip。

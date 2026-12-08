@@ -1,10 +1,40 @@
-generated: '2026-12-07'
-count: 1129
+generated: '2026-12-08'
+count: 1134
 by_kind:
-  research: 628
+  research: 633
   release: 55
   standard: 446
 facts:
+- date: '2026-12-07'
+  entity: concept:SelfImprovement
+  kind: research
+  fact: 以真实临床结局为可验证奖励的自改进LLM框架，从人群规模患者数据发现有统计支持的生存分层关联与候选机制。
+  evidence: paper:arxiv:2612.10515
+  url: https://arxiv.org/abs/2612.10515
+- date: '2026-12-07'
+  entity: concept:RSI
+  kind: research
+  fact: 提出覆盖5个科学领域48个科研项目的RSI三级基准，评测7个LLM发现自我修改（L4）无净增益、做好科研与改进科研方式是不同能力。
+  evidence: paper:arxiv:2612.10785
+  url: https://arxiv.org/abs/2612.10785
+- date: '2026-12-07'
+  entity: concept:RSI
+  kind: research
+  fact: 提出Armil系统，LLM优化器自我改进自身推理/训练栈，经独立算子验证与自动晋升实现跨代安全提速
+  evidence: paper:arxiv:2612.11567
+  url: https://arxiv.org/abs/2612.11567
+- date: '2026-12-06'
+  entity: concept:RSI
+  kind: research
+  fact: 等预算检验4.5万条真实软件开发记录：子智能体委派使失败报告少约五分之一，但只能接管检测而非方向。
+  evidence: paper:arxiv:2612.09314
+  url: https://arxiv.org/abs/2612.09314
+- date: '2026-12-06'
+  entity: concept:RSI
+  kind: research
+  fact: 提出以跨任务泛化信号 R_gen 直接奖励命题者的自博弈范式 GRSP，替代仅以约50%通过率定难度的 RSI 目标
+  evidence: paper:arxiv:2612.09570
+  url: https://arxiv.org/abs/2612.09570
 - date: '2026-12-04'
   entity: concept:RSI
   kind: research
@@ -17,6 +47,12 @@ facts:
   fact: 提出SkillRSI：将技能引导轨迹编译为任务级预制件（槽位+规则），测试时选模板填槽，形成无需更新骨干模型的技能级递归自我改进。
   evidence: paper:arxiv:2612.07398
   url: https://arxiv.org/abs/2612.07398
+- date: '2026-12-04'
+  entity: codec:HEVC
+  kind: research
+  fact: 片段级生成式视频编码器：外观仅编码一次、运动以极紧凑时空潜变量表示，在<0.01 bpp下感知率失真显著优于GVC1D。
+  evidence: paper:arxiv:2612.08177
+  url: https://arxiv.org/abs/2612.08177
 - date: '2026-12-03'
   entity: concept:SelfImprovement
   kind: research
@@ -1385,12 +1421,6 @@ facts:
   fact: 以Lean证明助手为根基构建Causalean库与自我改进代理流程，实现因果推断理论研究的自动化生成与机器验证。
   evidence: paper:arxiv:2607.22511
   url: https://arxiv.org/abs/2607.22511
-- date: '2026-07-22'
-  entity: org:Via-LA
-  kind: research
-  fact: 美国专利商标局局长Squires将于今年10月在Via LA旗舰活动Bridge Summit上发表主旨演讲。
-  evidence: industry_news:viala:uspto-director-squires-to-deliver-keynote-speech-at-via-lice
-  url: https://ipfray.com/uspto-director-squires-to-deliver-keynote-speech-at-via-licensing-alliances-marquee-bridge-summit-this-october/
 - date: '2026-07-21'
   entity: concept:SelfImprovement
   kind: research

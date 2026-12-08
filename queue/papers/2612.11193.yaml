@@ -1,0 +1,32 @@
+id: paper:arxiv:2612.11193
+status: skipped
+score: 0
+track: audio_coding
+matched: []
+meta:
+  title: Adversarial Vulnerabilities of Neural Audio Codecs in Waveform Reconstruction and Downstream
+    Tasks
+  authors:
+  - Tomoki Tanaka
+  - Natsuki Yoshino
+  - Kohei Yatabe
+  - Tomohiko Nakamura
+  published: '2026-12-07'
+  updated: '2026-12-07'
+  categories:
+  - cs.SD
+  - cs.LG
+  abstract: 'Neural audio codecs (NACs) achieve high-quality signal reconstruction at low bitrates and
+    provide discrete representations for downstream tasks, such as automatic speech recognition (ASR).
+    As NACs can serve as a foundation for diverse audio-processing tasks, their adversarial robustness
+    is crucial but remains insufficiently understood. To assess the effects of adversarial perturbations
+    on both NAC reconstruction and token-based downstream processing, we investigate white-box attacks
+    in two settings: signal reconstruction and token-based ASR. We generated task-specific adversarial
+    examples using a projected gradient method and evaluated their effects. Experimental results show
+    that these examples degrade both reconstruction quality and ASR accuracy more severely than examples
+    by uniform noise. These findings highlight the importance of the robustness of both NACs and downstream
+    systems using discrete representations.'
+  url: https://arxiv.org/abs/2612.11193
+  pdf_url: https://arxiv.org/pdf/2612.11193v1
+  version: v1
+fetched: '2026-12-08'

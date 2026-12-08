@@ -1,0 +1,39 @@
+id: paper:arxiv:2612.10495
+status: skipped
+score: 0
+track: video_image_coding
+matched: []
+meta:
+  title: 'Fused Geospatial Embeddings for Compact Neural Representations: A Winning Solution to the Embed2Scale
+    Challenge'
+  authors:
+  - Dávid Kerekes
+  - Eric Brune
+  - Ritu Yadav
+  - Rikard Vinge
+  - Isabelle Wittmann
+  - Valerio Marsocci
+  - Yuru Jia
+  - Conrad M. Albrecht
+  - Andrea Nascetti
+  published: '2026-12-02'
+  updated: '2026-12-02'
+  categories:
+  - cs.LG
+  - cs.CV
+  - eess.IV
+  abstract: 'We present the neural compression approach to fusing foundation model (FM) embeddings that
+    won the Embed2Scale challenge. Our method compresses multiseasonal, multimodal Sentinel-1 (radar)
+    and Sentinel-2 (optical) data cubes into a 1024-dimensional vector, a compression ratio of 7351:1,
+    using a simple autoencoder with a two-layer encoder over the concatenated embeddings of five pretrained
+    geospatial FMs: CROMA, DOFA, Scale-MAE, Copernicus-FM, and Prithvi-EO-2.0. On NeuCo-Bench, fusing
+    five FM embeddings outperforms each individual FM, and fusing all embeddings performs at least as
+    well as other combinations. Fusion is therefore a robust strategy when neither the downstream tasks
+    nor the relative performance of the FMs is known a priori. Our attribution analysis shows that the
+    benchmark''s linear probes rely on different FMs for different tasks. We also uncover a disconnect
+    between reconstruction error and performance on the NeuCo-Bench benchmark caused by a combination
+    of low sample sizes and using weakly regularized linear probes for prediction.'
+  url: https://arxiv.org/abs/2612.10495
+  pdf_url: https://arxiv.org/pdf/2612.10495v1
+  version: v1
+fetched: '2026-12-08'

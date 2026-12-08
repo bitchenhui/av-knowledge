@@ -1,0 +1,69 @@
+id: paper:arxiv:2612.09625
+type: paper
+title: 'AscendLLM: Agentic Post-Training for Ascend Kernel Generation and Optimization'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.09625v1
+  url: https://arxiv.org/abs/2612.09625
+  pdf_url: https://arxiv.org/pdf/2612.09625v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-06'
+  collected: '2026-12-08'
+entities:
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:RSI
+  role: uses
+- ref: concept:LLM
+  role: uses
+- ref: concept:NPU
+  role: platform
+claims:
+- statement: AscendLLM在CANNBench上通过率达到100%，超过GLM-5.3的55.31%
+  confidence: reported
+  metrics:
+  - name: 通过率
+    value: 100%
+    scope: CANNBench 16任务/320测试用例，昇腾A3 NPU；基线GLM-5.3为55.31%
+  evidence: abstract（初筛，未读全文）
+- statement: AscendLLM生成的昇腾C算子平均加速比由0.55×提升至1.30×
+  confidence: reported
+  metrics:
+  - name: 平均加速比
+    value: 1.30×
+    scope: CANNBench 16任务平均，相对基线GLM-5.3的0.55×
+  evidence: abstract（初筛，未读全文）
+- statement: 不损害通用编码能力的前提下，模型正向迁移至Multi-SWE-bench，C++解决率从55.81%提升到58.91%，并在C语言上亦有增益
+  confidence: reported
+  metrics:
+  - name: Multi-SWE-bench C++解决率
+    value: 58.91%
+    scope: 迁移评测，基线55.81%
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 经验驱动的智能体后训练框架，经RSI复用开发经验，将昇腾C算子生成通过率提至100%、平均加速比1.30×
+  abstract_zh: 该框架包含三部分：构建世界沙盒模拟算子开发过程，结合并行搜索、CPU仿真与昇腾NPU评测，生成高质量算子及长时程开发轨迹。引入递归自我改进（RSI）机制复用开发经验，用开发轨迹精炼算子技能、演化元技能指导技能更新，所有更新均经受控评估验证。后训练先用执行反馈识别并屏蔽错误或冗余的助手轮次，再以SFT与RFT从长时程轨迹训练出领域专用模型AscendLLM。在16个CANNBench任务、320个测试用例上，AscendLLM在昇腾A3
+    NPU上超越GLM-5.3，且不损害通用编码能力，正向迁移至Multi-SWE-bench。
+assessment:
+  relevance: low
+  decision: summary_only
+  reason: 属自我改进AI（RSI/LLM智能体后训练）域，内容为昇腾NPU算子生成优化，与音视频核心技术无直接关联，按规则给 summary_only
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-08'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: AscendLLM：面向昇腾算子（Kernel）生成与优化的智能体后训练
+relations:
+- type: same_topic
+  ref: paper:arxiv:2511.15915
+  note: 同为面向AI加速器算子优化的自改进LLM智能体系统
+- type: same_topic
+  ref: paper:arxiv:2310.02304
+  note: 同为递归自我改进（RSI）驱动的代码生成方向
+- type: same_topic
+  ref: paper:arxiv:2609.35568
+  note: 同为NPU算子合成中的经验/记忆复用自改进方法

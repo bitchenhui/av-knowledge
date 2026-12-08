@@ -1,0 +1,94 @@
+id: paper:arxiv:2612.08678
+type: paper
+title: 'Harness4D: Closed-Loop 4D Perception, Physical Verification, and Interaction-Specific Refinement
+  for Agentic Monocular Real2Sim'
+domain: immersive_media
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.08678v1
+  url: https://arxiv.org/abs/2612.08678
+  pdf_url: https://arxiv.org/pdf/2612.08678v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-05'
+  collected: '2026-12-08'
+entities:
+- ref: metric:PSNR
+  role: subject
+- ref: concept:IQA
+  role: uses
+claims:
+- statement: Harness4D v2在Drive-20上将实体间穿透率从78.23%降至9.48%，其中16/20片段实现零穿透
+  confidence: reported
+  metrics:
+  - name: inter-entity penetration
+    value: 78.23% → 9.48%
+    scope: Drive-20（MVOIK-4D的20个片段）
+  evidence: abstract（初筛，未读全文）
+- statement: Drive-20上实体包含（吞没）率从17.71%降至0.42%，19/20片段实现零包含
+  confidence: reported
+  metrics:
+  - name: solid containment
+    value: 17.71% → 0.42%
+    scope: Drive-20
+  evidence: abstract（初筛，未读全文）
+- statement: 重建感知质量提升：4视角Masked PSNR提高0.69 dB，V-JEPA得分达0.9003，Dual-VQA保持率98.08%
+  confidence: reported
+  metrics:
+  - name: 4-view Masked PSNR
+    value: +0.69 dB
+    scope: Drive-20
+  - name: V-JEPA
+    value: '0.9003'
+    scope: Drive-20
+  - name: Dual-VQA retention
+    value: 98.08%
+    scope: Drive-20
+  evidence: abstract（初筛，未读全文）
+- statement: Core-20上在Relation、Deform、FVD与长期记忆指标上超过L4GM与Mini-BVB
+  confidence: reported
+  metrics:
+  - name: Relation
+    value: '6.96'
+    scope: Core-20
+  - name: Deform
+    value: '7.91'
+    scope: Core-20
+  - name: FVD
+    value: '441.1'
+    scope: Core-20
+  - name: long-term memory
+    value: '0.4756'
+    scope: Core-20
+  evidence: abstract（初筛，未读全文）
+- statement: 交互机制专用kernel将果肉相交数从67降至12/256，原生切片收缩率从5.77%降至0.00002%
+  confidence: reported
+  metrics:
+  - name: fruit-flesh intersections
+    value: 67 → 12/256
+    scope: 非刚性交互套件
+  - name: native slice shrinkage
+    value: 5.77% → 0.00002%
+    scope: 非刚性交互套件
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 两阶段智能体框架将单目RGB视频零点击提升为物理合规、可编辑的4D Blender场景，大幅消除穿透与吞没。
+  abstract_zh: Harness4D是两阶段智能体Real2Sim框架，将单目RGB视频提升为可编辑的4D Blender场景，推理时零人工点击、零多视角真值。Stage I在闭环harness内运行多模态编码智能体，结合obs4d感知（VGGT-1B、SAM
+    2.1、CoTracker3）、事件采样与按需track4d，并以SHA-256门控验证器check4d审计BVH碰撞、Jordan-Brouwer实体包含、真实RGB背景与CIE Lab对比度。Stage
+    II采用冻结父分支的回归门控回滚（Meta-Harness），并配备切割、按压与双手抓取专用kernel。在40个MVOIK-4D片段上，Drive-20实体间穿透率从78.23%降至9.48%，实体包含率从17.71%降至0.42%，4视角Masked
+    PSNR提升0.69 dB；Core-20上在Relation、Deform、FVD与长期记忆指标上超过L4GM与Mini-BVB。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 单目视频到可编辑4D Blender场景的智能体Real2Sim，属4DGS/沉浸式三维重建，与核心编码域无直接关系，仅评估端用到PSNR与VQA类质量指标。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-08'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: Harness4D：面向智能体单目Real2Sim的闭环4D感知、物理验证与交互特定精修
+relations:
+- type: same_topic
+  ref: paper:arxiv:2611.16748
+  note: 同属'物理意识+闭环验证反馈'的生成式媒体自改进范式，Harness4D以BVH碰撞与实体包含作为确定性验证门控

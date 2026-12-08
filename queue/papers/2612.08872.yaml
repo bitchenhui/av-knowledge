@@ -1,0 +1,36 @@
+id: paper:arxiv:2612.08872
+status: skipped
+score: 0
+track: audio_coding
+matched: []
+meta:
+  title: 'LyCodec: Scaling Neural Audio Codecs for High-Bitrate Music Streaming with Coordinated Band
+    Modeling'
+  authors:
+  - Lixing He
+  - Zhouxuan Chen
+  - Mingshuai Liu
+  - Wucheng Wang
+  - Qiaoyu Yang
+  - Lingcheng Kong
+  - Bin Wu
+  - Wenjiang Zhou
+  published: '2026-12-05'
+  updated: '2026-12-05'
+  categories:
+  - cs.SD
+  abstract: 'Neural audio codecs perform well at low bitrates, but scaling them to high-bitrate music
+    remains underexplored: additional RVQ stages may exhibit poor utilization and provide diminishing
+    reconstruction gains, while larger decoders increase computation. We present LyCodec, a spectrogram-domain
+    codec for 124 kbps mono audio. It decomposes the complex STFT into a low-band branch and a full-band
+    residual branch, then conditions residual decoding on the quantized low-band representation after
+    RVQ. On music, LyCodec achieves a Mel-spectrogram distance of 0.01296, MAE of 0.00333, and SNR of
+    26.67 dB with 650M convolutional-decoder MACs/s. At the same bitrate, it improves all reported reconstruction
+    metrics over a reduced-width DAC baseline under this accounting convention. In separate end-to-end
+    engineering tests, the decoder sustained background playback on mobile devices from multiple major
+    vendors; these tests demonstrate feasibility on the tested device-runtime configurations rather than
+    provide a standardized latency comparison.'
+  url: https://arxiv.org/abs/2612.08872
+  pdf_url: https://arxiv.org/pdf/2612.08872v1
+  version: v1
+fetched: '2026-12-08'

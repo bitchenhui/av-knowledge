@@ -1,0 +1,35 @@
+id: paper:arxiv:2612.09004
+status: skipped
+score: 2
+track: video_image_coding
+matched:
+- ref: concept:3DGS
+  count: 4
+  weight: 1
+- ref: concept:EntropyModel
+  count: 1
+  weight: 1
+meta:
+  title: '3DGS Compression Framework: A Tutorial for the curious'
+  authors:
+  - Hamed Rezazadegan Tavakoli
+  published: '2026-12-05'
+  updated: '2026-12-05'
+  categories:
+  - eess.IV
+  - cs.MM
+  - eess.SP
+  abstract: '3DGSComp is a small, readable codec built to teach how 3D Gaussian Splatting (3DGS) scenes
+    are compressed, using simple, well-known building blocks rather than state-of-the-art tools. The framework
+    is developed as part of an effort for tutoring compression of 3D data. To this end, a simple framework
+    is set. The pipeline applies per-channel affine quantization with attribute-specific bit depths, an
+    optional smallest-three quaternion transform, and per-channel static rANS entropy coding. The framework
+    demonstrates how the bitstream in a real codec may form. Hence, the output is a NAL-unit bitstream
+    modelled on the high-level syntax of video codecs: typed, size-prefixed units that a decoder can skip,
+    which keeps the format forward-compatible. Because our purpose is educational, the codec is deliberately
+    simple and hardware-friendly: integer-only entropy decoding, a fixed 32-bit rANS state, and independent
+    channels. You could find the source code regarding this tutorial at https://github.com/hrtavakoli/3DGSComp'
+  url: https://arxiv.org/abs/2612.09004
+  pdf_url: https://arxiv.org/pdf/2612.09004v1
+  version: v1
+fetched: '2026-12-08'

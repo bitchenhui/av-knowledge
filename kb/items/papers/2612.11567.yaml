@@ -1,0 +1,87 @@
+id: paper:arxiv:2612.11567
+type: paper
+title: 'Armil: Verifiable Recursive Self-Improvement of AI Infrastructure'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.11567v1
+  url: https://arxiv.org/abs/2612.11567
+  pdf_url: https://arxiv.org/pdf/2612.11567v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-07'
+  collected: '2026-12-08'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: 推理服务场景中，DeepSeek V4.1 Flash在其自身8-GPU服务栈上跨11个晋升版本自主优化，保持1M token上下文的同时吞吐提升10.17倍
+  confidence: reported
+  metrics:
+  - name: 吞吐提升倍数
+    value: 10.17x
+    scope: 并发128、自适应试验时长，75.40→766.51正确答案/分钟
+  - name: 晋升版本数
+    value: '11'
+    scope: DeepSeek V4.1 Flash自有8-GPU推理栈
+  evidence: abstract（初筛，未读全文）
+- statement: 优化器自身128个任务的重放时间下降88.5%
+  confidence: reported
+  metrics:
+  - name: 重放时间降幅
+    value: 88.5%
+    scope: 128个优化器自身任务
+  - name: 重放时间
+    value: 493.3s→56.7s (8.70x)
+    scope: 128个优化器自身任务
+  evidence: abstract（初筛，未读全文）
+- statement: 训练场景中，Claude Fable 5.1在四个TPU工作负载中加速其中两个1.61x–1.64x，并通过梯度与验证损失检查
+  confidence: reported
+  metrics:
+  - name: 加速比
+    value: 1.61x–1.64x
+    scope: 四个TPU训练负载中的两个
+  evidence: abstract（初筛，未读全文）
+- statement: VRSI-Bench对照实验表明仅靠重放筛选会晋升错误反向内核并拒绝正确修复，使最终验证损失恶化9.1–9.5%；Aritheia在第一代即拒绝故障并匹配基线损失，四个受控故障候选全部通过重放/输出容差但被其拦截
+  confidence: reported
+  metrics:
+  - name: 验证损失恶化
+    value: 9.1–9.5%
+    scope: 重放筛选错误晋升反向内核后的三代终局对比
+  - name: 故障候选拦截
+    value: 4/4
+    scope: VRSI-Bench受控故障候选
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出Armil系统，LLM优化器自我改进自身推理/训练栈，经独立算子验证与自动晋升实现跨代安全提速
+  abstract_zh: Armil提出可验证递归自我改进（VRSI）框架：自托管的LLM优化器改进自身内核与运行栈，每次晋升前须由Aritheia独立验证算子正确性并由自动控制器执行晋升，避免仅靠聚合指标把关时静默数值错误污染基线并阻断后续修复。推理侧，DeepSeek
+    V4.1 Flash在其自有的8-GPU服务栈上跨11个晋升版本自主优化，保持1M token上下文，并发128下吞吐从75.40升至766.51正确答案/分钟（10.17倍），128个优化器自身任务的重放时间下降88.5%（493.3s→56.7s，8.70倍）。训练侧，Claude
+    Fable 5.1在四个TPU负载中将两个加速1.61x–1.64x并通过梯度与验证损失检查。在VRSI-Bench上，四个受控故障候选均通过重放或输出容差但被Aritheia拦截；跨三代对照中仅靠重放筛选会晋升错误反向内核及其编译版、在0.96x速度时拒绝正确修复，使最终验证损失恶化9.1–9.5%，而Aritheia在第一代即拒绝故障并匹配基线损失。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 论文属递归自我改进（RSI）系统方向，非音视频核心域，按收录基准仅作摘要收录
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-08'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: Armil：AI基础设施的可验证递归自我改进
+relations:
+- type: same_topic
+  ref: paper:arxiv:2611.11558
+  note: 同为基础设施层面的递归自我改进（InfraRSI 面向训练基础设施，Armil 面向推理/训练执行栈）
+- type: same_topic
+  ref: paper:arxiv:2612.05815
+  note: 同为LLM服务引擎的自我改进与安全性保障方向（RSInfer）
+- type: same_topic
+  ref: paper:arxiv:2511.15915
+  note: 同为LLM自改进系统优化AI加速器kernel（AccelOpt）
+- type: same_topic
+  ref: paper:arxiv:2611.10787
+  note: 同为带统计保证/可验证性的可信递归自我改进

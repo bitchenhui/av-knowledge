@@ -1,0 +1,73 @@
+id: paper:arxiv:2612.09314
+type: paper
+title: Do AI Agent Teams Earn Their Keep? What Recursive Collective Intelligence Can Take Over from Human
+  Oversight
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.09314v1
+  url: https://arxiv.org/abs/2612.09314
+  pdf_url: https://arxiv.org/pdf/2612.09314v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-06'
+  collected: '2026-12-08'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: builds_on
+claims:
+- statement: 在45,471个软件开发片段的等预算对比中，委派子智能体的片段比可比的单独工作片段失败报告约少五分之一
+  confidence: reported
+  metrics:
+  - name: 失败报告减少幅度
+    value: 约五分之一
+    scope: 委派片段 vs 可比单独片段，等预算阶梯对比，开发者下一条消息作为失败判定
+  - name: 样本规模
+    value: 45,471
+    scope: 软件开发工作片段数
+  - name: 开发者数
+    value: '463'
+    scope: 使用可向子智能体委派的编码智能体的开发者
+  evidence: abstract（初筛，未读全文）
+- statement: 失败率差距在会话内、委派时刻以及时间/步骤/token消耗相近的片段间均保持，标签审计未发现差异化误差
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 开发者纠正行为未可检测下降（即使子智能体简报承载更多开发者原话），而让单一智能体再试一次即可在约一次委派尝试的估计成本下解决更多任务
+  confidence: reported
+  metrics:
+  - name: 再次尝试的估计成本
+    value: 约一次委派尝试
+    scope: 与一次子智能体委派尝试的预算相当
+  evidence: abstract（初筛，未读全文）
+- statement: 结论：智能体团队只能接管部分'检测'而非'方向'——多智能体集体智能止步于人类已明确的判据，组织衡量智能体团队的标尺是人类保留'再次追问'的选项
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 增益不明显依赖于子智能体是否执行搜索、构建或审查，且仅在会话开场请求之后出现；智能体为后续会话所写的笔记并不能提升那些会话
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 等预算检验4.5万条真实软件开发记录：子智能体委派使失败报告少约五分之一，但只能接管检测而非方向。
+  abstract_zh: 论文提出以'递归集体智能'（RCI）作为多智能体团队的评估标尺：只有当团队在等预算下胜过同样智能体各自单干时才算增益，且RCI是单智能体递归自我改进的集体对应物。作者对463名开发者的45,471个软件开发片段进行等预算阶梯检验，这些开发者使用的编码智能体可向子智能体委派任务，并以开发者下一条消息作为成败裁决。结果显示委派片段的失败报告比可比的单独片段约少五分之一，差距在会话内、委派时刻以及相似时间/步骤/token消耗下均保持，标签审计未发现差异化标注误差。但开发者的纠正行为未可检测下降，即使子智能体简报承载更多开发者原话；让单一智能体再试一次即可在约一次委派尝试的估计成本下解决更多任务。结论：智能体团队只能接管部分'检测'而非'方向'，集体智能止步于人类已明确的判据，团队价值的衡量标尺是人类保留再次追问的选项。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 递归自我改进的集体对应物（RCI）的大规模真实世界实证检验，属自我改进AI域，按基准仅给初筛摘要
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-08'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: AI 智能体团队物有所值吗？递归集体智能能从人类监督手中接管什么
+relations:
+- type: same_topic
+  ref: paper:arxiv:2609.38516
+  note: 同属递归自我改进的集体/社会化对应物研究（solo到social学习的刻画），本文用RCI标尺给出真实世界实证
+- type: same_topic
+  ref: paper:arxiv:2210.08229
+  note: 本文将'LLM可自我改进'的单智能体范式推广到多智能体集体层面，并以单干智能体作为等预算对比锚点
+- type: same_topic
+  ref: paper:arxiv:2604.17658
+  note: 本文结论'团队接管部分检测而非方向'与多智能体系统错误诊断/自改进主题直接相关

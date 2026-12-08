@@ -1,0 +1,40 @@
+id: paper:arxiv:2612.08479
+status: reviewed
+score: 2
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+- ref: concept:TrainingFree
+  count: 1
+  weight: 1
+meta:
+  title: 'World-P$^3$: Plan, Place, and Prompt for Entity-Consistent World Video Generation'
+  authors:
+  - Zaiwang Gu
+  - Yingzhi Xia
+  - Yanyu Xu
+  - Jun Cheng
+  published: '2026-12-05'
+  updated: '2026-12-05'
+  categories:
+  - cs.CV
+  abstract: 'World model video generation has become increasingly important for embodied AI and interactive
+    simulation, yet maintaining scene consistency when the camera moves away and later returns remains
+    challenging. Recent methods address this by using an off-screen monitor to continuously generate 3D
+    object motions outside the camera view. However, upon camera revisit, these methods still suffer from
+    unreached target locations, object duplication, and appearance drift. We find that these failures
+    happen because existing methods rely entirely on unconstrained generative models to decide where an
+    object goes and who it is---while the off-screen monitor is actually good at generating local body
+    poses, it fails at global path planning and identity tracking. To this end, we propose World-P^ 3:
+    Plan, Place, Prompt, a training-free framework that explicitly controls object paths, 3D placement,
+    and revisit states while keeping natural body movements. Specifically, World-P$^3$ consists of three
+    simple modules: (1) Plan (2) Place (3) Prompt. Across 100 scenes (800 revisits) evaluated by three
+    VLM judges, World-P$^3$ outperforms the LiveWorld baseline by up to +35.8% in Event VQA, +39.9% in
+    Landmark Arrival, and +26.8% in Identity Consistency.'
+  url: https://arxiv.org/abs/2612.08479
+  pdf_url: https://arxiv.org/pdf/2612.08479v1
+  version: v1
+fetched: '2026-12-08'
+llm_decision: summary_only

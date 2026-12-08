@@ -1,0 +1,80 @@
+id: paper:arxiv:2612.09625
+status: reviewed
+score: 4
+track: self_improvement
+matched:
+- ref: concept:RSI
+  count: 3
+  weight: 1
+- ref: concept:SelfImprovement
+  count: 2
+  weight: 1
+- ref: concept:LLM
+  count: 1
+  weight: 1
+- ref: concept:NPU
+  count: 1
+  weight: 1
+meta:
+  title: 'AscendLLM: Agentic Post-Training for Ascend Kernel Generation and Optimization'
+  authors:
+  - ' Huawei Code Model Team'
+  - Bin Wang
+  - Bin Yu
+  - Bing Wang
+  - Chao Gao
+  - Chongjian Yue
+  - Chunsheng Deng
+  - Dewu Zheng
+  - Dongxu Wang
+  - Ensheng Shi
+  - Haoyang Xie
+  - Hongtao Yu
+  - Jian Dong
+  - Jiarui Yang
+  - Jingyuan Tan
+  - Jinpeng Huang
+  - Meishan Zhang
+  - Mian Wu
+  - Pan Qin
+  - Peiming Guo
+  - Qidong Zhang
+  - Runqing Tang
+  - Yangqing Fu
+  - Yanlin Wang
+  - Yuchi Ma
+  - Yuna Xu
+  - Zhaojie Hou
+  - Zheng Zhu
+  - Zhihang Lu
+  - Zhihong Zhu
+  - Ziwen Xie
+  - Zixiang Lu
+  published: '2026-12-06'
+  updated: '2026-12-06'
+  categories:
+  - cs.AI
+  abstract: 'Generating correct and efficient Ascend C kernels remains challenging for large language
+    models (LLMs). While existing approaches rely on execution feedback for iterative refinement, they
+    rarely capture or reuse the experience accumulated during kernel development. To address these limitations,
+    we propose an experience-driven post-training framework to improve kernel generation and optimization.
+    Our framework consists of three components: (1) We build a world sandbox to simulate the kernel development
+    process. It combines parallel search, CPU simulation, and Ascend NPU-based evaluation to generate
+    high-quality kernels and their long-horizon development trajectories. (2) We introduce a recursive
+    self-improvement (RSI) mechanism to reuse kernel development experience. It refines kernel skills
+    using development trajectories and evolves meta-skills to guide skill updates. All updates are validated
+    through controlled evaluation. (3) We develop a post-training approach that learns from long-horizon
+    kernel development trajectories to build AscendLLM, a domain-specific LLM for Ascend C kernel generation
+    and optimization. First, we use execution feedback to identify and mask incorrect or redundant assistant
+    turns. Then, we apply supervised fine-tuning (SFT) and reinforced fine-tuning (RFT) to improve kernel
+    generation and optimization. Experimental results on 16 CANNBench tasks across 320 test cases demonstrate
+    the superiority of AscendLLM on Ascend A3 NPUs. AscendLLM outperforms GLM-5.3 by improving the pass
+    rate from 55.31% to 100% and the average speedup from $0.55\times$ to $1.30\times$. Moreover, without
+    degrading general coding capabilities, AscendLLM transfers positively to Multi-SWE-bench, raising
+    the C++ resolution rate from 55.81% to 58.91% with gains on C. Our code and data will be released
+    at https://gitcode.com/HuaweiCodeModelTeam/AscendLLM.'
+  url: https://arxiv.org/abs/2612.09625
+  pdf_url: https://arxiv.org/pdf/2612.09625v1
+  version: v1
+fetched: '2026-12-08'
+llm_decision: summary_only
