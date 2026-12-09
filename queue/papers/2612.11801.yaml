@@ -1,0 +1,35 @@
+id: paper:arxiv:2612.11801
+status: skipped
+score: 0
+track: audio_coding
+matched: []
+meta:
+  title: 'SWORD: Word-Level Fusion of Enhancement Variants for Noise-Robust Semantic Speech Transmission'
+  authors:
+  - Omer Guz
+  - Sharon Gannot
+  - Michael Fire
+  published: '2026-11-26'
+  updated: '2026-11-26'
+  categories:
+  - cs.SD
+  abstract: Semantic speech communication sends a transcript and a short description of the speaker's
+    voice instead of the sound, which needs much less bandwidth than compressed audio. In noise, however,
+    the recognizer mishears words, and the listener hears a fluent sentence with wrong words. We present
+    SWORD, which makes this transcript more accurate without retraining the recognizer. SWORD transcribes
+    the recording and several enhanced versions of it with the same recognizer. Wherever the transcripts
+    disagree, a small learned model picks the word best supported by the versions and the audio. We tested
+    SWORD on about 22.5 hours of English read speech (10,929 recordings), from clean audio to severe noise
+    of nine types, including unseen speakers, at four recognizer sizes. With the second-smallest recognizer,
+    SWORD's word error rate is 1.8 to 4.0 percentage points below that of beam search, and 3.2 to 12.0
+    points below it in severe noise. It also outperforms a recent enhancement-based method and a learned
+    system-combination method. At no recognizer size and in no noise range is SWORD significantly worse
+    than the recognizer's standard decodings, and its gain is largest in severe noise and with smaller
+    recognizers. SWORD sends about 370 bytes per recording, 4 to 33 times fewer than two audio codecs,
+    in exchange for longer processing at the sender. Potential applications include voice communication
+    over satellite links, congested cellular networks, and field radios. The code will be released as
+    open source upon acceptance.
+  url: https://arxiv.org/abs/2612.11801
+  pdf_url: https://arxiv.org/pdf/2612.11801v1
+  version: v1
+fetched: '2026-12-09'

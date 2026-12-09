@@ -1,0 +1,38 @@
+id: paper:arxiv:2612.11811
+status: skipped
+score: 0
+track: audio_coding
+matched: []
+meta:
+  title: On the Compression Signatures of Musical Audio
+  authors:
+  - Rafaela Dias
+  - Armando J. Pinho
+  - Diogo Pratas
+  published: '2026-12-01'
+  updated: '2026-12-01'
+  categories:
+  - cs.SD
+  - cs.LG
+  abstract: 'Computational music analysis typically relies on hand-crafted acoustic descriptors, such
+    as mel-frequency cepstral coefficients and rhythmic features, which depend on domain-specific assumptions.
+    In this work, we evaluate lossless data compression as a domain-independent method to measure the
+    structural complexity of music. After benchmarking twelve compression algorithms in a pilot study,
+    we extracted 19 features from 8,000 tracks in the Free Music Archive (FMA) small subset: four Normalised
+    Compression (NC) values from lossless audio codecs (TAK, FLAC, OptimFROG, WavPack), ten from five
+    general-purpose compressors (gzip, bzip2, LZMA, Zstandard, and Brotli, applied to both WAV and MP3
+    files), and five standard acoustic descriptors. We compared six classifiers on eight-class genre and
+    five-class geographic origin classification tasks and applied the best genre classification model
+    to 30-class subgenre classification. We also used the Normalised Compression Distance (NCD) to compute
+    pairwise similarity matrices, extract compact spectral signatures, and select genre-distinctive tracks
+    for sliding-window complexity analysis (using LZMA, TAK, and bidirectional AR profiles with threshold-based
+    block segmentation). A Multi-Layer Perceptron (MLP) trained on all 19 features reached a mean accuracy
+    of 46.23% $\pm$ 0.71% on the eight-class genre task, well above the 12.5% random baseline. TAK, FLAC,
+    and WavPack ranked highest in permutation feature importance, ahead of the conventional acoustic descriptors.
+    Full-track audio NCD saturated near 1.0, partly due to TAK''s lack of idempotency. Finally, temporal
+    profiles showed that local NC captures changes in acoustic texture and energy rather than long-range
+    formal repetition, and historical complexity trends may partly reflect changes in mastering practices.'
+  url: https://arxiv.org/abs/2612.11811
+  pdf_url: https://arxiv.org/pdf/2612.11811v1
+  version: v1
+fetched: '2026-12-09'

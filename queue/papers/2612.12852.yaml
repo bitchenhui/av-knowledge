@@ -1,0 +1,42 @@
+id: paper:arxiv:2612.12852
+status: skipped_by_llm
+score: 2
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+- ref: concept:LLM
+  count: 1
+  weight: 1
+meta:
+  title: 'Bigger Is Not Better: Inverse Scaling and Arbitration Failure in Counterfactual Visual Grounding'
+  authors:
+  - Fabian Grob
+  - Sanghwan Kim
+  - Cordelia Schmid
+  - Zeynep Akata
+  published: '2026-12-08'
+  updated: '2026-12-08'
+  categories:
+  - cs.CV
+  abstract: 'Images that violate everyday semantic expectations, such as a dog with five legs, expose
+    a limitation of multimodal large language models (MLLMs): they may rely more on learned priors than
+    on the visual evidence itself. We ask when such failures worsen, why they arise, and how to mitigate
+    them. Across six MLLM families and three counterfactual visual grounding benchmarks, language-prior
+    bias grows with model size on VAB and ViLP and does not shrink on VLind-OE (when). Linear probing
+    reveals that visual information is faithfully encoded throughout the LLM backbone, yet the model fails
+    to act on it, reflecting an arbitration failure rather than a perceptual one. Further analysis suggests
+    that language priors are shaped in the early layers, before visual signals integrate in the middle
+    of the network, so the imbalance is best addressed at the first LLM layers (why). We propose Visual
+    Arbitration for MLLMs (VisArb), where a sparse autoencoder (SAE) is inserted between the vision backbone
+    and the MLP connector, replacing dense feature maps with sparse, concept-aligned representations that
+    are legible to the arbitration mechanism from the first LLM layer onward (how). VisArb substantially
+    improves counterfactual conflict recognition and reduces language-prior dominance on LLaVA-1.5 13B
+    (VLind-Bench S_CB 0.35 to 0.67, S_LP 0.24 to 0.46) while preserving performance on standard VQA benchmarks.'
+  url: https://arxiv.org/abs/2612.12852
+  pdf_url: https://arxiv.org/pdf/2612.12852v1
+  version: v1
+fetched: '2026-12-09'
+llm_decision: skip
+llm_reason: 研究多模态大模型在反事实视觉定位中的语言先验偏置与仲裁失效，属视觉-语言模型鲁棒性分析，与音视频编码/传输/质量评估等技术均无实质关联。

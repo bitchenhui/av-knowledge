@@ -1,0 +1,84 @@
+id: paper:arxiv:2612.12448
+type: paper
+title: 'Kinex: One Self-Improving Agent for Every Robot'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.12448v1
+  url: https://arxiv.org/abs/2612.12448
+  pdf_url: https://arxiv.org/pdf/2612.12448v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-08'
+  collected: '2026-12-09'
+entities:
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: 在 RoboDojo 上，仅使用原始原语、无先验任务知识的 Kinex 以纯零样本方式达到 77.4% 成功率，API 成本最高比基线 harness 低 4.8 倍。
+  confidence: reported
+  metrics:
+  - name: 零样本成功率
+    value: 77.4%
+    scope: RoboDojo，最高推理力度，仅原始原语
+  - name: API 成本降低倍数
+    value: 4.8x
+    scope: 相对基线 harness，RoboDojo
+  evidence: abstract（初筛，未读全文）
+- statement: 经 Code-as-Skill 自改进，RoboDojo 成功率进一步提升至 79.8%。
+  confidence: reported
+  metrics:
+  - name: 成功率
+    value: 79.8%
+    scope: RoboDojo，Code-as-Skill 自改进后
+  evidence: abstract（初筛，未读全文）
+- statement: 在 RoboCasa 上，Code-as-Skill 将零样本成功率从 41% 翻倍至 82%，并可直接迁移到未见模型。
+  confidence: reported
+  metrics:
+  - name: 零样本成功率
+    value: 82%
+    scope: RoboCasa，Code-as-Skill（基线 41%）
+  evidence: abstract（初筛，未读全文）
+- statement: 真实双臂机器人试验中，相比基线 harness 平均节省 32% 墙钟时间与 49% API 成本。
+  confidence: reported
+  metrics:
+  - name: 墙钟时间降幅
+    value: 32%
+    scope: 真实双臂机器人，相对基线 harness
+  - name: API 成本降幅
+    value: 49%
+    scope: 真实双臂机器人，相对基线 harness
+  evidence: abstract（初筛，未读全文）
+- statement: 仿真蒸馏的 Code-as-Policy 程序可零样本迁移至真实机器人，运行时零 LLM 调用，执行时间缩短 3 倍以上。
+  confidence: reported
+  metrics:
+  - name: 执行时间降幅
+    value: '>3x'
+    scope: 真实机器人，Code-as-Policy 零 LLM 调用
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出通用自改进机器人 harness，经 Code-as-Skill 技能库蒸馏实现跨形态、跨任务零样本控制
+  abstract_zh: Kinex 为任意基础模型配备通用且可自改进的机器人控制框架，将控制分为三层：基于 ROS 2 模块化接口的设备层、用 Python asyncio 编排并配统一世界时钟以对齐仿真与硬件的执行层、以及渐进式公开程序化指导的技能层。其支持两种自改进部署模式：Code-as-Policy
+    蒸馏出运行时零 LLM 调用的独立任务程序；Code-as-Skill 蒸馏可复用、任务无关的工具与技能库供智能体运行时调用，并可跨未见任务与模型迁移。在 RoboDojo 上，仅用原始原语的纯零样本
+    Kinex 达到 77.4% 成功率且 API 成本最高比基线低 4.8 倍，自改进后升至 79.8%；在 RoboCasa 上 Code-as-Skill 将零样本成功率从 41% 翻倍至 82%。真实双臂机器人试验中较基线平均节省
+    32% 墙钟时间与 49% API 成本，仿真蒸馏的 Code-as-Policy 程序零样本迁移至真机并将执行时间缩短 3 倍以上。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 面向机器人控制的通用自改进 LLM 智能体 harness，属自我改进 AI 域，与音视频编码链路无直接关联，按基准仅摘要收录
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-09'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: Kinex：一个面向所有机器人的自改进智能体
+relations:
+- type: same_topic
+  ref: paper:arxiv:2611.27689
+  note: 同为面向机器人操作的递归自改进 harness 研究
+- type: same_topic
+  ref: paper:arxiv:2512.17102
+  note: 同为自改进智能体的技能库构建与复用

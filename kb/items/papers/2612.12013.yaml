@@ -1,0 +1,51 @@
+id: paper:arxiv:2612.12013
+type: paper
+title: 'Mind the MoQ Gap: From Protocol Promise to Application Readiness'
+domain: streaming_delivery
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.12013v1
+  url: https://arxiv.org/abs/2612.12013
+  pdf_url: https://arxiv.org/pdf/2612.12013v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-07'
+  collected: '2026-12-09'
+entities:
+- ref: concept:QUIC
+  role: subject
+claims:
+- statement: 基于 QUIC 拥塞控制的带宽估计可能不准确，导致带宽利用不足或码率自适应不稳定
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 对交互式媒体而言，仅达到足够吞吐量并不足够，时序稳定性同样关键
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 测量结果揭示 MoQ 协议层能力与实时视频会议应用需求之间存在差距
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 实测 MoQ 视频会议系统，发现 QUIC 拥塞控制带宽估计不准，揭示协议能力与实时应用需求的差距
+  abstract_zh: 该工作对基于 Media over QUIC（MoQ）的视频会议系统开展测量研究。作者发现，依赖 QUIC 拥塞控制得到的带宽估计可能不准确，会导致带宽利用不足或码率自适应不稳定；他们在多种网络条件下量化了这一现象，识别出其影响减弱的条件，并探索了缓解策略。结果表明，对交互式媒体而言，仅达到足够吞吐量并不够，时序稳定性同样关键。研究揭示了
+    MoQ 协议层能力与实时视频会议应用需求之间的差距。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 属于流媒体传输域（MoQ/QUIC 实时媒体传输测量），非核心编码域，按收录基准给 summary_only，对低延迟媒体传输生态有参考价值。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-09'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 留意 MoQ 的差距：从协议承诺到应用就绪
+relations:
+- type: same_topic
+  ref: paper:arxiv:2505.21769
+  note: 同为 QUIC 上的视频流媒体系统性测量研究
+- type: same_topic
+  ref: paper:arxiv:2606.26368
+  note: 同为 MoQ 协议下的码率自适应（ABR）评估
+- type: same_topic
+  ref: paper:arxiv:2612.09183
+  note: 同为实时通信传输层（WebRTC/QUIC 类协议）实证测量

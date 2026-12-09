@@ -12,6 +12,7 @@ source:
 time:
   published: '2026-12-04'
   collected: '2026-12-07'
+  updated: '2026-12-09'
 entities:
 - ref: concept:RSI
   role: subject
@@ -33,6 +34,37 @@ claims:
 summaries:
   one_liner_zh: 提出CoEvo-RSI，基于对侧更新效果的度量与加权失败归因为模型与执行框架双向分配任务，实现长程递归协同进化并超越现有方法。
   abstract_zh: 论文指出仅演化执行框架（harness）会造成模型与执行接口间失配扩大，而现有协同进化方法在长程进化中因全量轨迹喂入引入噪声、易崩溃，人工归因规则也会随系统演化而失效。CoEvo-RSI根据对侧组件最近更新产生的可测效果，以及由既往干预结果加权的失败归因，为每个任务对接收组件进行打分，从而决定更新方向。在四个基准上40轮进化中，CoEvo-RSI持续改进，而已发布的任务分配策略趋于停滞或下降，并一致优于现有协同进化与RSI方法，达到递归模型-框架协同进化的SOTA。
+  deep_dive: docs/auto/2612.06756.md
+  research_brief:
+    method: CoEvo-RSI 在固定交替的模型 RL 与 harness 进化环内，以接收者敏感的轨迹分配 w_a(x)=Δ_ā(x)+β_t·1[b(x)=a] 驱动两侧更新：Δ 为对对手最新更新的零校正行为变化测量（Eq.5，[p.4]），b
+      为失败轨迹的 Self-Judgment 归因（[p.4]），β_t=β_max·max(0,2q_{t-1}-1) 由已路由干预的成功率自适应（Eq.6，[p.4]），算法细节见 [p.22]。
+    findings:
+    - 40 轮、4 基准、等 rollout 上限（16,384/轮）、5 种子下，CoEvo-RSI 终局 held-out 成绩 44.6/56.0/43.5/56.3（TB2/SWE-bench
+      Pro/GAIA/SearchQA）、均值 50.1，超最强基线 HELIX-A（45.6），且在每基准领先当地最强基线 4.5/3.1/6.4/3.3 分；三基准峰值回吐 Dpf=0、SWE
+      0.2（Table 1，[p.7]）。
+    - 约 round 18 反超早期领先基线并持续改善至 round 40：后半程斜率 +0.26/轮 vs 基线最高 +0.06，饱和轮 t95=36（Fig.1 [p.1]、Table 10 [p.30]）；80
+      轮扩展（仅 TB2、2 种子）R80 达 47.3、峰值 47.7@R74（[p.40]）。
+    - 分配隔离（同环同预算）：熵采样 B6 40.0、全轨迹双发 B1 26.9（R13 峰值 33.0 后跌）、w/o Self-Judgment 29.0（R14 崩、最大单轮 -10.3）、w/o
+      自适应 β（β̄=0.18）40.4、完整方法 44.6（Fig.3-4 [p.7-8]、Table 11-12 [p.30]）。
+    - '模型-harness 失配随 checkpoint 距离扩大：错配赤字 5.2/10.0/13.6 分（距离 1/2/3）且方向性——后 harness 伤前模型（θ13: 35.4→33.0）、后模型在旧
+      harness 下不降（Fig.2 [p.6]、Table 18 [p.36]）。'
+    - 判官可靠性随协同进化提升：matched 干预标定准确率 58.1%→73.7%（Youden 0.13→0.47），路由集 q=78% vs 随机集 71%（7 分选择膨胀）；换 Youden
+      驱动 β 终局 44.9≈44.6（Table 16 [p.35]、Table 13 [p.32]）。
+    limitation: 结论限定于固定外环（验证器/任务池/预算不可被系统修改）下的窄义双组件自修改、以 40 轮为主（80 轮仅 1 基准 2 种子）、依赖 LLM 自判官（标定准确率 58-74%）而非确定性归因，且对比臂为标准化改编而非原生协议；强骨干上
+      oracle β 时间表与自适应规则任务级不可区分（+0.8，p=0.57，[p.25]）。
+    review_status: model_extracted
+    source_sha256: a758277e1d8226f7772e840d450ec6e074c27b3fda58c6c51c9286aeec90a07c
+    source_locations:
+    - https://arxiv.org/pdf/2612.06756v1#page=1
+    - https://arxiv.org/pdf/2612.06756v1#page=4
+    - https://arxiv.org/pdf/2612.06756v1#page=6
+    - https://arxiv.org/pdf/2612.06756v1#page=7
+    - https://arxiv.org/pdf/2612.06756v1#page=22
+    - https://arxiv.org/pdf/2612.06756v1#page=30
+    - https://arxiv.org/pdf/2612.06756v1#page=32
+    - https://arxiv.org/pdf/2612.06756v1#page=35
+    - https://arxiv.org/pdf/2612.06756v1#page=36
+    - https://arxiv.org/pdf/2612.06756v1#page=40
 assessment:
   relevance: high
   decision: summary_only

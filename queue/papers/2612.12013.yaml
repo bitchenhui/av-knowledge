@@ -1,0 +1,36 @@
+id: paper:arxiv:2612.12013
+status: reviewed
+score: 2
+track: streaming_delivery
+matched:
+- ref: concept:QUIC
+  count: 3
+  weight: 1
+- ref: concept:WebRTC
+  count: 1
+  weight: 1
+meta:
+  title: 'Mind the MoQ Gap: From Protocol Promise to Application Readiness'
+  authors:
+  - Tawsif Shahriar
+  - Siyuan Wu
+  - Oliver Michel
+  - Hyojoon Kim
+  published: '2026-12-07'
+  updated: '2026-12-07'
+  categories:
+  - cs.NI
+  abstract: Media over QUIC (MoQ) promises scalable, low-latency media delivery and is generating significant
+    interest as a foundation for real-time communication. However, can it seamlessly support different
+    types of applications, including video conferencing? We answer this question through a measurement
+    study of a MoQ-based conferencing system. We find that bandwidth estimation based on QUIC congestion
+    control can be inaccurate and lead to underutilization or unstable bitrate adaptation. We quantify
+    this phenomenon across network conditions, identify when its impact diminishes, and explore mitigation
+    strategies. Our results show that achieving sufficient throughput is not enough for interactive media,
+    timing stability is equally critical. These findings expose a gap between MoQ's protocol-level capabilities
+    and the requirements of real-time video conferencing.
+  url: https://arxiv.org/abs/2612.12013
+  pdf_url: https://arxiv.org/pdf/2612.12013v1
+  version: v1
+fetched: '2026-12-09'
+llm_decision: summary_only

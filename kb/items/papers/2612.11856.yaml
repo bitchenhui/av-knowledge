@@ -1,0 +1,103 @@
+id: paper:arxiv:2612.11856
+type: paper
+title: 'Constitutional Multi-Order Recursive Self-Improvement: Anytime-Valid Statistical Gating and Sandboxed
+  Meta-Optimization'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.11856v1
+  url: https://arxiv.org/abs/2612.11856
+  pdf_url: https://arxiv.org/pdf/2612.11856v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-07'
+  collected: '2026-12-09'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: PESCO-RSI以SHA-256固定的不可变验证内核（Ring 0）与可变任务策略、进化档案、元优化器三层分离，晋升由单次暴露holdout账本、赌博鞅、SAFFRON在线FDR控制与七个fail-closed急停开关治理。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 在Lean 4定理证明任务上，Order-1进化实现连续五代密封晋升且零锚点回归。
+  confidence: reported
+  metrics:
+  - name: 连续密封晋升代数
+    value: v34-v38
+    scope: Lean 4定理证明，Order-1进化
+  - name: 锚点回归数
+    value: '0'
+    scope: Order-1五代晋升期间
+  evidence: abstract（初筛，未读全文）
+- statement: Order 2组合式AST谓词合成档案在预算平价下对未见队列实现全部Ring 0晋升，无锚点回归。
+  confidence: reported
+  metrics:
+  - name: Ring 0晋升数
+    value: 5/5
+    scope: 未见队列，预算平价K=27
+  - name: 平均效用增益
+    value: '+0.1832'
+    scope: K=27预算平价
+  - name: 锚点回归数
+    value: 0/48
+    scope: Order 2晋升评估
+  evidence: abstract（初筛，未读全文）
+- statement: Order 3元优化器进化在外循环平价下取得held-out增益并降低策略复杂度。
+  confidence: reported
+  metrics:
+  - name: held-out增益
+    value: '+0.0054'
+    scope: R_outer=3外循环平价
+  - name: 策略复杂度变化
+    value: 5→4
+    scope: 元优化器策略
+  evidence: abstract（初筛，未读全文）
+- statement: 验证器接地课程协同进化将未见算法求解率从41.67%提升至100.00%。
+  confidence: reported
+  metrics:
+  - name: 未见算法求解率
+    value: 41.67%→100.00%
+    scope: Order 3课程协同进化，p=4.4×10⁻⁵
+  evidence: abstract（初筛，未读全文）
+- statement: 在配对4B语言模型轨迹上，控制平面拦截了固定长度输出截断造成的奖励幻觉，其掩盖完整回复率的显著下降。
+  confidence: reported
+  metrics:
+  - name: 截断幻觉幅度
+    value: +14.06 pp
+    scope: n=64配对4B模型轨迹
+  - name: 完整回复率下降
+    value: -24.62 pp
+    scope: n=64配对4B模型轨迹
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出PESCO-RSI宪法式多阶递归自改进架构，以不可变验证内核与anytime-valid统计门控防止多代自修改退化。
+  abstract_zh: 论文提出PESCO-RSI架构，将SHA-256固定的不可变验证内核（Ring 0）与可变任务策略（Order 1）、进化提议档案及多文件代码补丁合成器（Order 2）、遥测驱动元优化器（Order
+    3）分层隔离。候选晋升由单次暴露holdout账本、双可预测在线牛顿步赌博鞅、SAFFRON在线FDR控制、非对称回归-救援界限和七个fail-closed急停开关治理。在Lean 4定理证明上，Order-1进化连续五代密封晋升（v34–v38）且零锚点回归；Order
+    2档案在预算平价（K=27）下对未见队列实现5/5 Ring 0晋升，平均效用增益+0.1832、0/48锚点回归。Order 3元优化器进化取得+0.0054 held-out增益并降低策略复杂度（5→4），验证器接地课程协同进化将未见算法求解率从41.67%提升至100.00%（p=4.4×10⁻⁵）；在64条配对4B语言模型轨迹上，控制平面拦截了掩盖-24.62
+    pp完整回复下降的+14.06 pp截断幻觉。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 递归自改进（RSI）架构论文，属自我改进AI域，非音视频核心编码域，按规则仅做初筛摘要收录。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-09'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 宪法式多阶递归自我改进：随时有效统计门控与沙盒化元优化
+relations:
+- type: same_topic
+  ref: paper:arxiv:2611.10787
+  note: 同属带统计保证的递归自改进晋升门控研究，均用统计检验控制自改进循环中的假阳性晋升
+- type: same_topic
+  ref: paper:arxiv:2611.40416
+  note: TAME同样研究自改进循环的统计验收门控，与本文anytime-valid统计门控主题一致
+- type: same_topic
+  ref: paper:arxiv:2310.02304
+  note: STOP是递归自改进代码生成的代表性早期工作，本文在其基础上引入宪法分层与统计门控
+- type: same_topic
+  ref: paper:arxiv:2506.13131
+  note: AlphaEvolve式的进化式代码补丁合成与本文Order 2多文件代码补丁进化架构同属LLM驱动进化搜索路线

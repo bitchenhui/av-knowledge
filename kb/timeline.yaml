@@ -1,7 +1,7 @@
-generated: '2026-12-08'
-count: 1134
+generated: '2026-12-09'
+count: 1136
 by_kind:
-  research: 633
+  research: 635
   release: 55
   standard: 446
 facts:
@@ -23,6 +23,12 @@ facts:
   fact: 提出Armil系统，LLM优化器自我改进自身推理/训练栈，经独立算子验证与自动晋升实现跨代安全提速
   evidence: paper:arxiv:2612.11567
   url: https://arxiv.org/abs/2612.11567
+- date: '2026-12-07'
+  entity: concept:RSI
+  kind: research
+  fact: 提出PESCO-RSI宪法式多阶递归自改进架构，以不可变验证内核与anytime-valid统计门控防止多代自修改退化。
+  evidence: paper:arxiv:2612.11856
+  url: https://arxiv.org/abs/2612.11856
 - date: '2026-12-06'
   entity: concept:RSI
   kind: research
@@ -1421,6 +1427,12 @@ facts:
   fact: 以Lean证明助手为根基构建Causalean库与自我改进代理流程，实现因果推断理论研究的自动化生成与机器验证。
   evidence: paper:arxiv:2607.22511
   url: https://arxiv.org/abs/2607.22511
+- date: '2026-07-22'
+  entity: org:Via-LA
+  kind: research
+  fact: USPTO局长斯奎尔斯将出席Via LA十月举办的Bridge Summit并发表主旨演讲。
+  evidence: industry_news:viala:uspto-director-squires-to-deliver-keynote-speech-at-via-lice
+  url: https://ipfray.com/uspto-director-squires-to-deliver-keynote-speech-at-via-licensing-alliances-marquee-bridge-summit-this-october/
 - date: '2026-07-21'
   entity: concept:SelfImprovement
   kind: research

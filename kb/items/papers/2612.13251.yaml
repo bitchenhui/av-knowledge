@@ -1,0 +1,92 @@
+id: paper:arxiv:2612.13251
+type: paper
+title: When Does Evaluation-Policy Self-Rewriting Pay Off? Scheduling Dominance, Structural-Prior Erosion,
+  and Guarded Code Adaptation
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.13251v1
+  url: https://arxiv.org/abs/2612.13251
+  pdf_url: https://arxiv.org/pdf/2612.13251v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-08'
+  collected: '2026-12-09'
+entities:
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: 在测试预算子覆盖（B<NG）情形下，短名单确认调度支配平坦筛选调度。
+  confidence: reported
+  metrics:
+  - name: 短名单调度净提升
+    value: +29.17 pp
+    scope: 2D扩散反演PDE（7,056次求解）
+  - name: 短名单调度净提升
+    value: +12.50 pp
+    scope: 20,640行表格ML分布偏移盲测
+  evidence: abstract（初筛，未读全文）
+- statement: 在平稳或松覆盖、弱失配情形下，标量改写与无约束代码改写即使零改写成本、零运行崩溃仍输给确定性基线，源于结构性先验侵蚀（破坏筛选广度、多域覆盖与预算耗尽不变量）。
+  confidence: reported
+  metrics:
+  - name: 标量改写相对损失
+    value: -4.17 至 -16.67 pp
+    scope: 平稳/松覆盖、弱失配情形
+  - name: 无约束代码相对损失
+    value: -12.50 至 -27.08 pp
+    scope: 平稳/松覆盖、弱失配情形
+  evidence: abstract（初筛，未读全文）
+- statement: 精确宿主可行性掩码L(s)可强制筛选不变量并挽救代码崩塌，但在弱失配下证明必要而不充分。
+  confidence: reported
+  metrics:
+  - name: 代码崩塌恢复增益
+    value: +14.58 pp
+    scope: 松漂移（loose drift）
+  - name: 代码崩塌恢复增益
+    value: +29.17 至 +31.25 pp
+    scope: 紧漂移（tight drift）
+  evidence: abstract（初筛，未读全文）
+- statement: 当紧子覆盖（40%覆盖率）、正交漂移（ρ=-0.47）、多轮摊销（T≥2）与宿主掩码同时对齐时，守卫代码钩子进入正净增益区，大幅超越冻结调度、标量改写、无约束代码与零LLM在线基线。
+  confidence: reported
+  metrics:
+  - name: 对冻结调度优势
+    value: +64.58 至 +70.83 pp
+    scope: 守卫代码钩子对齐区
+  - name: 对标量改写优势
+    value: +52.08 至 +66.67 pp
+    scope: 守卫代码钩子对齐区
+  - name: 对无约束代码优势
+    value: +29.17 至 +31.25 pp
+    scope: 守卫代码钩子对齐区
+  - name: 对零LLM在线基线优势（扣除改写成本）
+    value: +12.50 pp
+    scope: gpt-6.2-sol，95% CI [+2.08, +22.92] pp
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 刻画LLM自改进中评测策略自改写的相图：仅在紧子覆盖、正交漂移与宿主守卫代码钩子齐备时才产生正净收益。
+  abstract_zh: 该文在2D扩散反演PDE求解（7,056次）与分布偏移下的20,640行表格ML（68,308次拟合、4项盲研究）两个领域，跨两族模型（gpt-6.2-sol、deepseek-flash）、三类策略（标量DSL、无约束Python、宿主守卫代码钩子）与四种轮次T∈{1,2,3,∞}，构建评测策略自改写的理论与经验相图。结果显示：预算子覆盖（B<NG）时短名单确认调度优于平坦筛选（PDE
+    +29.17 pp、ML +12.50 pp）；平稳/松覆盖弱失配时标量改写与无约束代码即便零改写成本、零运行崩溃仍输给确定性基线，原因是自由形式Python破坏了筛选广度、多域覆盖与预算耗尽等结构性先验。精确宿主可行性掩码L(s)可强制不变量并挽救代码崩塌（松漂移+14.58
+    pp、紧漂移+29.17~+31.25 pp），但弱失配下必要而不充分。仅当紧子覆盖（40%覆盖率）、正交漂移（ρ=-0.47）、多轮摊销（T≥2）与宿主掩码同时对齐时，守卫代码钩子跨入正净增益区。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 属自改进AI领域，系统研究LLM评测策略自改写的收益条件与守卫机制，与音视频编码核心域无关，按规则仅初筛摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-09'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 评测策略自改写何时才划算？调度支配性、结构先验侵蚀与守卫式代码适配
+relations:
+- type: same_topic
+  ref: paper:arxiv:2611.13524
+  note: 同主题：均研究自改进/RSI的元开销何时能被收益抵偿的收益条件问题
+- type: same_topic
+  ref: paper:arxiv:2609.02246
+  note: 同主题：均论证自改进智能体需要确定性守卫/护栏约束LLM自由改写
+- type: same_topic
+  ref: paper:arxiv:2511.12063
+  note: 同主题：均关注评测预算稀缺下自改进AI的评测效率优化
