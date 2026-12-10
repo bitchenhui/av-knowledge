@@ -1,0 +1,26 @@
+docs/auto/2605.05148.md
+  h_bc262c8ac47a2c 1-28
+docs/auto/2611.07644.md
+  h_bc262c8ac47a2c 1-28
+docs/auto/YbtmhIfoyo.md
+  h_bc262c8ac47a2c 1-26
+kb/items/papers/2605.05148.yaml
+  h_bc262c8ac47a2c 1-114
+kb/items/papers/2611.07644.yaml
+  h_bc262c8ac47a2c 1-134
+kb/items/papers/YbtmhIfoyo.yaml
+  h_bc262c8ac47a2c 1-100
+publishing/github.json
+  h_bc262c8ac47a2c 33-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dd87a987a70dfb40f0599abc84a4d719cc00c131",
+  "prompts": {},
+  "humans": {
+    "h_bc262c8ac47a2c": {
+      "author": "bitchenhui <13261281092@163.com>"
+    }
+  }
+}
