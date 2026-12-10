@@ -1,0 +1,78 @@
+id: paper:arxiv:2612.14173
+type: paper
+title: Towards Fine-Grained Scalable Video Compression
+domain: video_image_coding
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.14173v1
+  url: https://arxiv.org/abs/2612.14173
+  pdf_url: https://arxiv.org/pdf/2612.14173v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-09'
+  collected: '2026-12-10'
+entities:
+- ref: dataset:UVG
+  role: subject
+- ref: metric:BD-Rate
+  role: measured_by
+- ref: metric:PSNR
+  role: measured_by
+- ref: metric:MS-SSIM
+  role: measured_by
+claims:
+- statement: 将可逆视频编解码器的熵编码潜在网格重构为前缀可解码表示，每个累积潜在通道组均为有效重建点，每增加一组即精化质量；训练时用schedule-aware的Matryoshka式率失真目标联合优化采样前缀，保证中间前缀可靠。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 在UVG数据集上，单个码流可提供细粒度解码点，覆盖超过20dB的PSNR范围，且各前缀的率失真行为平滑。
+  confidence: reported
+  metrics:
+  - name: PSNR 覆盖范围
+    value: '>20 dB'
+    scope: UVG数据集，单码流细粒度解码点
+  evidence: abstract（初筛，未读全文）
+- statement: 与JSVM相比，所提方法在UVG上PSNR BD-rate节省30.0%，MS-SSIM BD-rate节省61.7%。
+  confidence: reported
+  metrics:
+  - name: BD-Rate (PSNR)
+    value: 30.0%
+    scope: UVG数据集，相对JSVM的节省
+  - name: BD-Rate (MS-SSIM)
+    value: 61.7%
+    scope: UVG数据集，相对JSVM的节省
+  evidence: abstract（初筛，未读全文）
+- statement: 与SHM相比，所提方法在UVG上PSNR BD-rate节省12.8%，MS-SSIM BD-rate节省45.7%。
+  confidence: reported
+  metrics:
+  - name: BD-Rate (PSNR)
+    value: 12.8%
+    scope: UVG数据集，相对SHM的节省
+  - name: BD-Rate (MS-SSIM)
+    value: 45.7%
+    scope: UVG数据集，相对SHM的节省
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 基于可逆编解码器与前缀可解码潜在表示，实现单码流细粒度质量可伸缩的神经视频压缩。
+  abstract_zh: 现有神经可伸缩视频编码依赖少量预定义层或阶段，重建点稀疏且质量范围有限。本文在可逆视频编解码器基础上，将熵编码的潜在网格重构为前缀可解码表示，使每个累积潜在通道组都构成一个有效重建点，新增通道组即进一步精化质量；并引入schedule-aware的Matryoshka式率失真目标，在训练中联合优化采样的前缀。在UVG数据集上，单个码流即可提供覆盖超过20dB
+    PSNR的细粒度解码点，且各前缀的率失真行为平滑。与JSVM和SHM相比，PSNR BD-rate分别节省30.0%和12.8%，MS-SSIM BD-rate分别节省61.7%和45.7%。
+assessment:
+  relevance: high
+  decision: deep_read
+  reason: 核心域视频编码：提出细粒度质量可伸缩神经视频编解码器，单码流覆盖超20dB质量范围并在UVG上大幅优于JSVM/SHM，是可伸缩编码的重要进展。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-10'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 面向细粒度可伸缩视频压缩
+relations:
+- type: same_topic
+  ref: paper:arxiv:2412.00437
+  note: 同为细粒度（fine-grained）可伸缩压缩，本文将其思想从图像扩展到视频编码
+- type: same_topic
+  ref: paper:arxiv:2606.13957
+  note: 均基于可逆神经变换（invertible）的视频压缩路线，本文声明在其可逆编解码器基础上构建前缀可解码表示
+- type: same_topic
+  ref: paper:arxiv:2609.04273
+  note: 同属可伸缩神经视频表示压缩研究方向

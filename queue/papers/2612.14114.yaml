@@ -1,0 +1,44 @@
+id: paper:arxiv:2612.14114
+status: reviewed
+score: 2
+track: self_improvement
+matched:
+- ref: concept:RSI
+  count: 2
+  weight: 1
+- ref: concept:SelfImprovement
+  count: 2
+  weight: 1
+meta:
+  title: Preserving Task Principles in Recursive Self-Play
+  authors:
+  - Runsheng Yu
+  - Shuxin Zhuang
+  - Zhuoyang Song
+  - Yanchen Deng
+  - Tao Li
+  published: '2026-12-09'
+  updated: '2026-12-09'
+  categories:
+  - cs.CL
+  - cs.MA
+  abstract: Task-generating recursive self-play enables language models to improve through iterative task
+    generation and learning. However, its learning objective primarily focuses on performance over evolving
+    curricula, without explicitly accounting for continued adherence to the principles governing valid
+    reasoning and behavior. Models can improve overall task performance while becoming less reliable at
+    following task principles they previously followed, a phenomenon we call principle forgetting. We
+    operationalize adherence to these principles as Constraint Fidelity, covering Protocol, Grounding,
+    and Representation. We propose Retention-Guided Self-Play (RGSP), a framework in which a Questioner
+    generates reference tasks, a verification step validates candidate task-response pairs, and only tasks
+    solvable by the current Solver are admitted into a dynamically refreshed reference bank. RGSP combines
+    reference negative log-likelihood (NLL) with gradient projection to constrain learning updates that
+    conflict with retained references. We evaluate RGSP on API-Bank, ZebraLogic, MATH, and DeepMath using
+    Qwen and Gemma models. Results show improvements over Skill Self-Play across the evaluated domains.
+    RGSP gains 4.61 percentage points on Qwen API-Bank and improves call-stage protocol adherence on BFCL.
+    These findings highlight the importance of accounting for principle adherence alongside capability
+    acquisition in recursive self-improvement.
+  url: https://arxiv.org/abs/2612.14114
+  pdf_url: https://arxiv.org/pdf/2612.14114v1
+  version: v1
+fetched: '2026-12-10'
+llm_decision: summary_only

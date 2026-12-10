@@ -1,0 +1,58 @@
+id: paper:arxiv:2612.14007
+type: paper
+title: A Deconfounded Memory Mechanism for Machine Learning Engineer Agent Systems
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.14007v1
+  url: https://arxiv.org/abs/2612.14007
+  pdf_url: https://arxiv.org/pdf/2612.14007v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-08'
+  collected: '2026-12-10'
+entities:
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: 现有ML工程师智能体基于最终结果的记忆更新高度混杂，负面结果可能源于与假设无关的因素，导致有效假设被错误降级并永久排除（假阴性假设问题）。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: DEC-MEM在负面回合中进行反事实探查以最小计算预算收集证据，采用写入策略存储假设连同归因成因与证据，并用新指标排序检索以识别混杂负面结果关联的记忆项。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 在多个研发流上的大量实验显示，DEC-MEM识别假阴性假设的效果优于SOTA基线，并通过复审这些假设提升累计研发性能。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出DEC-MEM记忆机制，通过反事实探查与去混杂检索排序识别并复审假阴性假设，提升智能体跨回合自我改进的累计研发性能。
+  abstract_zh: 针对现有ML工程师智能体仅依据回合最终结果升降级记忆假设、导致有效假设被错误降级并永久排除的混杂问题，提出去混杂记忆机制DEC-MEM。当回合结果为负面时，DEC-MEM先进行反事实探查，在最小计算预算内收集证据并定位结果成因；写入策略将假设连同归因成因与支撑证据存入记忆；检索时用新指标排序，识别与混杂负面结果关联的记忆项，使相关假设获得复审机会而非被永久弃用。论文还提出量化记忆机制识别与复审假阴性假设能力的新评估指标，实验表明DEC-MEM在识别假阴性假设上优于SOTA基线，并通过复审提升累计研发性能。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 属于LLM智能体跨回合自我改进的记忆机制研究（self_improvement域），与音视频核心编码技术无关，按基准仅收录初筛摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-10'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 面向机器学习工程师智能体系统的去混杂记忆机制
+relations:
+- type: same_topic
+  ref: paper:arxiv:2509.18713
+  note: 同为LLM智能体记忆层机制研究，均关注跨回合经验存储与利用
+- type: same_topic
+  ref: paper:arxiv:2608.00017
+  note: 均研究自我改进智能体中记忆/结果归因的质量问题，关注负面结果信号的处理
+- type: same_topic
+  ref: paper:arxiv:2605.13486
+  note: 同为面向智能体的记忆检索/搜索机制研究
+- type: same_topic
+  ref: paper:arxiv:2502.02534
+  note: 同为面向ML研发自动化的自我改进LLM智能体系统
+- type: same_topic
+  ref: paper:arxiv:2510.04618
+  note: 同为通过演化存储上下文/经验实现智能体自我改进的机制研究

@@ -1,0 +1,54 @@
+id: paper:arxiv:2612.14590
+type: paper
+title: 'Finding a Reference in the Reference-Free: Revealing Image Quality through Diffusion Inversion
+  Gaussianity'
+domain: quality_assessment
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.14590v1
+  url: https://arxiv.org/abs/2612.14590
+  pdf_url: https://arxiv.org/pdf/2612.14590v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-09'
+  collected: '2026-12-10'
+entities:
+- ref: concept:IQA
+  role: subject
+- ref: concept:TrainingFree
+  role: uses
+claims:
+- statement: 高质量图像经扩散反演恢复的终止潜变量更接近高斯统计，低质量图像的潜变量分布偏离程度更大，可据此度量图像质量。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 提出的DIGS为免训练的无参考图像质量评估方法，量化反演潜变量偏离内在高斯先验的程度来评分。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: DIGS在免训练无参考IQA方法中达到SOTA，且无需参考图像或额外训练。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 在边缘统计之外进一步刻画通道级与空间维度的偏差形成增强版DIGS*，在真实与合成失真上均与人类感知判断强相关。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出免训练无参考质量指标DIGS，以扩散反演潜变量偏离高斯先验的程度度量图像质量。
+  abstract_zh: 论文发现扩散模型的反演过程蕴含图像与学到的自然图像分布先验之间的兼容性信号：高质量图像反演后的终止潜变量更接近高斯统计，低质量图像则呈现越发偏离的潜变量分布。据此提出Diffusion
+    Inversion Gaussianity Score（DIGS），一种免训练的无参考图像质量评估方法，通过量化反演潜变量对高斯先验的偏离来评分。进一步刻画通道级与空间维度的偏差得到增强版DIGS*。实验表明扩散反演统计量在真实与合成失真上均与人类感知判断强相关，在免训练NR-IQA方法中达到SOTA，且无需参考图像与额外训练。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 质量评估域的无参考IQA新指标（非核心域），用扩散反演高斯性做免训练NR-IQA并宣称SOTA，值得初筛摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-10'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 在无参考中寻找参考：通过扩散反演高斯性揭示图像质量
+relations:
+- type: same_topic
+  ref: paper:arxiv:2602.09531
+  note: 同属无参考/盲图像质量评估方法研究
+- type: same_topic
+  ref: paper:arxiv:2601.05741
+  note: 同为免训练（training-free）质量评估思路（人脸图像质量）

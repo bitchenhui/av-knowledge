@@ -1,0 +1,70 @@
+id: paper:arxiv:2612.14864
+type: paper
+title: 'Recursive Self-Improvement of Large Language Models: A Meta-Analysis'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.14864v1
+  url: https://arxiv.org/abs/2612.14864
+  pdf_url: https://arxiv.org/pdf/2612.14864v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-09'
+  collected: '2026-12-10'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: 多轮权重更新型RSI循环在可验证数学/编程基准上平均使正确答案对数几率提升0.35
+  confidence: reported
+  metrics:
+  - name: 对数几率比（log odds ratio）
+    value: '0.35'
+    scope: 多轮循环，55项研究720条结果序列，95% CI 0.24–0.45
+  evidence: abstract（初筛，未读全文）
+- statement: 单轮循环平均提升对数几率0.18，在线强化学习循环提升0.63；等轮数下单轮与多轮无显著差异，差异源于额外轮次
+  confidence: reported
+  metrics:
+  - name: 对数几率比
+    value: '0.18'
+    scope: 单轮循环
+  - name: 对数几率比
+    value: '0.63'
+    scope: 在线强化学习循环
+  evidence: abstract（初筛，未读全文）
+- statement: 所有效应的预测区间均包含性能下降，说明RSI循环存在真实失败风险
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 报告三轮的序列增量递减、平均轨迹无加速，与递归受基础模型能力覆盖限制的解释一致
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 多重检验校正后仅循环类型作为探索性调节变量存活；很少有研究报告计算匹配对照，故测得增益中新能力占比仍不确定
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 元分析55项研究：权重更新型RSI在可验证基准上平均提升正确答案对数几率0.35，但所有预测区间含损失且轨迹无加速。
+  abstract_zh: 论文对可验证数学与编程基准上的权重更新型递归自我改进（RSI）开展系统综述与元分析，将递归定义为训练轮次的组合，并在理想模型下证明单轮筛选使正确答案对数几率偏移常数。从3452条检索记录出发，经双重复筛（k=0.81）与盲法全文抽取，得到55项研究的720条结果序列，以逐题配对下的对数几率比度量每次循环带来的变化。结果显示：多轮循环平均提升对数几率0.35（95%
+    CI 0.24–0.45），单轮为0.18，在线强化学习循环为0.63，但所有预测区间均包含性能下降；多重检验校正后仅循环类型作为探索性调节变量存活。相同轮数下单轮与多轮无差异，差异来自额外轮次；报告三轮的序列增量缩小，平均轨迹无加速，且因计算匹配对照稀缺，增益中有多少是新能力仍属开放问题。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 非核心域的自我改进综述类工作，是对55项权重更新型RSI研究的系统元分析，属该方向的重要汇总证据但按规则仅给summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-10'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 大语言模型的递归自我改进：一项元分析
+relations:
+- type: same_topic
+  ref: paper:arxiv:2210.11610
+  note: 经典LLM自我改进工作，属本文元分析覆盖的采样-筛选-训练循环类型
+- type: same_topic
+  ref: paper:arxiv:2310.02304
+  note: STOP递归自改进代码生成，与本文综述的权重更新型RSI主题一致
+- type: same_topic
+  ref: paper:arxiv:2412.02674
+  note: 对LLM自我改进能力的实证检验，与本文关于增益真实性的开放问题呼应

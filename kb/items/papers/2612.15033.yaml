@@ -1,0 +1,65 @@
+id: paper:arxiv:2612.15033
+type: paper
+title: 'NetGenie: Revisit Rule-based Bandwidth Estimation for Real-time Communications via Large Language
+  Models'
+domain: streaming_delivery
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.15033v1
+  url: https://arxiv.org/abs/2612.15033
+  pdf_url: https://arxiv.org/pdf/2612.15033v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-09'
+  collected: '2026-12-10'
+entities:
+- ref: concept:WebRTC
+  role: subject
+- ref: concept:LLM
+  role: uses
+- ref: concept:QoE
+  role: measured_by
+claims:
+- statement: NetGenie生成的三个控制器在600条测试轨迹驱动的仿真网络真实WebRTC通话中，QoE中位数达0.43-0.50，高于Google拥塞控制GCC的0.27和Codex生成的最佳控制器的0.20。
+  confidence: reported
+  metrics:
+  - name: QoE中位数
+    value: 0.43-0.50
+    scope: 三个NetGenie控制器；600条测试轨迹仿真网络+真实WebRTC通话
+  - name: QoE中位数
+    value: '0.27'
+    scope: GCC（Google Congestion Control）基线，同一评估设置
+  - name: QoE中位数
+    value: '0.20'
+    scope: Codex生成的最佳控制器，同一评估设置
+  evidence: abstract（初筛，未读全文）
+- statement: 与GCC相比，NetGenie控制器取得更高的中位视频码率以及更低的中位帧延迟和视频卡顿（freeze）比例。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: NetGenie采用嵌套双循环演化：先固定状态探索多套规则设计，再用执行记录（与网络真值相关性及传输性能）修订状态；规则层面用变异修补弱点、用交叉合并互补规则。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 用LLM嵌套演化网络状态与规则，自动诊断精炼WebRTC规则型带宽估计控制器，QoE中位数0.43-0.50显著超GCC的0.27。
+  abstract_zh: 针对生产级RTC系统偏爱可解释的规则型带宽估计（BWE）、但适配新负载与网络需持续专家投入的问题，提出NetGenie框架，用LLM自动诊断并修订带宽估计设计。LLM依据执行反馈与既有设计，修订表征网络条件的'状态'与选择目标码率的'规则'，并以嵌套循环演化：先固定状态探索多套规则设计，再依据与网络真值的相关性及传输性能修订状态。规则演化中，LLM借助逐条规则的统计与执行样例定位优劣，用变异修补弱点、用交叉合并互补规则以解决条件重叠与优先级协调。在600条测试轨迹驱动的仿真网络上进行真实WebRTC通话评估：三个NetGenie控制器QoE中位数0.43-0.50，高于GCC的0.27与Codex生成的最佳控制器0.20，同时中位视频码率更高、帧延迟与视频卡顿比例更低。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: WebRTC实时通信带宽估计属流媒体传输域而非核心视频编码域，按收录基准仅给summary_only；其LLM演化规则控制器方法与自改进线相关。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-10'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: NetGenie：借助大语言模型重新审视实时通信中基于规则的带宽估计
+relations:
+- type: same_topic
+  ref: paper:arxiv:2402.02338
+  note: 同为LLM适配网络任务（NetLLM涵盖ABR等），NetGenie进一步把LLM用于演化RTC带宽估计控制器
+- type: same_topic
+  ref: paper:arxiv:2308.03643
+  note: 同为WebRTC码率自适应（Mamba多维ABR），NetGenie聚焦规则型BWE的LLM自动诊断与演化
+- type: same_topic
+  ref: paper:arxiv:2506.13131
+  note: 同为LLM+进化式代码/规则演化（AlphaEvolve），NetGenie采用类似的变异-交叉演化循环优化BWE规则

@@ -10,27 +10,27 @@ source:
   url: https://www.via-la.com/via-licensing-alliance-formally-launches-first-patent-pool-in-the-datacenter-space-with-signed-licensors-in-its-dram-memory-program-announces-plans-for-another/
 time:
   published: '2026-09-10'
-  collected: '2026-12-05'
+  collected: '2026-12-10'
 entities:
 - ref: org:Via-LA
   role: subject
 claims:
-- statement: Via LA 在数据中心领域正式推出其首个专利池，即 DRAM 存储项目，并已有许可方签约
+- statement: Via LA正式启动其首个数据中心领域的专利池，即DRAM存储器计划，已有许可方签署加入。
   confidence: inferred
   evidence: abstract（初筛，未读全文）
-- statement: Via LA 宣布计划在该领域再组建另一个专利池
+- statement: Via LA同时宣布了组建另一个专利池的计划。
   confidence: inferred
   evidence: abstract（初筛，未读全文）
 summaries:
-  one_liner_zh: Via LA 推出数据中心首个专利池（DRAM 存储项目）并有许可方签约，另宣布再建一个专利池。
-  abstract_zh: 据标题，Via Licensing Alliance 正式启动其在数据中心领域的首个专利池，DRAM 存储项目已有许可方签约，并宣布计划组建另一个专利池。
+  one_liner_zh: Via LA宣布其首个数据中心专利池（DRAM存储器计划）正式启动并有许可方签约，同时预告另一专利池计划。
+  abstract_zh: 据标题，Via Licensing Alliance在数据中心领域正式启动其首个专利池，DRAM存储器计划已签署许可方，并宣布另有组建计划。具体许可条款与技术细节标题未披露，不作推断。
 assessment:
   relevance: medium
   decision: summary_only
-  reason: 属于专利池组建与许可生态新闻，但为DRAM存储领域而非音视频编解码方向
+  reason: 属于Via LA专利池组建与许可动态，但DRAM数据中心存储并非音视频编解码领域，相关性中等。
   reviewer: glm-5.3-flash(llm_review)
 provenance:
-  created: '2026-12-05'
+  created: '2026-12-10'
   actor: pipeline-v0
   pipeline: llm_review
-title_zh: Via LA 正式推出数据中心领域首个专利池，DRAM 存储项目已签约许可方，并宣布再建一池计划
+title_zh: Via许可联盟正式启动首个数据中心领域专利池，DRAM存储器计划已签署许可方，并宣布组建另一专利池的计划

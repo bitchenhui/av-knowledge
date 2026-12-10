@@ -1,0 +1,52 @@
+id: paper:arxiv:2612.14173
+status: reviewed
+score: 5
+track: video_image_coding
+matched:
+- ref: dataset:UVG
+  count: 1
+  weight: 1
+- ref: metric:BD-Rate
+  count: 1
+  weight: 1
+- ref: metric:MS-SSIM
+  count: 1
+  weight: 1
+- ref: metric:PSNR
+  count: 1
+  weight: 1
+- ref: metric:SSIM
+  count: 1
+  weight: 1
+meta:
+  title: Towards Fine-Grained Scalable Video Compression
+  authors:
+  - Siyue Teng
+  - Ge Gao
+  - Fan Zhang
+  - David Bull
+  published: '2026-12-09'
+  updated: '2026-12-09'
+  categories:
+  - eess.IV
+  - cs.CV
+  - cs.MM
+  abstract: Scalable video coding encodes a video once and lets each receiver decode, from a subset of
+    the same bitstream, the quality that matches its bandwidth. However, existing neural scalable video
+    coding methods usually rely on a small number of predefined layers or stages, resulting in sparse
+    reconstruction points and a limited quality range. When the desired reconstruction quality falls outside
+    this scalable range, additional layers must be trained or independently encoded bitstreams are still
+    required, which weakens the main advantage of scalable coding. In this paper, we propose a fine-grained
+    quality-scalable neural video codec with a wide operating range. Building on an invertible video codec,
+    we reformulate its entropy-coded latent grid as a prefix-decodable representation, in which every
+    cumulative group of latent channels forms a valid reconstruction point and each additional group refines
+    the quality. To make the intermediate prefixes reliable, we introduce a schedule-aware Matryoshka-style
+    rate--distortion objective that jointly optimizes sampled prefixes during training. Experiments on
+    the UVG dataset show that a single bitstream can provide fine-grained decoding points covering over
+    20 dB in PSNR with smooth prefix-wise rate--distortion behavior. Compared with JSVM and SHM, the proposed
+    method saves 30.0% and 12.8% BD-rate in terms of PSNR and 61.7% and 45.7% in terms of MS-SSIM.
+  url: https://arxiv.org/abs/2612.14173
+  pdf_url: https://arxiv.org/pdf/2612.14173v1
+  version: v1
+fetched: '2026-12-10'
+llm_decision: deep_read

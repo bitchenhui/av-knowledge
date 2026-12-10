@@ -1,0 +1,40 @@
+id: paper:arxiv:2612.14195
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 3
+  weight: 1
+meta:
+  title: 'Q-Compass: Quality-Anchored Self-Distilled Policy Optimization for Image Quality Assessment'
+  authors:
+  - Qiang Li
+  - Xinjie Zhang
+  - Zhuo Chen
+  - Axi Niu
+  - Wei Dong
+  - Peng Wu
+  - Qingsen Yan
+  published: '2026-12-09'
+  updated: '2026-12-09'
+  categories:
+  - cs.CV
+  abstract: Reasoning-based image quality assessment (IQA) methods leverage Group Relative Policy Optimization
+    (GRPO) to improve interpretability and generalization. However, GRPO optimizes local relative winners
+    within sampled group trajectories and employs only a single final score to reward the entire reasoning
+    process, which fails to sample globally optimal trajectories for challenging cases and provide faithful
+    supervision for the reasoning process. To address these limitations, we propose Q-Compass, which leverages
+    quality labels to construct a label-conditioned teacher policy to steer trajectory exploration and
+    guide reasoning optimization during reinforcement learning, thereby improving quality-score prediction.
+    Specifically, a label-directed trajectory exploration strategy samples anchor trajectories near the
+    ground-truth label, effectively exploring valuable label-directed trajectories while maintaining policy
+    compatibility, thereby preventing suboptimal local convergence. Moreover, label-calibrated reasoning
+    distillation provides label-aware token-level supervision by distilling the label-conditioned teacher
+    policy into the original policy, promoting faithful and quality-calibrated reasoning. Extensive experiments
+    show that Q-Compass improves score accuracy and generalization, offering a reliable paradigm for reasoning-based
+    IQA.
+  url: https://arxiv.org/abs/2612.14195
+  pdf_url: https://arxiv.org/pdf/2612.14195v1
+  version: v1
+fetched: '2026-12-10'

@@ -1,0 +1,38 @@
+id: paper:arxiv:2612.14328
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+meta:
+  title: Text-to-Image Faithfulness Metrics Track Intent, Not Realization
+  authors:
+  - Chayan Malkari
+  - Pranav Sai Reddi
+  - Akhil Kuchibhotla
+  - Grace Zheng
+  - Ane Zuñiga
+  published: '2026-12-09'
+  updated: '2026-12-09'
+  categories:
+  - cs.CV
+  abstract: 'Text-to-image diffusion models often fail to render what a prompt asks for, and a growing
+    set of faithfulness metrics is used to detect these failures. We show that three widely used metric
+    families (Causal Relevance, cross-attention, VQAScore) agree with human judgment at high rates for
+    the wrong reason: they behave like a predictor that ignores the image and relies on the prompt. This
+    pattern was invisible in prior validation because the baselines used (chance, positional heuristics,
+    attention scrambling) pass whether a metric reads the image or the prompt. We audit cross-attention
+    across two diffusion architectures (UNet via SDXL, MMDiT via FLUX.1-dev), VQAScore (BLIP-VQA-base)
+    on MMDiT, and Causal Relevance on multi-step generation chains (SD1.5), using prompts with person
+    subjects. Our analysis includes an exhaustive sweep over 1,824 head-layer-timestep-quartile combinations
+    (456 head-layer cells x 4 denoising quartiles) in MMDiT enabled by a custom attention extraction pipeline.
+    No aggregation of cross-attention rescues it, and Causal Relevance is confounded by a compositional
+    lock in the generation pipeline. On subject-attribute binding, the tested faithfulness metrics track
+    what the prompt requested rather than what the image rendered on the cases where a faithfulness metric
+    is deployed to detect the difference.'
+  url: https://arxiv.org/abs/2612.14328
+  pdf_url: https://arxiv.org/pdf/2612.14328v1
+  version: v1
+fetched: '2026-12-10'

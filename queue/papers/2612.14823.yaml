@@ -1,0 +1,45 @@
+id: paper:arxiv:2612.14823
+status: skipped
+score: 1
+track: video_image_coding
+matched:
+- ref: concept:LLM
+  count: 1
+  weight: 1
+meta:
+  title: 'Pylon: Exploiting Video Codec Structure for Efficient Agentic Video Analytics'
+  authors:
+  - Wenyan Chen
+  - Yulin Zou
+  - Francisco Romero
+  - Dmitrii Ustiugov
+  published: '2026-12-09'
+  updated: '2026-12-09'
+  categories:
+  - eess.IV
+  - cs.CV
+  - cs.DC
+  - cs.MM
+  abstract: 'Agentic video analytics systems answer queries over long videos via iterative evidence retrieval
+    and vision-language model (VLM) inference. Serving concurrent queries over shared video corpora incurs
+    substantial compute and GPU memory costs for visual encoding and LLM prefilling. Yet our characterization
+    reveals that much of this work is redundant: even distinct queries frequently converge on overlapping
+    video intervals across timescales from seconds to minutes. However, existing evidence organization
+    can yield different visual inputs even for overlapping events, limiting computation sharing, while
+    caching intermediate states competes with active queries for GPU memory. Our key insight is that video
+    codecs already expose frame organization and prediction dependencies to guide execution: keyframes
+    (anchors) delimit query-independent frame ranges, while motion vectors and residuals (deltas) encode
+    how dependent frames derive from their references. We present Pylon, an agentic video analytics system
+    that extends the codec anchor-delta abstraction for visual computation sharing and on-demand state
+    recovery. Pylon builds semantic events over keyframe-aligned execution units, preserving activity-level
+    context while aligning semantic retrieval with physical execution. Through this mapping, Pylon identifies
+    shared units across concurrent queries and encodes them once while keeping independent LLM contexts.
+    Under limited GPU memory, Pylon retains keyframe states as reusable anchors and uses codec deltas
+    to recover dependent-frame visual and key-value states on demand via motion transport and learned
+    correction. Across two VLM families and three long-video benchmarks, Pylon achieves 29% higher goodput,
+    a 1.9x end-to-end query speedup, and a 1-percentage-point accuracy gain on average over the best baseline
+    for each metric.'
+  url: https://arxiv.org/abs/2612.14823
+  pdf_url: https://arxiv.org/pdf/2612.14823v1
+  version: v1
+fetched: '2026-12-10'

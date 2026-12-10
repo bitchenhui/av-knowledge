@@ -1,0 +1,42 @@
+id: paper:arxiv:2612.14590
+status: reviewed
+score: 2
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 3
+  weight: 1
+- ref: concept:TrainingFree
+  count: 1
+  weight: 1
+meta:
+  title: 'Finding a Reference in the Reference-Free: Revealing Image Quality through Diffusion Inversion
+    Gaussianity'
+  authors:
+  - Kejin Li
+  - Fangyuan Qi
+  - Yue Shi
+  - Jiezhang Cao
+  published: '2026-12-09'
+  updated: '2026-12-09'
+  categories:
+  - cs.CV
+  abstract: 'Diffusion models learn to generate natural images by transforming Gaussian noise into samples
+    from a complex image distribution. While previous studies mainly exploit this forward generation process,
+    we ask whether the inverse trajectory can reveal information about the observed image itself. We discover
+    that diffusion inversion provides a measurable signal of observation-prior compatibility: high-quality
+    images that better agree with the learned image distribution tend to recover terminal latents with
+    Gaussian-like statistics, whereas low-quality images induce increasingly atypical latent distributions.
+    Based on this finding, we introduce Diffusion Inversion Gaussianity Score (DIGS), a training-free
+    measure that evaluates image quality by quantifying the deviation of inversion latents from the intrinsic
+    Gaussian prior. Beyond marginal statistics, we further characterize channel-wise and spatial deviations
+    to obtain DIGS$^{*}$. Extensive experiments demonstrate that diffusion inversion statistics correlate
+    strongly with human perceptual judgments across authentic and synthetic distortions and achieve state-of-the-art
+    (SOTA) performance among training-free no-reference image quality assessment methods, without reference
+    images, or additional training. Our results reveal diffusion inversion as a new measurement space
+    for probing how observations interact with learned generative priors.'
+  url: https://arxiv.org/abs/2612.14590
+  pdf_url: https://arxiv.org/pdf/2612.14590v1
+  version: v1
+fetched: '2026-12-10'
+llm_decision: summary_only

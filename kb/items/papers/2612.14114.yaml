@@ -1,0 +1,67 @@
+id: paper:arxiv:2612.14114
+type: paper
+title: Preserving Task Principles in Recursive Self-Play
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.14114v1
+  url: https://arxiv.org/abs/2612.14114
+  pdf_url: https://arxiv.org/pdf/2612.14114v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-09'
+  collected: '2026-12-10'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: 任务生成式递归自博弈存在'原则遗忘'现象：模型总体任务性能提升的同时，对先前遵循的任务原则的遵循可靠性反而下降
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: RGSP在Qwen模型的API-Bank基准上较Skill Self-Play基线提升4.61个百分点
+  confidence: reported
+  metrics:
+  - name: 绝对提升
+    value: 4.61个百分点
+    scope: Qwen模型；API-Bank基准；相对Skill Self-Play基线
+  evidence: abstract（初筛，未读全文）
+- statement: RGSP在BFCL上改善了调用阶段（call-stage）协议遵循
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 以Qwen与Gemma模型在API-Bank、ZebraLogic、MATH、DeepMath四个基准评估，RGSP均优于Skill Self-Play
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: RGSP通过Questioner生成参考任务、验证步筛选任务-响应对、动态刷新参考库，并以参考NLL加梯度投影约束与保留参考冲突的更新
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出RGSP框架，以动态参考库NLL与梯度投影约束缓解LLM递归自博弈自我改进中的原则遗忘
+  abstract_zh: 针对任务生成式递归自博弈只优化演变课程上的性能、忽视对有效推理与行为原则持续遵循的问题，论文提出'原则遗忘'现象，并以约束保真度（Constraint Fidelity，涵盖协议、接地、表示三维度）量化原则遵循。所提Retention-Guided
+    Self-Play（RGSP）框架由Questioner生成参考任务，经验证步骤筛选候选任务-响应对，仅当前Solver可解的任务进入动态刷新的参考库；训练时将参考负对数似然（NLL）与梯度投影结合，约束与保留参考冲突的学习更新。在API-Bank、ZebraLogic、MATH和DeepMath上使用Qwen与Gemma模型评估，RGSP在各领域均优于Skill
+    Self-Play：Qwen在API-Bank上提升4.61个百分点，并在BFCL上改善调用阶段协议遵循。结果表明递归自我改进中需在能力获取之外同时兼顾原则遵循。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 论文聚焦LLM递归自博弈自我改进中的原则遗忘问题，属self_improvement核心议题，按收录基准只做摘要级收录
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-10'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 递归自博弈中的任务原则保持
+relations:
+- type: same_topic
+  ref: paper:arxiv:2612.09570
+  note: 同样研究基于自博弈的LLM递归自我改进，本文聚焦其中的原则/约束保持
+- type: same_topic
+  ref: paper:arxiv:2508.14029
+  note: 同属自博弈中任务/问题合成驱动的LLM自我改进方向，本文以参考库与验证机制约束任务生成
+- type: same_topic
+  ref: paper:arxiv:2508.05004
+  note: 同属任务生成式自我演化（自生成课程+学习）路线，本文在其上引入原则保持约束
+- type: same_topic
+  ref: paper:arxiv:2610.12855
+  note: 同样关注自我改进过程中的能力/原则退化问题，本文以Constraint Fidelity与梯度投影缓解原则遗忘

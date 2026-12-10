@@ -1260,3 +1260,36 @@ paper:arxiv:2612.08177:
   basis: 对比GVC1D
   statistic: 每帧解码时间
   value: 0.098
+paper:arxiv:2612.14173:
+- dataset: UVG
+  anchor: JSVM
+  metric: BD-Rate (PSNR)
+  unit: '%'
+  setup: ''
+  basis: PSNR
+  statistic: 节省
+  value: 30.0
+- dataset: UVG
+  anchor: JSVM
+  metric: BD-Rate (MS-SSIM)
+  unit: '%'
+  setup: ''
+  basis: MS-SSIM
+  statistic: 节省
+  value: 61.7
+- dataset: UVG
+  anchor: SHM
+  metric: BD-Rate (PSNR)
+  unit: '%'
+  setup: ''
+  basis: PSNR
+  statistic: 节省
+  value: 12.8
+- dataset: UVG
+  anchor: SHM
+  metric: BD-Rate (MS-SSIM)
+  unit: '%'
+  setup: ''
+  basis: MS-SSIM
+  statistic: 节省
+  value: 45.7

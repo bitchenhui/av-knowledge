@@ -1,0 +1,85 @@
+id: paper:arxiv:2612.15369
+type: paper
+title: 'Learning to Share, Not to Reason: What Recursive Collective Intelligence Teaches LLM Agent Groups'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.15369v1
+  url: https://arxiv.org/abs/2612.15369
+  pdf_url: https://arxiv.org/pdf/2612.15369v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-09'
+  collected: '2026-12-10'
+entities:
+- ref: concept:LLM
+  role: subject
+- ref: concept:RSI
+  role: builds_on
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: RCI训练逐代提升的是信息共享而非成员推理：全部私有事实被陈述的运行比例从0升至约0.86，群体精度一代后达0.80、后续三代仅再增0.03。
+  confidence: reported
+  metrics:
+  - name: 全事实陈述比例
+    value: 0 → ~0.86
+    scope: 7326次运行，RCI各代
+  - name: 群体准确率
+    value: 0.80（一代后，后续三代仅+0.03）
+    scope: 分布式信息任务
+  evidence: abstract（初筛，未读全文）
+- statement: 推理不被递归训练改变：HiddenBench上拥有全部事实的智能体各代正确率保持0.84–0.89；固定该推理曲线后RCI群体精度上界为0.86–0.87，低于单个满信息智能体的0.92。
+  confidence: reported
+  metrics:
+  - name: 满信息智能体准确率
+    value: 0.84–0.89
+    scope: HiddenBench，各代
+  - name: RCI群体精度上界
+    value: 0.86–0.87
+    scope: 固定推理曲线外推
+  - name: 单智能体满信息准确率
+    value: '0.92'
+    scope: 给定全部事实的单一智能体
+  evidence: abstract（初筛，未读全文）
+- statement: 一代RCI的收益等价于每个事实额外两份副本，传输-整合模型可预测各级冗余下的精度：到达的事实约4/5被使用。
+  confidence: reported
+  metrics:
+  - name: 等效额外冗余
+    value: 2份/每事实
+    scope: 传输-整合模型拟合
+  - name: 到达事实使用率
+    value: 约4/5
+    scope: 传输-整合模型
+  evidence: abstract（初筛，未读全文）
+- statement: 递归依赖群体最新输出：从基线（未训练）模型输出继续训练则丢失共享，第三代损失0.10–0.14精度。
+  confidence: reported
+  metrics:
+  - name: 精度损失
+    value: 0.10–0.14
+    scope: 第三代，基线输出继续训练 vs 群体最新输出
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: RCI多智能体自改进只教会信息共享、不提升推理，群体精度被基模型推理封顶于0.86–0.87，低于满信息单体的0.92。
+  abstract_zh: 论文研究递归集体智能（RCI）——递归自改进的群体对应物：一组LLM智能体在自身经验证的讨论上逐代训练且无需答案标签。作者用4B模型加LoRA在单张消费级GPU上重建He等人(2026)的RCI链路，训练4代、两条独立谱系，并以7326次运行将群体准确率分解为'可用私有事实数'之和。结果显示共享逐代改善（全部私有事实被陈述的比例从0升至约0.86），但推理不变：HiddenBench上拥有全部事实的智能体各代正确率均为0.84–0.89；一代RCI等价于每个事实额外两份副本，传输-整合模型可预测各级冗余下的精度（到达事实约4/5被使用）。RCI精度被基模型推理能力封顶：上界0.86–0.87，低于单个满信息智能体的0.92；且递归必须以群体最新输出为起点，否则第三代丢失共享并损失0.10–0.14精度。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 研究LLM智能体群体的递归集体智能（RSI的集体对应物），属自我改进AI域，非核心编码域，按基准仅给 summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-10'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 学会共享而非推理：递归集体智能教给LLM智能体群体什么
+relations:
+- type: same_topic
+  ref: paper:arxiv:2612.09314
+  note: 同为递归集体智能（RCI）多智能体研究脉络
+- type: same_topic
+  ref: paper:arxiv:2609.38516
+  note: LLM群体/社会性递归改进的机制刻画
+- type: same_topic
+  ref: paper:arxiv:2210.08229
+  note: LLM自改进基础工作，本文为其多智能体群体扩展
