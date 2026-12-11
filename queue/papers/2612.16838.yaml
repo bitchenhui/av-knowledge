@@ -1,0 +1,47 @@
+id: paper:arxiv:2612.16838
+status: reviewed
+score: 2
+track: immersive_media
+matched:
+- ref: concept:VolumetricVideo
+  count: 2
+  weight: 1
+- ref: concept:3DGS
+  count: 1
+  weight: 1
+meta:
+  title: 'TimeResGS: Temporally Resamplable 4D Gaussian Splatting for Volumetric Video'
+  authors:
+  - Guoqing Zheng
+  - Zhanfeng Liao
+  - Jiajun Zhang
+  - Yunqi Gao
+  - Xiaowen Zhang
+  - Zhouchang Chen
+  - Wei Min
+  - Haijiang Sun
+  - Yebin Liu
+  published: '2026-12-10'
+  updated: '2026-12-10'
+  categories:
+  - cs.CV
+  abstract: 3D reconstruction becomes valuable as a renderable asset by enabling continuous novel-view
+    rendering beyond the captured cameras. For dynamic scenes, this capability should also extend along
+    time, enabling rendering at arbitrary sub-frame moments for high-frame-rate playback, slow motion,
+    and interactive control of volumetric videos. We present TimeResGS, a temporally resamplable 4D Gaussian
+    representation for continuous novel-time and novel-view rendering. Our insight is that reliable temporal
+    resampling requires each Gaussian to persist across multiple neighboring observations and capture
+    complex, continuous motion between them. For motion, instead of representing the entire sequence by
+    deforming a single canonical state or assigning each Gaussian primitive a velocity, we introduce multiple
+    local canonical anchors over time and warp them to query sub-frame times using a time-conditioned
+    motion field, enabling nonlinear motion between frames. For temporal visibility, we introduce a Beta-kernel
+    opacity formulation that adaptively modulates each primitive's contribution within a temporal interval.
+    This flexible profile allows each primitive to maintain sufficient temporal coverage while fading
+    rapidly near the interval boundaries, reducing temporal trailing. Extensive experiments on multiple
+    benchmarks show TimeResGS outperforms prior works, producing plausible sub-frame motion, sharper details,
+    and stronger temporal and multi-view consistency.
+  url: https://arxiv.org/abs/2612.16838
+  pdf_url: https://arxiv.org/pdf/2612.16838v1
+  version: v1
+fetched: '2026-12-11'
+llm_decision: summary_only

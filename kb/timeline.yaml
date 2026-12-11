@@ -1,10 +1,22 @@
-generated: '2026-12-10'
-count: 1141
+generated: '2026-12-11'
+count: 1144
 by_kind:
-  research: 640
+  research: 643
   release: 55
   standard: 446
 facts:
+- date: '2026-12-10'
+  entity: concept:VolumetricVideo
+  kind: research
+  fact: 提出时间可重采样4D高斯表示，实现体积视频连续新时刻与新视角渲染。
+  evidence: paper:arxiv:2612.16838
+  url: https://arxiv.org/abs/2612.16838
+- date: '2026-12-10'
+  entity: concept:RSI
+  kind: research
+  fact: 提出MFL基准，以29个长时程开放式研究任务模拟前沿模型完整研发闭环，衡量智能体的自动化AI研究与RSI能力。
+  evidence: paper:arxiv:2612.17333
+  url: https://arxiv.org/abs/2612.17333
 - date: '2026-12-09'
   entity: dataset:UVG
   kind: research
@@ -1463,6 +1475,12 @@ facts:
   fact: 以Lean证明助手为根基构建Causalean库与自我改进代理流程，实现因果推断理论研究的自动化生成与机器验证。
   evidence: paper:arxiv:2607.22511
   url: https://arxiv.org/abs/2607.22511
+- date: '2026-07-22'
+  entity: org:Via-LA
+  kind: research
+  fact: USPTO局长Squires将于10月在Via LA旗舰活动Bridge Summit发表主题演讲
+  evidence: industry_news:viala:uspto-director-squires-to-deliver-keynote-speech-at-via-lice
+  url: https://ipfray.com/uspto-director-squires-to-deliver-keynote-speech-at-via-licensing-alliances-marquee-bridge-summit-this-october/
 - date: '2026-07-21'
   entity: concept:SelfImprovement
   kind: research

@@ -1,0 +1,52 @@
+id: paper:arxiv:2612.11426
+type: paper
+title: 'Towards Collaborative Intelligence: A Roadmap of Multi-Agent Collaboration'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.11426v2
+  url: https://arxiv.org/abs/2612.11426
+  pdf_url: https://arxiv.org/pdf/2612.11426v2
+  venue: arXiv preprint
+time:
+  published: '2026-12-07'
+  collected: '2026-12-11'
+entities:
+- ref: concept:LLM
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: 基于LLM的单智能体在复杂长程任务中存在上下文窗口受限、推理轨迹狭窄与自我纠错能力有限等持续性瓶颈。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 多智能体系统通过专职角色分工、并行探索与交叉验证实现协作智能，可缓解单智能体的上述局限。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 论文提出协作智能三维度框架：协作组织（架构/模式/交互）、运行时协调（组织选择/通信/状态管理）、系统演化（执行反馈驱动个体、系统与策略的持续改进）。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 综述将可信性、自我改进风险、扩展极限、通信瓶颈与公平评测列为多智能体协作的开放挑战，并给出基准与应用领域的目标导向分类。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 系统综述LLM多智能体协作的组织架构、运行时协调与系统演化（含自我改进）三大机制及开放挑战。
+  abstract_zh: 该文指出基于LLM的单智能体在复杂长程任务中受限于上下文窗口、推理路径狭窄与自我纠错不足，提出以专职分工、并行探索与交叉验证为特征的协作智能来克服这些局限。作者构建了涵盖协作组织（系统架构、协作模式、交互方式）、运行时协调（组织选择、智能体间通信、运行时状态管理）与系统演化（执行反馈驱动个体智能体、协作系统及其持续改进策略的演化）三大维度的分类框架。综述还总结了可信性、自我改进风险、扩展极限、通信瓶颈与公平评测等开放挑战，并给出面向目标的基准与应用领域分类，配套开源资源仓库。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: LLM多智能体协作系统综述，属自我改进AI域而非核心编码域，按基准仅做摘要收录。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-11'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 迈向协作智能：多智能体协作路线图
+relations:
+- type: same_topic
+  ref: paper:arxiv:2605.14892
+  note: 同为LLM多智能体系统协作、失败归因与自演化的综述路线图类工作
+- type: same_topic
+  ref: paper:arxiv:2609.38662
+  note: 本文系统演化维度涉及智能体协作的自我改进，与CollabFlow聚焦的递归自改进协作主题相关

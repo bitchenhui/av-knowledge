@@ -1,0 +1,55 @@
+id: paper:arxiv:2612.16838
+type: paper
+title: 'TimeResGS: Temporally Resamplable 4D Gaussian Splatting for Volumetric Video'
+domain: immersive_media
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.16838v1
+  url: https://arxiv.org/abs/2612.16838
+  pdf_url: https://arxiv.org/pdf/2612.16838v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-10'
+  collected: '2026-12-11'
+entities:
+- ref: concept:VolumetricVideo
+  role: subject
+- ref: concept:3DGS
+  role: builds_on
+claims:
+- statement: TimeResGS通过时间上多个局部规范锚点加时间条件化运动场，实现帧间非线性运动建模并支持连续亚帧时刻渲染。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: Beta核透明度公式使高斯基元在时间区间边界快速淡出，减少时间拖影同时保持时间覆盖。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 在多个基准上，TimeResGS在亚帧运动合理性、细节锐度、时间一致性与多视角一致性方面优于已有方法。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出时间可重采样4D高斯表示，实现体积视频连续新时刻与新视角渲染。
+  abstract_zh: 论文提出TimeResGS，一种时间上可重采样的4D高斯表示，可在拍摄相机之外连续渲染新视角，并支持任意亚帧时刻的新时间渲染，服务于高帧率播放、慢动作与体积视频交互控制。为刻画帧间复杂非线性运动，作者引入多个随时间分布的局部规范锚点，并通过时间条件化运动场将其变形映射到查询时刻，替代单一规范态变形或逐高斯速度建模。在时间可见性方面，提出Beta核透明度公式，自适应调制每个高斯基元在时间区间内的贡献，在保持足够时间覆盖的同时于区间边界快速淡出，减少时间拖影。在多个基准上的实验表明，TimeResGS优于已有方法，生成更合理的亚帧运动、更锐利的细节以及更强的时间与多视角一致性。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 4D高斯泼溅的体积视频时间可重采样表示，属沉浸式媒体核心选题，非编码核心域故仅收录摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-11'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: TimeResGS：面向体积视频的时间可重采样4D高斯泼溅
+relations:
+- type: same_topic
+  ref: paper:arxiv:2608.30184
+  note: 同为基于时间锚点的高斯表示，面向体积视频时域表示与渲染
+- type: same_topic
+  ref: paper:arxiv:2611.41353
+  note: 同为动态高斯泼溅的新视角与新时刻渲染方向
+- type: same_topic
+  ref: paper:arxiv:2409.07759
+  note: 同为高斯泼溅体积视频表示/流式主题
+- type: same_topic
+  ref: paper:arxiv:2409.13648
+  note: 同为基于2D/动态高斯的体积视频表示
