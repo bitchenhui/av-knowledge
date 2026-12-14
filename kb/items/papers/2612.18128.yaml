@@ -1,0 +1,56 @@
+id: paper:arxiv:2612.18128
+type: paper
+title: 'VEL: Verifiable Experiential Learning for Recursive Self-Improving Agents'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.18128v1
+  url: https://arxiv.org/abs/2612.18128
+  pdf_url: https://arxiv.org/pdf/2612.18128v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-11'
+  collected: '2026-12-14'
+entities:
+- ref: concept:LLM
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: VEL在四个代表性基准上优于多种RL基线与现有经验学习方法。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: VEL训练的智能体通过利用先前回合的经验，从第一次到第三次尝试实现平均相对提升。
+  confidence: reported
+  metrics:
+  - name: 平均相对提升
+    value: 49.3%
+    scope: 四个代表性基准，第一次尝试→第三次尝试，依托VEL经验蒸馏
+  evidence: abstract（初筛，未读全文）
+- statement: 在单一环境中用VEL训练的智能体具备分布外环境下的可迁移经验学习能力，包括同任务泛化与跨任务迁移。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出VEL强化学习框架，以相邻回合可验证任务进展为奖励（EGAR），显著增强LLM智能体的跨回合经验学习与自我改进能力。
+  abstract_zh: 论文针对LLM智能体在长时程任务中的经验学习能力，指出既有RL方法依赖粗粒度、隐式的结果奖励，对如何利用先前经验缺乏指导。VEL通过清晰的跨回合设定隔离经验学习能力：智能体对同一任务进行多次顺序尝试，并蒸馏先前尝试的经验用于后续决策；同时引入经验引导进步奖励（EGAR），以相邻回合间可验证任务进展的提升作为细粒度反馈。在四个代表性基准上，VEL超越多种RL基线与已有经验学习方法，从第一次到第三次尝试平均相对提升49.3%。单一环境训练的智能体在分布外环境中展现可迁移的经验学习能力，支持同任务泛化与跨任务迁移，为递归自我改进智能体奠定基础。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 递归自我改进智能体的RL经验学习框架，属于自我改进AI核心方向但非音视频编码核心域，按基准给summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-14'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: VEL：面向递归自我改进智能体的可验证经验学习
+relations:
+- type: same_topic
+  ref: paper:arxiv:2603.24639
+  note: 同属LLM智能体经验学习驱动的自我改进方向
+- type: same_topic
+  ref: paper:arxiv:2506.06698
+  note: 同为基于经验回放/复用的语言智能体自我改进
+- type: same_topic
+  ref: paper:arxiv:2512.17102
+  note: 同属以RL训练自我改进智能体的路线

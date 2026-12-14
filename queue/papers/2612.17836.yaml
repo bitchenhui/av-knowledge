@@ -1,0 +1,41 @@
+id: paper:arxiv:2612.17836
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 4
+  weight: 1
+meta:
+  title: 'FQD-R1: Fine-Grained Quality Decision via Ambiguity-Aware Memory and Saliency-Grounded Reasoning'
+  authors:
+  - Tian Qiu
+  - Baoliang Chen
+  - Jiaye Chen
+  - Jieyu Zhan
+  published: '2026-12-11'
+  updated: '2026-12-11'
+  categories:
+  - cs.CV
+  abstract: Large multimodal models (LMMs) have advanced no-reference image quality assessment (NR-IQA)
+    from simple scalar prediction toward language-guided quality reasoning. However, subtle distortions,
+    localized artifacts, and perceptually similar image pairs still pose important challenges. We attribute
+    this performance gap to underexplored aspects of both the training data distribution and the reasoning
+    behavior of current models. In particular, existing methods tend to underrepresent difficult comparison
+    cases near the decision boundary and rely on predominantly global descriptions that are only loosely
+    connected to localized visual evidence. To address this, we propose a Fine-Grained Quality Decision
+    framework that tackles both issues within a unified reinforcement learning paradigm, and denote the
+    model trained with this framework as FQD-R1. On one hand, the framework improves coverage of hard
+    near-boundary samples through targeted learning mechanisms. On the other hand, it treats localized
+    perceptual evidence as an explicit optimization target, encouraging the model to focus on salient
+    image regions and ground quality judgments in traceable spatial evidence. Extensive experiments across
+    a wide range of distortion scenarios demonstrate significant improvements in fine-grained ranking
+    performance, particularly for cases near decision boundaries where supervision signals are limited
+    under conventional training. FQD-R1 also generalizes well to unseen distortion types and datasets.
+    These results demonstrate that the proposed framework equips FQD-R1 with stronger fine-grained ranking
+    accuracy in challenging near-boundary cases and spatially grounded quality reasoning through saliency-aware
+    supervision.
+  url: https://arxiv.org/abs/2612.17836
+  pdf_url: https://arxiv.org/pdf/2612.17836v1
+  version: v1
+fetched: '2026-12-14'

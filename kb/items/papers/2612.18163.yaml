@@ -1,0 +1,56 @@
+id: paper:arxiv:2612.18163
+type: paper
+title: 'RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production
+  LLM Serving'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.18163v1
+  url: https://arxiv.org/abs/2612.18163
+  pdf_url: https://arxiv.org/pdf/2612.18163v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-11'
+  collected: '2026-12-14'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: RedRSI-Serve通过验证编译与加速器运行重叠及验证任务调度器流水化，将单次试验验证延迟最多降低90%。
+  confidence: reported
+  metrics:
+  - name: 验证延迟降幅
+    value: 90%
+    scope: 单次试验（per-trial）验证延迟，最多降幅（up to），生产级LLM服务场景
+  evidence: abstract（初筛，未读全文）
+- statement: 双进化多智能体工作流（领域专门化智能体流+元进化的智能体选择与内部工作流+硬件范围经验记忆）配合端到端无损保真门控，可在约束修改范围的同时跨运行持续积累与适应。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: RSI适配服务引擎依托持久权重与编译图缓存，实现免重启的在线策略与内核代码更新，避免黑盒重启带来的检查点重载延迟。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出双进化多智能体Infra RSI工作流与协同设计的RedRSI-Serve系统，实现LLM服务引擎约束式自进化，单次试验验证延迟最多降低90%。
+  abstract_zh: 针对生产部署中现有Infra RSI流水线脆弱缓慢的问题（越界编辑、静态智能体配置、串行互等空泡、引擎重启开销），论文提出双进化多智能体RSI工作流：维护并发的领域专门化智能体流，其智能体选择与各智能体内部工作流随运行元进化，并配备硬件范围的经验记忆。协同设计的RedRSI-Serve将智能体修改严格限制在服务引擎合法层内，在端到端无损保真门控下将CPU验证与编译重叠于活跃加速器运行之后，并通过验证任务调度器流水化并发专家智能体。系统引入RSI适配的服务引擎，基于持久权重与编译图缓存，免重启在线更新策略与内核代码。结果显示单次试验验证延迟最多降低90%。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 属于自改进AI（Infra RSI/LLM服务自进化）方向，非音视频核心域，按基准给初筛摘要不入深度阅读。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-14'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: RedRSI-Serve：面向生产级LLM服务的可信、高效、自进化多智能体RSI系统
+relations:
+- type: same_topic
+  ref: paper:arxiv:2612.05815
+  note: 同为面向LLM服务引擎的递归自改进系统工作
+- type: same_topic
+  ref: paper:arxiv:2511.15915
+  note: 同为面向加速器内核优化的自改进LLM智能体系统

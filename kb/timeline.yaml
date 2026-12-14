@@ -1,10 +1,16 @@
-generated: '2026-12-13'
-count: 1143
+generated: '2026-12-14'
+count: 1144
 by_kind:
-  research: 642
+  research: 643
   release: 55
   standard: 446
 facts:
+- date: '2026-12-11'
+  entity: concept:LLM
+  kind: research
+  fact: 提出VEL强化学习框架，以相邻回合可验证任务进展为奖励（EGAR），显著增强LLM智能体的跨回合经验学习与自我改进能力。
+  evidence: paper:arxiv:2612.18128
+  url: https://arxiv.org/abs/2612.18128
 - date: '2026-12-10'
   entity: concept:VolumetricVideo
   kind: research
