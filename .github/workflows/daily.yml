@@ -8,12 +8,18 @@ on:
   schedule:
     - cron: "30 1 * * *"   # UTC 01:30 = 北京 09:30
   workflow_dispatch:
+    inputs:
+      archive_only:
+        description: 只导出当前公开知识库语料，不调用模型
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
 jobs:
   run:
+    if: github.repository == 'bitchenhui/av-knowledge' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -21,6 +27,7 @@ jobs:
       - uses: astral-sh/setup-uv@v5
 
       - name: 写入 LLM 配置（密钥来自 secret，不入库）
+        if: ${{ !inputs.archive_only }}
         run: |
           cat > config/llm.local.yaml <<EOF
           base_url: https://open.bigmodel.cn/api/v1
@@ -38,6 +45,7 @@ jobs:
           ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
 
       - name: 检索（arXiv 增量 + 仓库 releases + 标准线）
+        if: ${{ !inputs.archive_only }}
         run: |
           uv run --with pyyaml python scripts/fetch_arxiv.py
           uv run --with pyyaml python scripts/fetch_releases.py
@@ -45,23 +53,39 @@ jobs:
           uv run --with pyyaml --with certifi python scripts/fetch_viala.py || true
 
       - name: 审阅入库
+        if: ${{ !inputs.archive_only }}
         run: uv run --with pyyaml python scripts/llm_review.py
 
       - name: 深读（每日 3 篇增量消化 deep_read 积压）
+        if: ${{ !inputs.archive_only }}
         run: uv run --with pyyaml --with pymupdf python scripts/deep_read.py --limit 3
 
       - name: 周报、语料、时间线与校验
+        if: ${{ !inputs.archive_only }}
         run: |
           uv run --with pyyaml python scripts/make_digest.py --days 7
-          uv run --with pyyaml python scripts/export_corpus.py
           uv run --with pyyaml python scripts/build_timeline.py
           uv run --with pyyaml python scripts/build_sota.py || true
           uv run --with pyyaml python scripts/validate_kb.py
+
+      - name: 生成公开语料
+        run: uv run --with pyyaml python scripts/export_corpus.py
+
+      - name: 暂存当天公开语料
+        id: corpus
+        uses: actions/upload-artifact@v4
+        with:
+          name: avk-public-${{ github.run_id }}-${{ github.run_attempt }}
+          path: corpus/*_v1_*.jsonl
+          if-no-files-found: error
+          retention-days: 90
 
       - name: 提交推送
         run: |
           git config user.name "engine-bot"
           git config user.email "engine-bot@users.noreply.github.com"
-          git add kb/ queue/ docs/ corpus/
+          day=$(basename "$(ls -1 corpus/docs_v1_*.jsonl | tail -1)" .jsonl)
+          python3 scripts/asset_receipt.py "${day#docs_v1_}" "${{ steps.corpus.outputs.artifact-id }}"
+          git add kb/ queue/ docs/
           git diff --cached --quiet || git commit -m "chore(engine): daily run $(date -u +%F)"
           git push

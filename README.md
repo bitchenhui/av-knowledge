@@ -46,7 +46,7 @@ JVET/MPEG 标准提案       ⏸ 无凭据 ─┘   幂等去重  LLM 审阅/深
 | `kb/items/papers/` `kb/items/releases/` | 信息项（按 type 分目录；`docs/` 长文与 `deep_dive` 字段互链） |
 | `queue/` | 候选队列（pending/skipped/reviewed；文件存在即「已见」，天然幂等去重） |
 | [docs/](docs/README.md) | 手工精读笔记（2026-06 六篇）+ `docs/auto/` 自动深读 + `docs/digests/` 周报 |
-| `paper/` | 论文 PDF 留档（arXiv ID 命名） |
+| `config/public-assets.json` | 公开论文和历史语料的大小及 SHA-256 |
 | `scripts/` | 引擎全部代码（见下） |
 | `config/` | 各源口径配置 + `llm.local.yaml`（gitignore，含密钥） |
 | `site/` | 网页前端（生成物，勿手编） |
@@ -101,3 +101,14 @@ LLM 配置：`config/llm.local.yaml`（zhipu GLM，OpenAI Responses 协议，SSE
 - digest 接 IM 推送（飞书/钉钉/Slack webhook）
 - 趋势分析 reader：按实体/主线的时间序列信号（谁在升温）
 - 垂类微调：语料攒到千级后启动 SFT 实验
+
+## 按需获取公开文件
+
+使用 Python 3.10 以上版本。以下命令把通过校验的文件放在用户缓存，打印路径。默认从公开历史提交取单个文件，当前版本的构建和检索不依赖归档账户。
+
+```sh
+python3 scripts/public_assets.py paper/2409.12117v1.pdf
+python3 scripts/public_assets.py corpus/docs_v1_2026-12-14.jsonl
+```
+
+新语料的校验清单位于 `docs/reports/assets/YYYY-MM-DD.json`。用清单里的 artifact 编号在 daily 运行记录下载 ZIP，给上面的命令附加 `--archive 文件.zip`。有私有归档索引的用户可用 `--drive-index 路径/drive.json`，优先读索引旁的 backup 目录，缺包时用环境变量 AVK_DRIVE_ACCESS_TOKEN 中的临时只读凭据。请勿提交凭据、下载缓存或归档索引。AVK_CACHE 可指定其他缓存位置。

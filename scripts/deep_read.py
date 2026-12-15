@@ -110,6 +110,12 @@ def read_source(item):
     url = f"https://arxiv.org/pdf/{ext}"
     with tempfile.TemporaryDirectory(prefix="avk-paper-") as cache:
         pdf = PAPER_DIR / f"{ext}.pdf"
+        if not pdf.is_file() and (ROOT / "config/public-assets.json").exists():
+            from public_assets import fetch
+            try:
+                pdf = fetch("paper/" + pdf.name, drive=os.getenv("AVK_DRIVE_INDEX"))
+            except (KeyError, OSError):
+                pass  # New paper or unavailable transport. Use the original source below.
         if not pdf.is_file():
             pdf = Path(cache) / "source.pdf"
             if not download_pdf(url, pdf):
