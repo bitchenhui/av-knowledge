@@ -1,0 +1,42 @@
+id: paper:arxiv:2612.20606
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+meta:
+  title: 'REGARD: Multi-Target Grounding and Relational Referring in Text-Rich Images'
+  authors:
+  - Yunxiang Zhang
+  - Zongyi Li
+  - Yan Hong
+  - Jun Lan
+  - Huijia Zhu
+  - Weiqiang Wang
+  published: '2026-12-13'
+  updated: '2026-12-13'
+  categories:
+  - cs.CV
+  abstract: Modern vision-language models (VLMs) can read dense pages and answer holistic questions, yet
+    often falter when grounding answers to exact spatial evidence or reasoning over user-specified regions.
+    Meanwhile, existing benchmarks largely evaluate single-span localization or isolated box reading on
+    clean digital pages, overlooking real-world queries requiring grounding complete target sets, visual
+    reasoning across multiple referenced regions, or handling distorted scene text in the wild. To bridge
+    this gap, we build a scalable multi-region visual-text data engine that decouples visual-spatial query
+    synthesis from coordinate regression via symbolic region indexing and dual-stage verification, constructing
+    a large-scale (~96K) training corpus and REGARD, a human-curated benchmark spanning documents, tables,
+    charts, infographics, user interfaces, and natural scene photographs. Across text grounding, region
+    referring, and region-conditioned grounding tasks, REGARD evaluates multi-target retrieval, region
+    understanding, cross-region visual association, comparison, quantification, and verification. Benchmarking
+    frontier proprietary and open-weight VLMs on REGARD reveals that even models with strong holistic
+    visual question answering (VQA) accuracy struggle with complete multi-target grounding, multi-region
+    reasoning, and distorted scene text. We further propose a two-stage post-training framework coupling
+    crop-privileged on-policy self-distillation (OPSD) with set-aware multi-task group-relative policy
+    optimization (GRPO), substantially advancing multi-target grounding and referring on REGARD while
+    transferring effectively to external benchmarks.
+  url: https://arxiv.org/abs/2612.20606
+  pdf_url: https://arxiv.org/pdf/2612.20606v1
+  version: v1
+fetched: '2026-12-15'

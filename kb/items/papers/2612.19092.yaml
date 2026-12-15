@@ -1,0 +1,71 @@
+id: paper:arxiv:2612.19092
+type: paper
+title: 'ABR-JEPA: Energy-Aware ABR Algorithm using JEPA World Models'
+domain: streaming_delivery
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.19092v1
+  url: https://arxiv.org/abs/2612.19092
+  pdf_url: https://arxiv.org/pdf/2612.19092v1
+  venue: arXiv preprint
+time:
+  published: '2026-11-19'
+  collected: '2026-12-15'
+entities:
+- ref: concept:ABR
+  role: subject
+- ref: concept:QoE
+  role: measured_by
+- ref: metric:VMAF
+  role: measured_by
+claims:
+- statement: ABR-JEPA在未见内容与网络轨迹上相对QoE导向ABR算法提升QoE并降低端到端能耗。
+  confidence: reported
+  metrics:
+  - name: QoE提升
+    value: 14.05-74.54%
+    scope: 相对QoE导向ABR算法，未见内容与网络轨迹
+  - name: 端到端能耗变化
+    value: -2.1%
+    scope: 相对QoE导向ABR算法，平均降幅
+  evidence: abstract（初筛，未读全文）
+- statement: 相对能耗感知算法E-WISH，ABR-JEPA以少量能耗代价换取显著QoE与VMAF提升，每千瓦QoE更高。
+  confidence: reported
+  metrics:
+  - name: QoE提升
+    value: 15.74%
+    scope: 相对E-WISH
+  - name: VMAF提升
+    value: 22.78%
+    scope: 相对E-WISH
+  - name: 能耗增加
+    value: 2.38%
+    scope: 相对E-WISH
+  - name: 每千瓦QoE提升
+    value: 12.19%
+    scope: 相对E-WISH
+  evidence: abstract（初筛，未读全文）
+- statement: 潜空间规划（JEPA世界模型+MPC）可在不使用学习策略的情况下有效平衡QoE与能耗。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 将JEPA世界模型嵌入码率选择，以潜空间MPC规划QoE-能耗代价，兼顾体验与能耗。
+  abstract_zh: 该文提出ABR-JEPA，将联合嵌入预测架构（JEPA）世界模型直接集成到ABR码率档位选择中，目标是最大化单位能耗获得的感知质量。其潜空间经几何塑形，使潜空间距离对应表示状态转移的QoE-能耗代价，从而用模型预测控制（MPC）在潜空间预测上进行选择，而非学习策略。在未见内容与网络轨迹上评估：相对QoE导向算法QoE提升14.05%–74.54%，端到端能耗平均降低2.1%；相对能耗感知算法E-WISH，QoE与VMAF分别提升15.74%和22.78%，能耗仅增2.38%，每千瓦QoE高12.19%。结果表明潜空间规划能高效平衡QoE与能耗，仅在能耗带来显著感知质量增益时才投入额外能耗。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 能耗感知ABR是流媒体传输核心议题，JEPA世界模型+MPC的码率选择方法新颖且结果显著，但非视频编码核心域，按收录基准给summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-15'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: ABR-JEPA：基于JEPA世界模型的能耗感知自适应码率算法
+relations:
+- type: same_topic
+  ref: paper:arxiv:2509.10486
+  note: 同为ABR码率自适应算法研究（学习式方法）
+- type: same_topic
+  ref: paper:arxiv:2611.28817
+  note: 同研究流媒体码率-质量-能耗三维权衡

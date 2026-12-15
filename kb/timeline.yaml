@@ -1,10 +1,46 @@
-generated: '2026-12-14'
-count: 1144
+generated: '2026-12-15'
+count: 1152
 by_kind:
-  research: 643
+  research: 650
   release: 55
-  standard: 446
+  standard: 447
 facts:
+- date: '2026-12-14'
+  entity: concept:RSI
+  kind: research
+  fact: 提出RSI-Drift基准：环境静默变化使自改进智能体准确率从91-100%跌至41-60%，主因是未察觉变化而非能力不足。
+  evidence: paper:arxiv:2612.21771
+  url: https://arxiv.org/abs/2612.21771
+- date: '2026-12-14'
+  entity: concept:RSI
+  kind: research
+  fact: 提出RSI-Audit基准，测量前沿LLM智能体发现RL环境与评分器中不公平测试的审计能力。
+  evidence: paper:arxiv:2612.22670
+  url: https://arxiv.org/abs/2612.22670
+- date: '2026-12-14'
+  entity: concept:LLM
+  kind: research
+  fact: 让训练任务难度随策略在线自适应改写，维持RL学习信号，大幅提升LLM智能体长程任务表现
+  evidence: paper:arxiv:2612.21970
+  url: https://arxiv.org/abs/2612.21970
+- date: '2026-12-14'
+  entity: concept:ABR
+  kind: research
+  fact: 证明伪逆下采样MSE最优，编码器入环训练使下采样滤波器内容自适应，最多节省5.2% PSNR码率。
+  evidence: paper:arxiv:2612.21957
+  url: https://arxiv.org/abs/2612.21957
+- date: '2026-12-13'
+  entity: concept:SelfImprovement
+  kind: research
+  fact: 免训练的自我改进智能体方法：改动须通过预注册配对统计检验且负对照通过才被保留，杜绝评委噪声。
+  evidence: paper:arxiv:2612.21080
+  url: https://arxiv.org/abs/2612.21080
+- date: '2026-12-11'
+  entity: concept:RSI
+  kind: research
+  fact: 提出MDL门控+校准LoRA验证器两级级联，零额外rollout识别RSI harness过拟合，显著提升OOD泛化。
+  evidence: paper:arxiv:2612.19209
+  url: https://arxiv.org/abs/2612.19209
 - date: '2026-12-11'
   entity: concept:LLM
   kind: research
@@ -353,6 +389,12 @@ facts:
   fact: 提出GCN层间交互+分层MoE专家专精的盲图像质量评估框架，兼顾精度与计算成本
   evidence: paper:arxiv:2611.25510
   url: https://arxiv.org/abs/2611.25510
+- date: '2026-11-19'
+  entity: concept:ABR
+  kind: research
+  fact: 将JEPA世界模型嵌入码率选择，以潜空间MPC规划QoE-能耗代价，兼顾体验与能耗。
+  evidence: paper:arxiv:2612.19092
+  url: https://arxiv.org/abs/2612.19092
 - date: '2026-11-18'
   entity: concept:RSI
   kind: research
@@ -839,6 +881,12 @@ facts:
   fact: 主张复杂度控制是VVC后继标准获得广泛产业采用的关键因素
   evidence: standard_proposal:jvet:m208-AR0187
   url: https://jvet-experts.org/doc_end_user/current_document.php?id=17400
+- date: '2026-10-17'
+  entity: codec:VVC
+  kind: standard
+  fact: 汇总 VVC、VSEI、HEVC、AVC 等已发布标准的文本勘误条目，供会议审阅采纳。
+  evidence: standard_proposal:jvet:m208-AR1004
+  url: https://jvet-experts.org/doc_end_user/current_document.php?id=17438
 - date: '2026-10-17'
   entity: codec:VVC
   kind: standard

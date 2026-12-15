@@ -1,0 +1,98 @@
+id: paper:arxiv:2612.19209
+type: paper
+title: Mitigating Overfitting in Recursive Self-Improvement via Information-Theoretic and Calibrated Semantic
+  Verification
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.19209v1
+  url: https://arxiv.org/abs/2612.19209
+  pdf_url: https://arxiv.org/pdf/2612.19209v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-11'
+  collected: '2026-12-15'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: RSI harness过拟合呈现两种形态：信息低效记忆（实例字面量、窄补丁、分支膨胀、高改动频率）与信息紧凑的虚假捷径（低熵改动省略前置条件、策略确认或测试检查）。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 两级验证级联在五个公开分布偏移基准上零重训练将紧凑捷径拒绝率从0.0%提升至91.7%。
+  confidence: reported
+  metrics:
+  - name: compact-shortcut rejection rate
+    value: 91.7%
+    scope: 124项诊断+五基准零重训练，基线0.0%
+  - name: AUROC
+    value: '0.972'
+    scope: 同上评测口径
+  evidence: abstract（初筛，未读全文）
+- statement: 级联将TextGrad的OOD准确率自69.45%提升至75.56%，同时上下文字节数减少43%。
+  confidence: reported
+  metrics:
+  - name: TextGrad OOD accuracy
+    value: 75.56%
+    scope: 基线69.45%
+  - name: bytes
+    value: -43%
+    scope: 相对基线上下文开销
+  evidence: abstract（初筛，未读全文）
+- statement: 级联将HumanEval+提升至77.09%–83.85%，并将跨仓库SWE-bench Verified的OOD解决率自50.00%提升至62.50%、回归破坏减半。
+  confidence: reported
+  metrics:
+  - name: HumanEval+
+    value: 77.09%–83.85%
+    scope: 级联启用后区间
+  - name: SWE-bench OOD resolve rate
+    value: 62.50%
+    scope: 跨仓库，基线50.00%
+  - name: regression breakage
+    value: 减半
+    scope: 相对基线
+  evidence: abstract（初筛，未读全文）
+- statement: 级联运行于单一Qwen3-1.7B-Base骨干，仅需3.52 GiB显存、零额外rollout，LOHO剪枝单次批处理约45ms。
+  confidence: reported
+  metrics:
+  - name: VRAM
+    value: 3.52 GiB
+    scope: 单骨干Qwen3-1.7B-Base
+  - name: LOHO pruning latency
+    value: ~45 ms
+    scope: 1-pass批量化剪枝
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出MDL门控+校准LoRA验证器两级级联，零额外rollout识别RSI harness过拟合，显著提升OOD泛化。
+  abstract_zh: 针对LLM agent递归自我改进（RSI）中harness（SKILL.md技能文件与Python封装）在小规模运行套件上过拟合、部署后OOD退化的问题，论文刻画了两类过拟合形态：信息低效记忆（实例字面量、窄补丁、分支膨胀、高改动频率）与信息紧凑的虚假捷径（低熵改动省略前置条件、策略确认或测试检查）。提出基于单一Qwen3-1.7B-Base骨干（3.52
+    GiB显存）的两级验证级联，全程零额外rollout：Stage I用MDL门控给出精确Shannon先验与无参数O(1/√N)容量界及Bernoulli非回归界，Stage II激活域不相交的校准LoRA头（p_gen≥τ*）并结合约45ms的单次批量化Leave-One-Hunk-Out剪枝。在124项诊断与五个公开分布偏移基准（HotpotQA/MuSiQue、GSM-Symbolic、tau-bench、BigCodeBench/HumanEval+、SWE-bench
+    Verified）上零重训练评测：紧凑捷径拒绝率从0.0%升至91.7%（AUROC 0.972），TextGrad OOD准确率从69.45%升至75.56%且字节数减少43%，HumanEval+达77.09%–83.85%，跨仓库SWE-bench
+    OOD解决率从50.00%升至62.50%且回归破坏减半。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 针对LLM agent递归自我改进（RSI）中harness过拟合提出信息论+校准语义两级验证级联，属self_improvement域核心方法论文，非核心编码域故仅summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-15'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 通过信息论与校准语义验证缓解递归自我改进中的过拟合
+relations:
+- type: same_topic
+  ref: paper:arxiv:2609.24972
+  note: 同为缓解RSI agent harness过拟合的正则/验证方向（RRSI）
+- type: same_topic
+  ref: paper:arxiv:2611.10787
+  note: 同属带统计保证的RSI验证/门控，本文给出MDL与Bernoulli非回归界
+- type: same_topic
+  ref: paper:arxiv:2610.38392
+  note: 同关注自我改进agent接受门控中防护缺失问题
+- type: same_topic
+  ref: paper:arxiv:2605.12978
+  note: 同关注LLM持续更新技能/记忆引发退化的问题

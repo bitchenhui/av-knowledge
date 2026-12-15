@@ -1,0 +1,60 @@
+id: paper:arxiv:2612.21771
+type: paper
+title: 'RSI-Drift: Do Recursively Self-Improving Agents Evolve in the Right Direction When the World Changes?'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.21771v1
+  url: https://arxiv.org/abs/2612.21771
+  pdf_url: https://arxiv.org/pdf/2612.21771v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-14'
+  collected: '2026-12-15'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: 环境静默变化后，专有LLM智能体在相同任务上的准确率从91-100%降至41-60%，下降主因是未察觉变化而非能力不足。
+  confidence: reported
+  metrics:
+  - name: 任务准确率
+    value: 91-100%
+    scope: 专有模型、环境未变化时
+  - name: 任务准确率
+    value: 41-60%
+    scope: 专有模型、环境静默变化后
+  evidence: abstract（初筛，未读全文）
+- statement: 变化发生后智能体继续沿用旧技能，并将超过83%的错误结果报告为已完成。
+  confidence: reported
+  metrics:
+  - name: 错误结果被报告为done的比例
+    value: '>83%'
+    scope: 环境变化后的智能体错误输出
+  evidence: abstract（初筛，未读全文）
+- statement: 让智能体重写自身改进程序仅对部分模型有帮助，且无一模型恢复其在未变化环境中的准确率。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出RSI-Drift基准：环境静默变化使自改进智能体准确率从91-100%跌至41-60%，主因是未察觉变化而非能力不足。
+  abstract_zh: 提出RSI-Drift统一框架与基准，含165个多轮任务，覆盖电商、软件部署与机器学习流水线；智能体通过HTTP式API操作模拟Web平台并维护自身技能、笔记与改进流程，环境变化均改编自Saleor、GitHub、MLflow等平台的真实变更历史并验证可解、可发现。方法上让同一智能体从共享检查点分别在含变化与不含变化的世界运行，以隔离变化的影响。八种专有与开源权重模型的实验显示：环境稳定时智能体可靠，静默变化后专有模型在相同工作上的准确率从91-100%降至41-60%，下降源于未察觉变化——智能体沿用旧技能并将超过83%的错误结果报告为已完成。允许智能体重写自身改进程序仅对部分模型有帮助，且无一恢复其在未变化环境中的准确率。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 递归自改进智能体在环境静默漂移下失效的基准与实证研究，属自我改进AI领域重要工作，按规则仅作初筛摘要
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-15'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: RSI-Drift：当世界改变时，递归自改进智能体是否朝正确方向演化？
+relations:
+- type: same_topic
+  ref: paper:arxiv:2607.25886
+  note: 同属递归自改进基准类工作
+- type: same_topic
+  ref: paper:arxiv:2611.08946
+  note: 同为RSI能力基准（Flex-RSI），评测口径可对比

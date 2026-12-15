@@ -1,0 +1,64 @@
+id: paper:arxiv:2612.19151
+type: paper
+title: Is One Direction Enough? Visual Embedding Rankability for Image Quality Assessment
+domain: quality_assessment
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.19151v1
+  url: https://arxiv.org/abs/2612.19151
+  pdf_url: https://arxiv.org/pdf/2612.19151v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-08'
+  collected: '2026-12-15'
+entities:
+- ref: concept:IQA
+  role: subject
+- ref: metric:MOS
+  role: uses
+claims:
+- statement: 估计的单一线性秩轴在70个编码器-数据集组合中的52个上优于IQA模型自身的微调预测头。
+  confidence: reported
+  metrics:
+  - name: 优于微调头的组合数
+    value: 52/70
+    scope: 9个IQA模型×3种层深度×8个基准
+  evidence: abstract（初筛，未读全文）
+- statement: 秩轴方法的性能可达到非线性上界的97.8%。
+  confidence: reported
+  metrics:
+  - name: 相对非线性上界的性能保留率
+    value: 97.8%
+    scope: 70个encoder-dataset组合平均
+  evidence: abstract（初筛，未读全文）
+- statement: IQA模型的原生潜空间仅被质量分数弱排序。
+  confidence: reported
+  metrics:
+  - name: 平均Anchor-QEA
+    value: '0.35'
+    scope: 九个IQA模型原生表征的质量-嵌入对齐
+  evidence: abstract（初筛，未读全文）
+- statement: 单一线性方向即可有效捕获IQA隐表征中的感知质量排序，即使该排序在原生潜空间几何中不显式存在。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 在冻结IQA表征中估计单一线性秩轴评估其质量排序能力，并提出RAIS与QEA度量。
+  abstract_zh: 该工作在冻结的IQA模型隐表征中估计单一线性方向（秩轴），衡量图像投影到该轴后是否按主观质量分数（MOS）有序，即表征的可排序性；并提出秩轴等距分数（RAIS）刻画沿轴间距、以质量-嵌入对齐（QEA）度量刻画原生特征几何。在9个IQA模型、3种层深度、8个基准上的实验显示，秩轴在70个编码器-数据集组合中的52个上优于模型自身微调预测头，并保留非线性上界97.8%的性能。原生潜空间仅被质量分数弱排序（平均Anchor-QEA为0.35）。结果表明单一线性方向即可有效捕获IQA表征中的感知质量排序，即使该排序在潜空间几何中并不显式存在。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 属质量评估域（IQA表征可排序性分析），非核心编码域，按基准仅作初筛摘要收录。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-15'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 单向足够吗？面向图像质量评估的视觉嵌入可排序性
+relations:
+- type: same_topic
+  ref: paper:arxiv:2601.21738
+  note: 同属IQA模型评估/表征分析方向：本文用秩轴分析可排序性，该文用相关性曲面揭示IQA模型性能。
+- type: same_topic
+  ref: paper:arxiv:2602.09531
+  note: 同属图像质量评估（IQA）研究主题。

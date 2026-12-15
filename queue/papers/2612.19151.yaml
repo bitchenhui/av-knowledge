@@ -1,0 +1,39 @@
+id: paper:arxiv:2612.19151
+status: reviewed
+score: 2
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 3
+  weight: 1
+- ref: metric:MOS
+  count: 1
+  weight: 1
+meta:
+  title: Is One Direction Enough? Visual Embedding Rankability for Image Quality Assessment
+  authors:
+  - Arpita Nema
+  - Rajesh Sureddi
+  - Weisi Lin
+  - Alan C. Bovik
+  published: '2026-12-08'
+  updated: '2026-12-08'
+  categories:
+  - cs.CV
+  - cs.AI
+  abstract: 'Image quality assessment (IQA) models are evaluated by how well their predicted scores correlate
+    with human mean opinion scores (MOS). This evaluation does not quantify the extent to which their
+    hidden representations are ordered by quality scores. We estimate a single linear direction in frozen
+    IQA representations, the rank-axis, and measure how well the projections of images onto it are ordered
+    by quality scores (rankability). We further propose the Rank-Axis Isometry Score (RAIS) for spacing
+    along the axis, and quality-embedding alignment (QEA) measures for the native feature geometry. Across
+    nine IQA models, three layer depths and eight benchmarks, a rank-axis outperforms the model''s own
+    fine-tuned head in 52 of 70 encoder-dataset pairs and retains 97.8% of the performance of a nonlinear
+    upper bound. The native latent space is only weakly ordered by quality scores (mean Anchor-QEA: 0.35).
+    Our findings demonstrate that a single linear direction effectively captures perceptual quality ordering
+    in IQA representations, even when such ordering is not explicit in their latent-space geometry.'
+  url: https://arxiv.org/abs/2612.19151
+  pdf_url: https://arxiv.org/pdf/2612.19151v1
+  version: v1
+fetched: '2026-12-15'
+llm_decision: summary_only

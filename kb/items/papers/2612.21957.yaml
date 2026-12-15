@@ -1,0 +1,114 @@
+id: paper:arxiv:2612.21957
+type: paper
+title: 'Beyond Upscaler Awareness: An Effective-Filter Analysis of Codec-Aware Downscaling'
+domain: video_image_coding
+research_lines:
+- traditional_codec_opt
+source:
+  channel: arxiv
+  external_id: 2612.21957v1
+  url: https://arxiv.org/abs/2612.21957
+  pdf_url: https://arxiv.org/pdf/2612.21957v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-14'
+  collected: '2026-12-15'
+  updated: '2026-12-15'
+entities:
+- ref: concept:ABR
+  role: subject
+- ref: concept:QP
+  role: uses
+- ref: concept:TrainingFree
+  role: compared_against
+- ref: impl:x264
+  role: evaluated_on
+- ref: impl:x265
+  role: evaluated_on
+- ref: impl:VVenC
+  role: evaluated_on
+- ref: metric:PSNR
+  role: measured_by
+- ref: metric:LPIPS
+  role: measured_by
+claims:
+- statement: 无压缩设定下，固定线性上采样器的伪逆在所有下采样器（线性或非线性）中最小化均方误差
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 无编码器参与训练时，网络收敛为近似固定滤波器，其均值与伪逆滤波器的偏差在0.3%以内
+  confidence: reported
+  metrics:
+  - name: 滤波器均值偏差
+    value: 0.3%
+    scope: 无编码器训练，收敛滤波器均值 vs 伪逆
+  evidence: abstract（初筛，未读全文）
+- statement: 编码器入环训练（解析代理梯度）后下采样器呈内容自适应：截止频率随QP升高而降低，x264降幅大于VVenC，平坦区域大于边缘与纹理区域
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 学习滤波器的单一主方向与截止频率对齐，承载至少69%的滤波器方差，学习算子接近单参数滤波器族
+  confidence: reported
+  metrics:
+  - name: 主方向方差占比
+    value: 69%
+    scope: 至少，编码器感知训练滤波器的主成分分析
+  evidence: abstract（初筛，未读全文）
+- statement: 在x264、x265、VVenC与五种质量指标评测中，编码器感知训练相对bicubic最多节省5.2% PSNR码率；无训练伪逆下采样器在LPIPS上仍表现最优
+  confidence: reported
+  metrics:
+  - name: PSNR码率节省
+    value: 5.2%
+    scope: 最多，相对bicubic，x264/x265/VVenC+五指标
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 证明伪逆下采样MSE最优，编码器入环训练使下采样滤波器内容自适应，最多节省5.2% PSNR码率。
+  abstract_zh: 论文研究ABR流媒体编码前下采样：当编码器进入训练环时，学习型下采样器究竟学到了什么。理论证明，无压缩时固定线性上采样器的伪逆在所有（含非线性）下采样器中最小化MSE，且无偏置网络的每个输出像素都是输入的精确线性滤波器，可从网络Jacobian中读出。无编码器训练时网络收敛为近似固定滤波器，均值与伪逆偏差在0.3%以内；经真实编码器（解析代理梯度）训练后滤波器变为内容自适应：截止频率随QP升高下降，x264比VVenC降幅更大，平坦区域比边缘纹理更明显。单一主方向承载至少69%的滤波器方差，学习算子近似单参数滤波器族。在x264、x265、VVenC与五种质量指标下，编码器感知训练较bicubic最多节省5.2%
+    PSNR码率，而无训练伪逆在LPIPS上仍最优。
+  deep_dive: docs/auto/2612.21957.md
+  research_brief:
+    method: 对去偏置的 ProgDownLite 从网络雅可比行读出逐像素精确线性滤波器，并以 SCALED 解析投影代理梯度（J_Proj = I − ε(ε−ε̄)ᵀ/(Nσ_ε²)）把真实编码器置入训练环，与无编码器的伪逆参照对比，刻画
+      codec-aware 下采样器学到的滤波行为 [p.5][p.6][p.9]。
+    findings:
+    - 无编码器训练时网络收敛到均值与 bicubic 上采样器伪逆相差 0.3% 以内的近固定滤波器（相对 L2 范数，1176 个自然窗口，s=2，MSE 损失；且 Proposition 1 证明任意非线性下采样器在
+      codec-free MSE/PSNR 下均无法超越伪逆）[p.4][p.10]。
+    - codec-aware 滤波器截止频率随 QP 升高而下降，x264 幅度大于 VVenC、平坦区强于边缘与纹理；第一主方向承载至少 69% 的滤波器方差且与截止频率 Spearman 相关不低于
+      0.91（s=2，QP 23/41，x264 与 VVenC，去偏置模型）[p.11]。
+    - 统一基准上 codec-aware 训练最多省 5.2% PSNR BD-Rate（SCALED-RD，x264，s∈{3/2,2,3,4} 凸包、31 条 1080p 序列、CQP 17–47、medium
+      preset），但 LPIPS 上免训练伪逆最优（P-I full：x264 −15.91%、x265 −19.25%）[p.1][p.7][p.8]。
+    - 蒸馏学生 LoResNet-medium 以 FLOPs 缩减 126 倍（4.73 vs 596.8 GFLOPs，s=2 1080p）保留教师约 90% 的 PSNR 码率节省（x264/x265）[p.7][p.11]。
+    limitation: 结论限定于固定线性客户端上采样器（bicubic）与 MSE 训练目标：codec-free 最优性证明不覆盖 SSIM/VMAF/LPIPS 及联合学习的非线性上采样器；率代理对
+      VVenC 不适配（λ 常取 0）；有效滤波器分析模型与基准模型分别训练、不能直接对应。
+    review_status: model_extracted
+    source_sha256: df309b0f2bc54ac0ff04006146a700c5532505c835a39cbb68fcee328b414ac8
+    source_locations:
+    - https://arxiv.org/pdf/2612.21957v1#page=1
+    - https://arxiv.org/pdf/2612.21957v1#page=4
+    - https://arxiv.org/pdf/2612.21957v1#page=5
+    - https://arxiv.org/pdf/2612.21957v1#page=6
+    - https://arxiv.org/pdf/2612.21957v1#page=7
+    - https://arxiv.org/pdf/2612.21957v1#page=8
+    - https://arxiv.org/pdf/2612.21957v1#page=9
+    - https://arxiv.org/pdf/2612.21957v1#page=10
+    - https://arxiv.org/pdf/2612.21957v1#page=11
+assessment:
+  relevance: high
+  decision: deep_read
+  reason: 核心域：编码链路下采样与编码器交互的系统分析，含MSE最优性证明、Jacobian有效滤波器解读与x264/x265/VVenC跨编码器实证及最高5.2%码率收益
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-15'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 超越上采样器感知：编码器感知下采样的有效滤波器分析
+relations:
+- type: same_topic
+  ref: paper:arxiv:2104.02322
+  note: 同为编码链路分辨率自适应（内容自适应超分辅助压缩），本文研究其逆过程即编码前下采样
+- type: same_topic
+  ref: paper:arxiv:2105.09999
+  note: 同为学习型下采样滤波器的设计与分析
+- type: same_topic
+  ref: paper:arxiv:2201.08197
+  note: 同为ABR自适应流媒体中编码与客户端上/下采样处理的联合考量
+- type: same_topic
+  ref: paper:arxiv:2211.08428
+  note: 同为codec-aware视频流链路建模与增强

@@ -1,0 +1,37 @@
+id: paper:arxiv:2612.22295
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 3
+  weight: 1
+meta:
+  title: Make blind image quality assessment versatile via learning text-general prompts and dataset-specific
+    prototypes
+  authors:
+  - Hui Wang
+  - Ziyuan Yang
+  - Yi Zhang
+  published: '2026-12-14'
+  updated: '2026-12-14'
+  categories:
+  - cs.CV
+  - cs.MM
+  abstract: To advance versatile Blind Image Quality Assessment (BIQA) methods, researchers strive to
+    emulate the perception mechanisms of the Human Visual System (HVS). Recent learning-based BIQA approaches
+    use pre-trained vision-language models, like CLIP, employing their visual and text encoders to extract
+    sensory stimulus and IQA-relevant information. However, the diverse content and distortion characteristics
+    across various IQA datasets pose challenges, often necessitating extra annotations, exhibiting high
+    prompt sensitivity, and suffering from dataset bias. This paper proposes a novel CLIP-based IQA metric
+    to address these issues by incorporating a learnable antonym prompt pair and dataset-specific prototypes
+    for image quality assessment. The learnable antonym prompt pair is refined through a versatile auxiliary
+    task, and the dataset-specific prototypes are acquired by solving a proxy classification task tailored
+    for each dataset. Notably, our method achieves competitive performance on synthetic and authentic
+    distortion IQA datasets without requiring additional annotations or meticulously crafted prompts.
+    Experimental results demonstrate that it achieves state-of-the-art~(SOTA) performance in cross-dataset
+    experiments, especially when crossing synthetic and authentic IQA datasets.
+  url: https://arxiv.org/abs/2612.22295
+  pdf_url: https://arxiv.org/pdf/2612.22295v1
+  version: v1
+fetched: '2026-12-15'

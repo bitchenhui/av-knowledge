@@ -1,0 +1,84 @@
+id: paper:arxiv:2612.21080
+type: paper
+title: 'Onus: Guilty Until Proven Better - Self-Improving Tool-Using Agents Without Verifiers'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.21080v1
+  url: https://arxiv.org/abs/2612.21080
+  pdf_url: https://arxiv.org/pdf/2612.21080v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-13'
+  collected: '2026-12-15'
+entities:
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+- ref: concept:TrainingFree
+  role: uses
+claims:
+- statement: 在126次配对评估中，按最高分保留候选的策略会大量接受纯噪声，Onus将噪声接受率降低两个数量级以上。
+  confidence: reported
+  metrics:
+  - name: 噪声接受率
+    value: 30%
+    scope: 保留最高分候选、单候选比较
+  - name: 噪声接受率
+    value: 58%
+    scope: 保留最高分候选、8选1
+  - name: Onus噪声接受率
+    value: 0.07%
+    scope: Onus规则、单候选比较
+  - name: Onus噪声接受率
+    value: 0.81%
+    scope: Onus规则、8选1
+  evidence: abstract（初筛，未读全文）
+- statement: 按Onus规则重分析，布局类改动在其目标用例上显示统计支持的增益，且所有套件在负对照上无支持的损失。
+  confidence: reported
+  metrics:
+  - name: 目标用例增益
+    value: +34 points
+    scope: Onus规则重分析、布局改动目标用例
+  evidence: abstract（初筛，未读全文）
+- statement: 12个已报告增益中仅1个能由原始数据确认，9个因差异配对少于6对而在任何效应量下都无法进行精确配对检验。
+  confidence: reported
+  metrics:
+  - name: 经确认增益数
+    value: 1/12
+    scope: 原始数据可确认的已报告增益
+  - name: 差异配对不足的增益数
+    value: '9'
+    scope: 差异配对<6对、无法进行精确配对检验
+  evidence: abstract（初筛，未读全文）
+- statement: Onus的保留条件为：目标测试由失败翻转为通过、预注册配对评估显示统计显著增益、负对照仍通过；评委建议需至少两名不同厂商评委一致方可进入评估流程，且评委结论不决定保留。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 免训练的自我改进智能体方法：改动须通过预注册配对统计检验且负对照通过才被保留，杜绝评委噪声。
+  abstract_zh: 针对无可信验证器的开放式工具使用智能体，提出免训练方法Onus，将每项改动视为"有罪直至证明更优"：多厂商LLM评委基于失败运行提出改动建议且至少两人一致，但评委结论不决定保留。改动仅在目标测试由失败翻转为通过、预注册配对评估显示统计显著增益且负对照仍通过时才被保留。在工业芯片设计平台126次配对评估中，按最高分保留策略在单候选比较中接受纯噪声达30%（8选1时58%），Onus仅0.07%（0.81%）。按Onus规则重分析，布局改动在其目标用例上显示+34点的统计支持增益；12个已报告增益中仅1个经原始数据确认，9个差异配对不足6对，无法进行任何效应量下的精确配对检验，为智能体评估给出具体设计规则。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: LLM智能体自我改进与评估方法学工作，属自我改进AI域而非核心编码域，按基准给summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-15'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: Onus：除非证明更优，否则视为有罪——无需验证器的自我改进工具使用智能体
+relations:
+- type: same_topic
+  ref: paper:arxiv:2610.08630
+  note: 同研究自我改进循环中的选择噪声与接受规则问题
+- type: same_topic
+  ref: paper:arxiv:2611.40416
+  note: 同属自我改进循环的统计化接受门控/保证方向
+- type: same_topic
+  ref: paper:arxiv:2609.02246
+  note: 同样质疑LLM评委裁决改动优劣的可靠性，主张确定性护栏
+- type: same_topic
+  ref: paper:arxiv:2509.23067
+  note: 同处理不可验证开放式任务的自我改进：该文用评委投票，Onus用统计检验把关

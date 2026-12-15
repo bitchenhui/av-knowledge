@@ -1,0 +1,58 @@
+id: paper:arxiv:2612.21957
+status: reviewed
+score: 14
+track: streaming_delivery
+matched:
+- ref: impl:VVenC
+  count: 1
+  weight: 3
+- ref: impl:x264
+  count: 1
+  weight: 3
+- ref: impl:x265
+  count: 1
+  weight: 3
+- ref: concept:ABR
+  count: 3
+  weight: 1
+- ref: concept:QP
+  count: 2
+  weight: 1
+- ref: concept:TrainingFree
+  count: 1
+  weight: 1
+- ref: metric:LPIPS
+  count: 1
+  weight: 1
+- ref: metric:PSNR
+  count: 1
+  weight: 1
+meta:
+  title: 'Beyond Upscaler Awareness: An Effective-Filter Analysis of Codec-Aware Downscaling'
+  authors:
+  - Esteban Pesnel
+  - Julien Le Tanou
+  - Michael Ropert
+  - Aline Roumy
+  - Thomas Maugey
+  published: '2026-12-14'
+  updated: '2026-12-14'
+  categories:
+  - cs.MM
+  abstract: 'Adaptive bitrate (ABR) streaming downscales each video before encoding, usually with fixed
+    filters that ignore the client upscaler and the codec. We ask what a learned downscaler learns when
+    the codec is in its training loop. Without compression, we prove that the pseudoinverse of a fixed
+    linear upscaler minimizes the mean squared error among all downscalers, linear or not. Training bias-free
+    networks makes each output pixel an exact linear filter of the input, read from the network Jacobian.
+    Without a codec, the network converges to a nearly fixed filter whose mean lies within 0.3% of the
+    pseudoinverse. Trained through the real encoder with an analytic surrogate gradient, it becomes content-adaptive:
+    its cutoff frequency drops as the quantization parameter increases, more with x264 than with VVenC,
+    and more in flat regions than on edges and textures. A single principal direction, aligned with the
+    cutoff, carries at least 69% of the filter variance, so the learned operator is close to a one-parameter
+    family of filters. With x264, x265, and VVenC and five quality metrics, codec-aware training saves
+    up to 5.2% PSNR bitrate over bicubic, while the training-free pseudoinverse remains best for LPIPS.'
+  url: https://arxiv.org/abs/2612.21957
+  pdf_url: https://arxiv.org/pdf/2612.21957v1
+  version: v1
+fetched: '2026-12-15'
+llm_decision: deep_read

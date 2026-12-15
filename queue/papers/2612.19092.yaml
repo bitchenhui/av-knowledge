@@ -1,0 +1,44 @@
+id: paper:arxiv:2612.19092
+status: reviewed
+score: 3
+track: streaming_delivery
+matched:
+- ref: concept:ABR
+  count: 3
+  weight: 1
+- ref: metric:VMAF
+  count: 2
+  weight: 1
+- ref: concept:QoE
+  count: 1
+  weight: 1
+meta:
+  title: 'ABR-JEPA: Energy-Aware ABR Algorithm using JEPA World Models'
+  authors:
+  - Finn Dudley
+  - Iain Rice
+  - Yonghao Wang
+  - Waqas ur Rahman
+  published: '2026-11-19'
+  updated: '2026-11-19'
+  categories:
+  - cs.MM
+  abstract: Energy-aware Adaptive Bitrate (ABR) algorithms aim to reduce energy consumption while maintaining
+    a high level of Quality-of- Experience (QoE). However, achieving both objectives simultaneously remains
+    a challenge as reducing energy consumption can negatively affect video quality. This work introduces
+    ABR-JEPA, which integrates a Joint Embedded Predictive Architecture (JEPA) world model directly into
+    representation selection, with the aim of maximising the perceptual quality obtained per unit of energy.
+    Its latent space is geometrically shaped that distance represents the QoE-energy cost of a representations
+    state transition, enabling selection through Model Predictive Control (MPC) over latent predictions
+    rather than a learned policy. The formulation is evaluated on unseen content, and network traces against
+    both QoE-focused and energy-aware (E-WISH) algorithms, improving QoE by 14.05-74.54% over QoE focused
+    algorithms while consuming on average 2.1% less end-to-end energy. Against E-WISH, it improves QoE
+    and Video Multi-Method Assessment Fusion (VMAF) by 15.74% and 22.78%, respectively, for a 2.38% increase
+    in energy but yielding a 12.19% higher QoE per kilowatt. These results demonstrate that latent-space
+    planning can balance QoE and energy efficiently, committing additional energy when it yields substantial
+    gains in perceptual quality.
+  url: https://arxiv.org/abs/2612.19092
+  pdf_url: https://arxiv.org/pdf/2612.19092v1
+  version: v1
+fetched: '2026-12-15'
+llm_decision: summary_only

@@ -1,0 +1,42 @@
+id: paper:arxiv:2612.19176
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+meta:
+  title: 'KRIOS: Knowledge Boundary-Grounded On-Policy Self-Distillation for Medical Vision-Language Models'
+  authors:
+  - Guanyu Chen
+  - Jia Han
+  - Ying Chen
+  - Jingchi Liao
+  - Zengxiang Li
+  - Qiankun Li
+  published: '2026-12-09'
+  updated: '2026-12-09'
+  categories:
+  - cs.CV
+  abstract: Medical Large Vision-Language Models (Med-LVLMs) have demonstrated promising capabilities
+    in medical image interpretation and clinical reasoning. However, limited visual grounding and overreliance
+    on linguistic priors may lead to unsupported diagnostic inferences that exceed the imaging modality's
+    capabilities. Existing hallucination mitigation methods primarily focus on generation reliability
+    and knowledge supplementation, while current alignment strategies lack explicit modality-specific
+    diagnostic guidance. To address these limitations, we propose KRIOS, a knowledge boundary-aware Med-LVLM
+    that integrates modality-specific knowledge boundary rules with clinical boundary-aware on-policy
+    self-distillation. First, we introduce Modality-Specific Knowledge Boundary Rules to characterize
+    finding assessability, descriptive granularity, and diagnostic support strength, constraining unsupported
+    clinical inferences. Second, we develop Clinical Boundary-Aware On-Policy Self-Distillation (CB-OPSD),
+    which moves beyond static rule prompting by integrating modality-specific diagnostic boundaries into
+    on-policy self-distillation, leveraging teacher-guided learning on student-generated trajectories
+    to promote clinically grounded diagnostic reasoning. Complementary reference-sequence supervision
+    further reinforces clinically relevant information. Experiments on IU-Xray and MIMIC-CXR demonstrate
+    that KRIOS outperforms existing methods in both medical report generation and visual question answering.
+    Notably, KRIOS achieves an average report generation score of 30.55 on MIMIC-CXR and a VQA F1 score
+    of 88.98 on IU-Xray, surpassing the strongest baselines by 5.23 and 3.09 points.
+  url: https://arxiv.org/abs/2612.19176
+  pdf_url: https://arxiv.org/pdf/2612.19176v1
+  version: v1
+fetched: '2026-12-15'

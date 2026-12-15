@@ -1,0 +1,105 @@
+id: paper:arxiv:2612.22670
+type: paper
+title: 'RSI-Audit: Measuring Frontier Agents on Auditing RL Environments for Recursive Self-Improvement'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.22670v1
+  url: https://arxiv.org/abs/2612.22670
+  pdf_url: https://arxiv.org/pdf/2612.22670v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-14'
+  collected: '2026-12-15'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: 在RSI-Audit基准上，表现最好的Claude Fable 5.2 (max) 仅达57.5% Pass@1，且单次审计成本高达111美元、消耗127万输出token
+  confidence: reported
+  metrics:
+  - name: Pass@1
+    value: 57.5%
+    scope: Claude Fable 5.2 (max)，40个RSI-Audit软件工程环境
+  - name: 单次审计成本
+    value: $111
+    scope: Claude Fable 5.2 (max)单环境审计
+  - name: 输出token
+    value: 1.27M
+    scope: Claude Fable 5.2 (max)单环境审计
+  evidence: abstract（初筛，未读全文）
+- statement: 第二梯队模型Claude Opus 5.5 (max)、Gemini 4 Neon (xhigh)、Gemini 4 Carbon (high) 的Pass@1分别为45.0%、45.0%、43.3%，Pass@3分别为60.0%、52.5%、52.5%
+  confidence: reported
+  metrics:
+  - name: Pass@1
+    value: 45.0%
+    scope: Claude Opus 5.5 (max)
+  - name: Pass@1
+    value: 45.0%
+    scope: Gemini 4 Neon (xhigh)
+  - name: Pass@1
+    value: 43.3%
+    scope: Gemini 4 Carbon (high)
+  - name: Pass@3
+    value: 60.0%
+    scope: Claude Opus 5.5 (max)
+  - name: Pass@3
+    value: 52.5%
+    scope: Gemini 4 Neon (xhigh)
+  - name: Pass@3
+    value: 52.5%
+    scope: Gemini 4 Carbon (high)
+  evidence: abstract（初筛，未读全文）
+- statement: 前沿编码LLM整体上尚不是可靠的环境审计者：七个模型位于23.3%–30.0%，十五个模型位于10.8%–22.5%，与恒定空输出基线的15.0%接近
+  confidence: reported
+  metrics:
+  - name: Pass@1区间
+    value: 23.3%–30.0%
+    scope: 7个前沿模型
+  - name: Pass@1区间
+    value: 10.8%–22.5%
+    scope: 15个前沿模型
+  - name: 基线Pass@1
+    value: 15.0%
+    scope: 恒定空输出基线
+  evidence: abstract（初筛，未读全文）
+- statement: RSI-Audit包含40个可由代码执行验证的长程软件工程环境，共评测26个前沿LLM及其智能体框架，所有不公平测试标签均由具体合法解支撑，不依赖LLM裁判或跨模型投票
+  confidence: reported
+  metrics:
+  - name: 环境数量
+    value: '40'
+    scope: RSI-Audit基准环境数
+  - name: 评测模型数
+    value: '26'
+    scope: 前沿LLM及其agent harness
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出RSI-Audit基准，测量前沿LLM智能体发现RL环境与评分器中不公平测试的审计能力。
+  abstract_zh: 自动评估与RL奖励是递归自我改进（RSI）的核心驱动力，但LLM生成基准与RL环境的速度已超过人工校验能力，有缺陷的环境会扭曲评估信号并污染RL训练奖励。作者构建RSI-Audit：40个长程软件工程环境，其中评分器拒绝判定可由代码执行验证，任务要求智能体输出确切的'不公平测试'集合（在某一参考解下通过、却错误拒绝其他合法解的测试），每个标签均由满足提示、代码库与领域惯例的具体合法解支撑，不依赖LLM裁判或跨模型投票。在26个前沿LLM及其智能体框架上评测：Claude
+    Fable 5.2 (max) 达57.5% Pass@1但单次审计成本111美元（127万输出token），Claude Opus 5.5 (max)、Gemini 4 Neon (xhigh)、Gemini
+    4 Carbon (high) 分别为45.0%、45.0%、43.3% Pass@1。结论是前沿编码LLM尚不是可靠的环境审计者，随RSI跨域扩展需显式的方法与训练来审计基准与训练环境。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 论文属自我改进AI域（RSI环境审计基准），按规则不给deep_read，仅summary_only
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-15'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: RSI-Audit：衡量前沿智能体审计递归自我改进RL环境的能力
+relations:
+- type: same_topic
+  ref: paper:arxiv:2611.08946
+  note: 同为面向前沿智能体的递归自我改进基准评测工作
+- type: same_topic
+  ref: paper:arxiv:2610.11464
+  note: 同关注自我改进循环中评分器/验证器正确性与可审计性问题
+- type: same_topic
+  ref: paper:arxiv:2610.27610
+  note: 同属对RSI进行审计与验证证据核查的研究方向

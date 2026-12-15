@@ -1,0 +1,48 @@
+id: paper:arxiv:2612.19141
+status: skipped_by_llm
+score: 2
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+- ref: concept:TrainingFree
+  count: 1
+  weight: 1
+meta:
+  title: 'CLASP: Codebook-Locality-Aware Salience Pruning of Visual Tokens for Medical Vision-Language
+    Models'
+  authors:
+  - Sijin Zhou
+  - Wei Feng
+  - Zhuang Qi
+  - Zhonghua Wang
+  - Lie Ju
+  - Mehrtash Harandi
+  - Zongyuan Ge
+  published: '2026-12-07'
+  updated: '2026-12-07'
+  categories:
+  - cs.CV
+  abstract: 'Medical vision-language models (VLMs) are expensive to deploy because hundreds of visual
+    tokens dominate prefill computation, and pruning those tokens is the most direct remedy. Existing
+    pruners, however, are validated by answer accuracy alone, which in a clinical setting is a weak guarantee:
+    a compressed model can keep answering correctly after the region a clinician would actually read has
+    been discarded. Encoder-side selectors that depend only on a frozen vision encoder are invariant to
+    medical adaptation. When medical and general-domain VLMs share the same encoder, these selectors return
+    identical selections. We propose CLASP (Codebook-Locality-Aware Salience Pruning), a training-free
+    selector that instead reads the multimodal projector, the only visual component that medical training
+    updates. CLASP scores each token by its readability, the cosine similarity between its projected embedding
+    and the nearest language-model token embedding, which is low for patches the projector places far
+    from every token the model has, and multiplies it with [CLS] attention. Tokens that the frozen encoder
+    over-selects are thus vetoed while a strong saliency ranking is otherwise left intact. Across seven
+    medical VQA benchmarks and three compression ratios, CLASP maintains answer performance on par with
+    the strongest baselines and achieves the highest annotated-region retention among directly comparable
+    baselines on SLAKE at all three budgets, with 5.6 ms selection overhead and 44% lower first-token
+    latency.'
+  url: https://arxiv.org/abs/2612.19141
+  pdf_url: https://arxiv.org/pdf/2612.19141v1
+  version: v1
+fetched: '2026-12-15'
+llm_decision: skip
+llm_reason: 医学视觉-语言模型的视觉token剪枝与推理加速工作，不涉及音视频编码、传输、质量评估等技术域，与音视频整体无关，判为skip；阶段匹配的concept:IQA为噪声。

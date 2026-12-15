@@ -1,0 +1,26 @@
+id: standard_proposal:jvet:m208-AR1004
+kind: jvet
+status: reviewed
+score: 9
+matched:
+- ref: codec:AVC
+  count: 1
+  weight: 3
+- ref: codec:HEVC
+  count: 1
+  weight: 3
+- ref: codec:VVC
+  count: 1
+  weight: 3
+meta:
+  docnum: JVET-AR1004
+  mpeg_num: m79141
+  title: Errata report items for VVC, VSEI, HEVC, AVC, and Video CICP
+  authors: Y.-K. Wang, J. Boyce, B. Bross, I. Moccagatta, C. Rosewarne, K. Sühring, G. J. Sullivan
+  meeting: 2026-10-Hangzhou
+  meeting_date: '2026-10-17'
+  url: https://jvet-experts.org/doc_end_user/current_document.php?id=17438
+  zip_url: https://jvet-experts.org/doc_end_user/doc_end_user/documents/44_Hangzhou/wg11/JVET-AR1004-v1.zip
+  is_ahg: false
+fetched: '2026-12-15'
+llm_decision: summary_only

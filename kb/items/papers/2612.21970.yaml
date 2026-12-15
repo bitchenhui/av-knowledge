@@ -1,0 +1,80 @@
+id: paper:arxiv:2612.21970
+type: paper
+title: 'ArtRL: Adaptively Rewriting Tasks Online for Agentic RL'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.21970v1
+  url: https://arxiv.org/abs/2612.21970
+  pdf_url: https://arxiv.org/pdf/2612.21970v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-14'
+  collected: '2026-12-15'
+entities:
+- ref: concept:LLM
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:RSI
+  role: builds_on
+claims:
+- statement: 仅用1235个种子任务、纯RL无SFT训练，ArtRL将Qwen3.5-9B在Terminal-Bench 2.1上从22.2%提升到40.2%，超过固定任务RL的31.0%，达到该规模开源SOTA。
+  confidence: reported
+  metrics:
+  - name: Terminal-Bench 2.1 通过率（ArtRL后）
+    value: 40.2%
+    scope: Qwen3.5-9B，纯RL无SFT，1235种子任务
+  - name: Terminal-Bench 2.1 通过率（训练前）
+    value: 22.2%
+    scope: Qwen3.5-9B 基线
+  - name: Terminal-Bench 2.1 通过率（固定任务RL）
+    value: 31.0%
+    scope: Qwen3.5-9B，相同规模对比锚点
+  evidence: abstract（初筛，未读全文）
+- statement: ArtRL在约1/12任务量下取得超过4倍于Tmax-9B的提升。
+  confidence: reported
+  metrics:
+  - name: Terminal-Bench 2.1 通过率（Tmax-9B）
+    value: 26.5%
+    scope: 基于15K任务训练的对比模型
+  evidence: abstract（初筛，未读全文）
+- statement: ArtRL在更大规模MoE模型上同样超越固定任务RL：35B-A3B提升至46.1%，122B-A10B提升至56.0%。
+  confidence: reported
+  metrics:
+  - name: Terminal-Bench 2.1 通过率（ArtRL后）
+    value: 46.1%
+    scope: 35B-A3B（基线31.7%，固定任务RL 39.6%）
+  - name: Terminal-Bench 2.1 通过率（ArtRL后）
+    value: 56.0%
+    scope: 122B-A10B（基线42.9%，固定任务RL 50.8%）
+  evidence: abstract（初筛，未读全文）
+- statement: 在reward-hacking基准上，ArtRL表现出最少的reward hacking；收益可迁移到held-out编码、企业及其他基准与未见harness。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 让训练任务难度随策略在线自适应改写，维持RL学习信号，大幅提升LLM智能体长程任务表现
+  abstract_zh: ArtRL针对智能体RL训练中固定任务过易或过难导致学习信号缺失、性能停滞的问题，提出每个训练任务随策略水平在线自适应改写的范式：当任务无信号时，由编码代理阅读rollout并重写任务指令、环境、参考解与验证器。方法包含四项设计：轨迹引导改写、两级任务记忆校准难度、由独立代理盲写验证器的解耦验证、与RL并行的异步任务刷新。仅用1235个种子任务做纯RL训练（无SFT），将Qwen3.5-9B在Terminal-Bench
+    2.1上从22.2%提升至40.2%，远超固定任务RL（31.0%）与基于1.5万任务训练的Tmax-9B（26.5%）；在35B-A3B和122B-A10B上分别达到46.1%和56.0%，且收益可迁移到held-out基准与未见harness，reward
+    hacking最少。作者将其定位为AI代理改写训练其他代理的任务、迈向递归自改进（RSI）的具体一步。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 提出通过在线改写训练任务维持RL学习信号的方法，明确定位为迈向递归自改进（RSI）的具体步骤，属于自我改进AI域的重要工作，按基准只做初筛摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-15'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: ArtRL：面向智能体强化学习的在线自适应任务改写
+relations:
+- type: same_topic
+  ref: paper:arxiv:2508.14029
+  note: 同属通过在线合成/变体改写训练问题来维持RLVR学习信号的自改进方向
+- type: same_topic
+  ref: paper:arxiv:2607.23802
+  note: 均通过任务变换/改写使奖励自可验证，支撑LLM自改进
+- type: same_topic
+  ref: paper:arxiv:2611.03698
+  note: 均由LLM代理自动化LLM后训练/任务构造，迈向RSI

@@ -1,0 +1,51 @@
+id: paper:arxiv:2612.21080
+status: reviewed
+score: 3
+track: self_improvement
+matched:
+- ref: concept:LLM
+  count: 1
+  weight: 1
+- ref: concept:SelfImprovement
+  count: 1
+  weight: 1
+- ref: concept:TrainingFree
+  count: 1
+  weight: 1
+meta:
+  title: 'Onus: Guilty Until Proven Better - Self-Improving Tool-Using Agents Without Verifiers'
+  authors:
+  - Yousef A. Radwan
+  - Ahmad Yehia
+  - Aly O. Abdelkareem
+  - Abdelrahman Mohamed
+  - Hesham Omran
+  - Mohamed Elhoseiny
+  - Abduallah Mohamed
+  published: '2026-12-13'
+  updated: '2026-12-13'
+  categories:
+  - cs.AI
+  - cs.MA
+  abstract: 'Tool-using LLM agents now do open-ended expert work that no trusted verifier can score, and
+    teams using frontier models through an API cannot change the weights; they can change only the agent''s
+    package: its prompts, skills, tool grants, approval gates and code. Most self-improving agents keep
+    a package change that scores best on a benchmark or that an LLM judge prefers, so they can keep changes
+    that only look better: a lucky run, or an answer the judge happens to like. We propose Onus, a training-free
+    method that treats every change as guilty until proven better. LLM judges from different vendors read
+    the agent''s runs and propose changes from failures that at least two of them agree on, but their
+    findings never decide what is kept: a change stays only if its test flips from fail to pass and a
+    pre-registered paired evaluation shows a statistically supported gain on the cases it targets while
+    negative controls still pass. We study Onus on 126 paired evaluations of changes to the agents of
+    an industrial chip-design platform, run while the method was being developed. On their recorded runs,
+    keeping the best-scoring candidate accepts pure noise in 30% of single-candidate comparisons (58%
+    for the best of eight); Onus accepts it in 0.07% (0.81%). Re-analysed under Onus''s rule, the layout
+    changes show a statistically supported gain of +34 points on the cases they target, and no suite shows
+    a supported loss on controls. The rule confirms 1 of the 12 reported gains with raw data: 9 of them
+    rest on fewer than six differing pairs, too few for an exact paired test at any effect size, which
+    gives a concrete design rule for agent evaluations. We make no held-out claim.'
+  url: https://arxiv.org/abs/2612.21080
+  pdf_url: https://arxiv.org/pdf/2612.21080v1
+  version: v1
+fetched: '2026-12-15'
+llm_decision: summary_only

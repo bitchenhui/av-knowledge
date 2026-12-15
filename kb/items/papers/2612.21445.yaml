@@ -1,0 +1,78 @@
+id: paper:arxiv:2612.21445
+type: paper
+title: 'Beyond Coding Agents: Deploying LLM Agents for Production Operations at WhatsApp'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.21445v1
+  url: https://arxiv.org/abs/2612.21445
+  pdf_url: https://arxiv.org/pdf/2612.21445v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-14'
+  collected: '2026-12-15'
+entities:
+- ref: concept:LLM
+  role: subject
+- ref: concept:SelfImprovement
+  role: uses
+claims:
+- statement: WaOps 在 WhatsApp 生产环境自动调查基础设施告警，每月处理数千条，初次告警分析中位耗时约 5 分钟
+  confidence: reported
+  metrics:
+  - name: 初次告警分析中位耗时
+    value: ~5分钟
+    scope: 观察研究中 WaOps 对告警的首次分析
+  - name: 月处理告警量
+    value: 数千条
+    scope: WhatsApp 生产环境
+  evidence: abstract（初筛，未读全文）
+- statement: 对照独立构建的真值，WaOps 的精确根因命中率为 41%，含方向性正确诊断达 65%，误导率仅 4%，优于通用智能体
+  confidence: reported
+  metrics:
+  - name: 精确根因命中率
+    value: 41%
+    scope: 对照独立构建真值的告警诊断
+  - name: 含方向性正确诊断命中率
+    value: 65%
+    scope: 对照独立构建真值的告警诊断
+  - name: 误导率
+    value: 4%
+    scope: 对照独立构建真值的告警诊断
+  evidence: abstract（初筛，未读全文）
+- statement: 工程师在其打开的告警中有三分之一咨询 WaOps，被咨询告警的中位关闭时间比未咨询快 32%
+  confidence: reported
+  metrics:
+  - name: 工程师咨询占比
+    value: 1/3
+    scope: 工程师打开的告警中
+  - name: 告警关闭时间缩短
+    value: 32%
+    scope: 被 WaOps 咨询的告警，中位数
+  evidence: abstract（初筛，未读全文）
+- statement: 系统以版本控制的可移植技能维护运维知识，并配专用智能体身份、可审计执行环境与高风险变更人工审批；将重复故障和工程师反馈转化为经审核的改进，构成自我改进循环
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: WhatsApp 部署的 LLM 运维智能体 WaOps：自动排查生产告警、辅助工程师并从重复故障中自我改进。
+  abstract_zh: WhatsApp 在服务 30 多亿用户、超过 100 个分布式服务的规模上部署了 WaOps，用于自动调查基础设施告警并辅助工程师完成例行运维任务。系统将运维知识维护为版本控制的技能（skills），可跨智能体框架不改代码复用；通过专用智能体身份、可审计执行环境和高风险变更人工审批实现平台级安全防护；并将重复故障与工程师反馈转化为经审核的改进，形成自我改进循环。观察研究中，WaOps
+    初次告警分析中位耗时约 5 分钟，工程师在其打开的告警中有三分之一咨询该系统。对照独立构建的真值，它对 41% 的告警给出精确根因（含方向性正确诊断达 65%），误导率仅 4%，优于通用智能体；被咨询的告警中位关闭时间提前
+    32%。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 非音视频核心域，属生产运维 LLM 智能体部署与自我改进主题，按规则仅作初筛摘要
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-15'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 超越编码智能体：在 WhatsApp 生产运维中部署 LLM 智能体
+relations:
+- type: same_topic
+  ref: paper:arxiv:2604.08618
+  note: 同属生产运维场景中智能体技能的自我演化与积累（SkillForge 云技术支持）
+- type: same_topic
+  ref: paper:arxiv:2606.15363
+  note: 同属生产 AI 智能体的自我改进框架（APEX 原则提取式自进化）

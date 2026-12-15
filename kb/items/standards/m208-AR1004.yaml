@@ -1,0 +1,36 @@
+id: standard_proposal:jvet:m208-AR1004
+type: standard_proposal
+title: 'JVET-AR1004: Errata report items for VVC, VSEI, HEVC, AVC, and Video CICP'
+domain: standards_ecosystem
+research_lines: []
+source:
+  channel: jvet
+  external_id: 2026-10-Hangzhou@JVET-AR1004
+  url: https://jvet-experts.org/doc_end_user/current_document.php?id=17438
+time:
+  published: '2026-10-17'
+  collected: '2026-12-15'
+entities:
+- ref: codec:VVC
+  role: subject
+- ref: codec:HEVC
+  role: subject
+- ref: codec:AVC
+  role: subject
+claims:
+- statement: 该文档汇总了对 VVC、VSEI、HEVC、AVC 及 Video CICP 已发布标准文本的勘误条目，属标准文本维护的权威过程记录，勘误内容预期将纳入后续标准文本修订。
+  confidence: inferred
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 汇总 VVC、VSEI、HEVC、AVC 等已发布标准的文本勘误条目，供会议审阅采纳。
+  abstract_zh: 该文档由 Wang、Boyce、Bross、Sullivan 等各标准核心编辑联合提交，汇总针对 VVC、VSEI、HEVC、AVC 及 Video CICP 已发布文本的勘误条目，属于标准文本维护与更正的常规进程记录。此类勘误经会议确认后通常会体现在后续版本或新版标准文本中，对实现一致性具有权威参考意义。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 属已发布核心标准（VVC/HEVC/AVC 等）的勘误条目汇总，是权威的标准文本维护过程记录，而非新技术提案或重大节点，故摘要收录。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-15'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 'JVET-AR1004: 针对 VVC、VSEI、HEVC、AVC 及视频 CICP 的勘误报告条目'
