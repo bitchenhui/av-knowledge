@@ -1,0 +1,72 @@
+id: paper:arxiv:2612.24873
+type: paper
+title: Memory-Enabled AI Agents Achieve Continual Improvement in Biomedical Science
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.24873v1
+  url: https://arxiv.org/abs/2612.24873
+  pdf_url: https://arxiv.org/pdf/2612.24873v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-15'
+  collected: '2026-12-16'
+entities:
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: 基于Claude Opus 5.5的DiME代理在BioMysteryBench上达到85.6%，超过最佳排行榜成绩
+  confidence: reported
+  metrics:
+  - name: BioMysteryBench准确率
+    value: 85.6%
+    scope: DiME代理（底座Claude Opus 5.5），开放式真实数据生物信息学任务，对比排行榜最佳成绩
+  evidence: abstract（初筛，未读全文）
+- statement: 基于DeepSeek V4.1 Flash的DiME代理准确率从67.8%提升至76.7%
+  confidence: reported
+  metrics:
+  - name: BioMysteryBench准确率提升
+    value: 67.8%→76.7%
+    scope: DiME代理（底座DeepSeek V4.1 Flash），记忆进化前后对比
+  evidence: abstract（初筛，未读全文）
+- statement: 记忆带来的收益在六个额外基准上保持，且记忆可在不同代理之间迁移
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 在克罗恩病研究中，盲评专家更偏好DiME代理对已发表研究未见数据的解读，其提名的多数药物靶点在3000余名患者的独立队列中保持变化方向
+  confidence: reported
+  metrics:
+  - name: 独立验证队列规模
+    value: 3000+
+    scope: 药物靶点方向一致性验证所用患者队列
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: DiME代理通过持续蒸馏进化的外部记忆，无需重训练或答案标签即可从科学经验中自我改进。
+  abstract_zh: 论文提出DiME（蒸馏记忆进化）代理：语言模型固定，配备一个随经验持续演化并被蒸馏的外部记忆，可在无重训练、无正确答案标签的条件下从科学经验中积累能力。在BioMysteryBench的真实数据开放式生物信息学问题上，基于Claude
+    Opus 5.5的DiME代理达85.6%，超过排行榜最佳成绩；基于DeepSeek V4.1 Flash的版本从67.8%提升至76.7%。收益在另外六个基准上保持，且记忆可在代理间迁移。在克罗恩病案例中，从练习任务学到的原则改变了代理对已发表研究未见数据的分析，盲评专家更偏好其解读，其提名的多数药物靶点在3000余名患者的独立队列中保持变化方向。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 提出DiME记忆进化型自改进代理，属于自我改进AI域（LLM代理自改进），非音视频核心域，按基准仅收录初筛摘要；规则匹配到的codec:Opus系噪声（文中Opus指Claude Opus
+    5.5大模型而非Opus音频编解码器），已剔除。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-16'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 具备记忆能力的AI代理在生物医学科学中实现持续改进
+relations:
+- type: same_topic
+  ref: paper:arxiv:2210.11610
+  note: 同为LLM自我改进方向，DiME以外部记忆蒸馏实现经验积累
+- type: same_topic
+  ref: paper:arxiv:2510.04618
+  note: 同为不改权重、通过演化的外部可读记忆/上下文实现自改进的路线
+- type: same_topic
+  ref: paper:arxiv:2509.04439
+  note: 同为终身记忆驱动LLM代理推理复用与自改进
+- type: same_topic
+  ref: paper:arxiv:2611.41288
+  note: 同为生物医学领域可追溯自改进代理平台

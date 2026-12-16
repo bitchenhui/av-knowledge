@@ -1294,3 +1294,78 @@ paper:arxiv:2612.14173:
   statistic: 节省
   value: 45.7
 paper:arxiv:2612.21957: []
+paper:arxiv:2612.23313:
+- dataset: 五个公开VSR基准
+  anchor: MetaVSR vs 仅接收端DOVE-5B基线
+  metric: PSNR
+  unit: dB
+  setup: 匹配总传输预算（含压缩视频与元数据），MetaVSR使用2B骨干
+  basis: PSNR
+  statistic: 五基准平均
+  value: 1.03
+- dataset: 五个公开VSR基准
+  anchor: MetaVSR vs 仅接收端DOVE-5B基线
+  metric: SSIM
+  unit: ''
+  setup: 匹配总传输预算（含压缩视频与元数据），MetaVSR使用2B骨干
+  basis: SSIM
+  statistic: 五基准平均
+  value: 0.055
+paper:arxiv:2612.23093:
+- dataset: ''
+  anchor: PreSight vs 原VVC编码器
+  metric: 编码时间减少
+  unit: '%'
+  setup: VVC All-Intra 配置
+  basis: ''
+  statistic: ''
+  value: 41.0
+- dataset: ''
+  anchor: PreSight vs 原VVC编码器
+  metric: 编码时间减少
+  unit: '%'
+  setup: VVC Random-Access 配置
+  basis: ''
+  statistic: ''
+  value: 31.0
+- dataset: ''
+  anchor: PreSight vs 原VVC编码器
+  metric: BD-Rate
+  unit: '%'
+  setup: VVC Random-Access 配置
+  basis: ''
+  statistic: ''
+  value: 2.1
+paper:arxiv:2612.23097:
+- dataset: ''
+  anchor: LoResNet-fast vs ProgDownLite教师网络
+  metric: FLOPs
+  unit: GFLOPs
+  setup: LoResNet-fast模型
+  basis: ''
+  statistic: ''
+  value: 1.48
+- dataset: ''
+  anchor: LoResNet-fast vs ProgDownLite教师网络
+  metric: 处理速度
+  unit: fps
+  setup: 1080p视频，CPU
+  basis: ''
+  statistic: ''
+  value: 165.0
+- dataset: ''
+  anchor: LoResNet vs Lanczos基线
+  metric: BD-Rate (PSNR)
+  unit: '%'
+  setup: x264、x265与VVenC三个编码器
+  basis: PSNR
+  statistic: 跨编码器最佳结果
+  value: -8.77
+- dataset: ''
+  anchor: LoResNet vs Lanczos基线
+  metric: BD-Rate (VMAF)
+  unit: '%'
+  setup: x264、x265与VVenC三个编码器
+  basis: VMAF
+  statistic: 跨编码器最佳结果
+  value: -18.45

@@ -1,0 +1,87 @@
+id: paper:arxiv:2612.24105
+type: paper
+title: 'KernelRank: Benchmarking LLM Kernel Optimization for RSI Infrastructure across GPU, PPU, and NPU'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.24105v1
+  url: https://arxiv.org/abs/2612.24105
+  pdf_url: https://arxiv.org/pdf/2612.24105v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-15'
+  collected: '2026-12-16'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+- ref: concept:NPU
+  role: platform
+- ref: org:NVIDIA
+  role: platform
+claims:
+- statement: KernelRank在NVIDIA GPU、真武810E（PPU）与昇腾950PR（NPU）三平台评估8个LLM对20个内核任务（114测试用例）的RSI优化能力，昇腾上优化难度最大
+  confidence: reported
+  metrics:
+  - name: 评测规模
+    value: 20任务/114测试用例/8个LLM/3平台
+    scope: Hotspot-20基准，跨GPU、PPU、NPU
+  evidence: abstract（初筛，未读全文）
+- statement: 每条搜索轨迹独立复测最快有效实现并与设备本地PyTorch eager对比，计入统计的候选评估为80次
+  confidence: reported
+  metrics:
+  - name: 候选评估次数
+    value: '80'
+    scope: 每条搜索轨迹计入统计的次数
+  evidence: abstract（初筛，未读全文）
+- statement: Model N位居跨平台榜首
+  confidence: reported
+  metrics:
+  - name: 跨平台榜单得分
+    value: '57.83'
+    scope: 满分100，跨GPU/PPU/NPU
+  evidence: abstract（初筛，未读全文）
+- statement: Model A以约40%的估计API成本取得与Model N相近的整体加速
+  confidence: reported
+  metrics:
+  - name: API成本比
+    value: 约40%
+    scope: Model A相对Model N估计API成本，整体加速相近
+  evidence: abstract（初筛，未读全文）
+- statement: 三平台上语言模型算子的平均时延节省均高于图像与视频模型算子；各设备上最大收益集中在搜索早期（Ascend上Model A在1M与7M报告token/任务处领先，80次候选评估后Model
+    N领先）
+  confidence: reported
+  metrics:
+  - name: 报告token对比点
+    value: 1M与7M
+    scope: Ascend平台，每任务报告token
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出KernelRank基准，评估LLM经递归自我改进在GPU/PPU/NPU上优化内核的性能与成本。
+  abstract_zh: 论文提出KernelRank基准，用于评估LLM借助硬件反馈、通过递归自我改进（RSI）优化性能关键内核的能力，Hotspot-20覆盖语言、图像与视频负载的20个内核优化任务、114个测试用例。研究在NVIDIA
+    GPU、真武810E（PPU）与昇腾950PR（NPU）三种加速器上评估8个LLM，每条搜索轨迹计入80次候选评估，并对最快有效实现独立复测、与设备本地PyTorch eager对比。结果显示各平台优化难度差异显著，昇腾最具挑战；三平台上语言模型算子的平均时延节省均高于图像与视频模型算子，且最大收益集中在搜索早期。跨平台榜单上Model
+    N以57.83/100分居首，Model A以约40%的API成本取得相近整体加速，凸显需同时衡量性能收益与所需资源。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 面向RSI基础设施的LLM内核优化跨平台基准，属自我改进AI域而非音视频核心域，但负载含图像/视频算子加速评估，按规则仅给summary_only
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-16'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: KernelRank：面向RSI基础设施的跨GPU、PPU与NPU大模型内核优化基准
+relations:
+- type: same_topic
+  ref: paper:arxiv:2511.15915
+  note: 同属LLM自我改进内核/加速器优化方向，AccelOpt亦面向AI加速器内核优化的自改进智能体
+- type: same_topic
+  ref: paper:arxiv:2612.09625
+  note: AscendLLM同为昇腾内核生成与优化的LLM智能体工作，KernelRank亦在昇腾950PR上评测
+- type: same_topic
+  ref: paper:arxiv:2604.16625
+  note: AdaExplore面向高效内核生成的LLM搜索，与KernelRank的内核优化基准主题相关

@@ -1,0 +1,57 @@
+id: paper:arxiv:2612.23921
+type: paper
+title: 'RuleZero: Rule-First Self-Play for Visual Reasoning'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.23921v1
+  url: https://arxiv.org/abs/2612.23921
+  pdf_url: https://arxiv.org/pdf/2612.23921v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-15'
+  collected: '2026-12-16'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: RuleZero 通过规则优先的自我博弈框架，使 VLM 在零预采集视觉数据、零人工干预条件下提升推理能力，标签由代码验证保证正确性。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 框架从单一基础 VLM 初始化三个协同演化角色：Proposer 规划规则、Synthesizer 程序化渲染规则约束视觉任务并生成代码验证的黄金标签、Solver 多模态推理求解。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 基于模态镜像视图的视觉桥接奖励优先选择文本可解但视觉形式困难的实例，减少模型对模态特定捷径的依赖。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 实验显示 RuleZero 在空间智能、数学与代码任务上取得显著提升，且泛化超出其自生成的视觉推理任务范围。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 零预采集数据的规则优先自我博弈框架，让 VLM 经代码验证标签实现视觉推理自我改进
+  abstract_zh: RuleZero 是一种规则优先的自我改进框架，使视觉语言模型在无需预采集视觉数据和人工干预的情况下，通过经验证的标签提升推理能力。框架从单一基础 VLM 初始化三个协同演化角色：Proposer
+    规划任务规则，Synthesizer 程序化渲染规则约束的视觉任务（如网格变换）并生成代码验证的黄金标签，Solver 通过多模态推理解决挑战。基于规则优先表述的模态镜像视图（同一任务的信息等价文本与视觉编码），引入视觉桥接奖励，优先选择文本可解但视觉形式困难的实例，降低对模态特定捷径的依赖。三个角色采用
+    GRPO 训练，Proposer 与 Synthesizer 使用视觉桥接奖励、Solver 使用正确性奖励。实验表明 RuleZero 在绝对零数据条件下于空间智能、数学与代码任务取得显著提升，并能泛化到自生成视觉推理任务之外。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 面向 VLM 的零数据规则优先自我博弈自我改进（RSI）工作，属 self_improvement 域，按收录基准只给 summary_only
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-16'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: RuleZero：面向视觉推理的规则优先自我博弈
+relations:
+- type: same_topic
+  ref: paper:arxiv:2508.05004
+  note: 同为从零数据出发、经 proposer-求解协同演化的推理 LLM 自我改进（R-Zero），RuleZero 将该范式扩展至视觉模态
+- type: same_topic
+  ref: paper:arxiv:2604.18320
+  note: 同为 MLLM 借助可执行视觉变换与可验证标签进行自我演化（EVE），任务生成机制高度相近
+- type: same_topic
+  ref: paper:arxiv:2603.09206
+  note: 同为视觉语言模型零数据自我演化（MM-Zero），与 RuleZero 目标一致，均避免外部图像集与伪标签依赖

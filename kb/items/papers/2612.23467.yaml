@@ -1,0 +1,72 @@
+id: paper:arxiv:2612.23467
+type: paper
+title: 'FalseLead: Auditing Research Records for Reliable AI Self-Improvement'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.23467v1
+  url: https://arxiv.org/abs/2612.23467
+  pdf_url: https://arxiv.org/pdf/2612.23467v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-14'
+  collected: '2026-12-16'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: 在六个系统的主对比中，Claude Code里的Claude Opus 5.5单次运行平均发现38.9%的参考问题，为最高成绩
+  confidence: reported
+  metrics:
+  - name: 单次审计召回率
+    value: 38.9%
+    scope: Claude Opus 5.5（Claude Code）单次运行平均，六个系统主对比
+  evidence: abstract（初筛，未读全文）
+- statement: Claude Opus 5.5仍遗漏研究团队后来修正的近三分之二的错误，尽管早期记录含足够识别证据
+  confidence: reported
+  metrics:
+  - name: 漏检比例
+    value: 约2/3
+    scope: 相对研究团队事后修正的错误集合
+  evidence: abstract（初筛，未读全文）
+- statement: 合并同一任务多次运行可显著提升召回率
+  confidence: reported
+  metrics:
+  - name: 合并召回率
+    value: 53.7%
+    scope: 合并Opus每任务三次运行
+  - name: 合并召回率
+    value: 84.6%
+    scope: 合并六个系统全部18次运行
+  evidence: abstract（初筛，未读全文）
+- statement: FALSELEAD基于真实语言模型训练项目记录构建，含33个审计任务，要求代理给出当时可得的证据支持
+  confidence: reported
+  metrics:
+  - name: 任务数
+    value: '33'
+    scope: FALSELEAD基准任务总量
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出FALSELEAD基准，评测AI代理识别自身实验记录中误导性结论的能力，现有模型单次审计召回仅约38.9%。
+  abstract_zh: 递归自我改进（RSI）系统依赖历史实验记录决策后续方向，若记录含错误或无依据结论将误入歧途。作者基于一个真实语言模型训练项目的实验记录构建FALSELEAD基准，共33个任务，每个任务呈现项目特定时间点的记录快照，要求代理识别误导性论断并给出当时可得的证据。六个系统的主对比中，Claude
+    Code中的Claude Opus 5.5表现最好，单次运行平均仅发现38.9%的参考问题，遗漏近三分之二团队后来修正的错误。合并Opus三次运行召回率升至53.7%，合并六系统全部18次运行可达84.6%，表明互补发现可用于训练更彻底的审计器。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 提出审计RSI实验记录可靠性的基准FALSELEAD，属自我改进AI核心议题，非音视频编码核心域，按规则仅收录摘要级。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-16'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: FalseLead：审计研究记录以实现可靠的AI自我改进
+relations:
+- type: same_topic
+  ref: paper:arxiv:2612.22670
+  note: 同属RSI审计评测：RSI-Audit测量前沿代理审计RL环境，本文测量代理审计RSI实验记录
+- type: same_topic
+  ref: paper:arxiv:2610.27610
+  note: 同属RSI可靠性与审计议题：均关注递归自我改进论断的证据核查

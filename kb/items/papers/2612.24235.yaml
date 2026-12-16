@@ -1,0 +1,106 @@
+id: paper:arxiv:2612.24235
+type: paper
+title: 'ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.24235v1
+  url: https://arxiv.org/abs/2612.24235
+  pdf_url: https://arxiv.org/pdf/2612.24235v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-15'
+  collected: '2026-12-16'
+  updated: '2026-12-16'
+entities:
+- ref: concept:RSI
+  role: uses
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: 经三轮离线RSI后，ARISE将冻结π0.5策略在RoboTwin 2.0 Hard上的成功率提升至94.2%。
+  confidence: reported
+  metrics:
+  - name: 任务成功率
+    value: 94.2%
+    scope: π0.5（冻结）在RoboTwin 2.0 Hard，三轮RSI后，较基线+17.4 pp
+  evidence: abstract（初筛，未读全文）
+- statement: ARISE将InternW0-Δ在RoboDojo上的成功率提升至58.1%。
+  confidence: reported
+  metrics:
+  - name: 任务成功率
+    value: 58.1%
+    scope: InternW0-Δ在RoboDojo，较基线+34.1 pp
+  evidence: abstract（初筛，未读全文）
+- statement: 进化后的技能树零样本迁移到未见动作源，将LingBot-VLA2在RoboTwin上提升到96.0%。
+  confidence: reported
+  metrics:
+  - name: 任务成功率
+    value: 96.0%
+    scope: LingBot-VLA2在RoboTwin，零样本迁移设定
+  evidence: abstract（初筛，未读全文）
+- statement: 前沿VLM（GPT-6.2）在物理Franka FR3上由直接控制的3/10提升到彩排自身动作提案后的10/10。
+  confidence: reported
+  metrics:
+  - name: 成功率
+    value: 10/10
+    scope: GPT-6.2在物理Franka FR3上，彩排自身动作提案（原直接控制3/10）
+  evidence: abstract（初筛，未读全文）
+- statement: 进化得到的阶段结构化技能树比等效的平铺每任务提示词更紧凑。
+  confidence: reported
+  metrics:
+  - name: 提示词长度比
+    value: 42%
+    scope: 技能树字数相对等效平铺每任务提示词字数的比例
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: VLM在执行前审查机器人动作轨迹，并经离线递归自我改进自动进化跨任务共享的阶段结构化技能树，大幅提升冻结策略成功率。
+  abstract_zh: 提出ARISE，由VLM在执行前借助图像与按需3D点查询评估每个工具中心点（TCP）轨迹的预期物理后果，决定照原样执行或修订。为引导彩排，系统将自然语言指令组织为跨任务共享物理阶段模块的阶段结构化技能树，规定检查什么、如何修订动作、何时各阶段完成。技能树通过离线递归自我改进（RSI）从记录的回放中自动构建与进化：将失败归因到因果阶段、把重复修正固化为共享模块，并在保留前选择性验证修订。经三轮RSI，冻结π0.5在RoboTwin
+    2.0 Hard上提升至94.2%（+17.4 pp），InternW0-Δ在RoboDojo提升至58.1%（+34.1 pp），技能树字数仅为等效平铺每任务提示词的42%。进化后的技能树还可零样本迁移到未见动作源，将LingBot-VLA2在RoboTwin提升到96.0%，并使前沿VLM（GPT-6.2）在物理Franka
+    FR3上从直接控制的3/10升至彩排自身动作提案后的10/10。
+  deep_dive: docs/auto/2612.24235.md
+  research_brief:
+    method: 在冻结 VLA/WAM 与机器人控制之间插入 VLM 预演层：按阶段结构化技能树的 Check–Edit 规则与 Done 判据检查每个提议的 K 步世界系 TCP 轨迹（R^{K×16}），配合按需
+      3D 点查询决定原样执行或改写；技能树从 rollout 日志经离线 RSI（S1 失败归因→S2 任务修订→S3 树级合并→fresh 种子门控）迭代演化 [p.2][p.3]。
+    findings:
+    - 在 RoboTwin 2.0 Hard（50 任务、每方法 500 测试回合）上，冻结 π0.5 从 76.8% 提升到 94.2%（+17.4 pp），Min/ep 3.1→6.7，高于同策略同
+      VLM 的 Harness VLA 84.6% 与 Spotter 71.8%；LingBot-VLA2 + ARISE 达 96.0% [p.1][p.3][p.4]。
+    - 在 RoboDojo（42 任务、420 测试回合）上，冻结 InternW0-∆ WAM 从 24.0% 提升到 58.1%（+34.1 pp，Score 30.8→64.6），超过最强 agent
+      基线 RoboDawn 的 47.2% [p.1][p.3][p.4]。
+    - 技能树紧凑性：92 任务演化树 74,040 词 vs 等价扁平 per-task prompt 177,463 词（42%）；18 个共享阶段模块仅占存储词 4.6% 但提供每任务检索指导的
+      60.2%；S3 限制每轮树增长 1.0%，门控仅重评 46/92 任务 [p.1][p.4]。
+    - 机制消融（RoboTwin 2.0 Hard 10 任务×10 种子、每变体 100 回合、π0.5+T3+GPT-6.2 Astra，全量 90.0%）：去预演降至 75.0%（关节路程 22.9→36.5
+      rad，回合 8.94→13.37）；去 3D 定位 74.0%（回合 13.73）；去技能 80.0%；去 VLA 78.0% [p.4][p.5]。
+    - 零样本迁移：π0.5 演化的树原样迁移到 LingBot-VLA2 使 92.8%→96.0%（失败率降 44.4%）；迁移到 RoboDojo 42 个新任务仅新增 1 个类别模板和 2 个共享模块；实机
+      Franka FR3 上每任务 5 次试验 ARISE 两任务均 5/5，GPT-6.2 直控为 1/5 与 2/5（合计 3/10→10/10）[p.1][p.4][p.5]。
+    limitation: 结论基于 GPT-6.2 Astra（high reasoning effort）与固定的 5 个开发种子，且 VLM 推理在观测与执行间引入延迟：动态环境中场景变化会使已评估轨迹失效，方法当前仅适用于准静态操作，弱模型、环境漂移及动态操作场景未验证
+      [p.3][p.4][p.5]。
+    review_status: model_extracted
+    source_sha256: 0ef43e9469c7f204ed3f49dc8d70afe55459b0a0adae33f086fde628a8802ffb
+    source_locations:
+    - https://arxiv.org/pdf/2612.24235v1#page=1
+    - https://arxiv.org/pdf/2612.24235v1#page=2
+    - https://arxiv.org/pdf/2612.24235v1#page=3
+    - https://arxiv.org/pdf/2612.24235v1#page=4
+    - https://arxiv.org/pdf/2612.24235v1#page=5
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 机器人操作领域的递归自我改进（RSI）代表工作，属自改进域而非核心编码域，按规则仅初筛。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-16'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: ARISE：基于自进化阶段结构化技能树的机器人动作彩排
+relations:
+- type: same_topic
+  ref: paper:arxiv:2611.27689
+  note: 同将递归自我改进（RSI）应用于机器人操作领域
+- type: same_topic
+  ref: paper:arxiv:2609.02217
+  note: 同关注自改进智能体跨任务技能整合（技能树/共享技能模块）
+- type: same_topic
+  ref: paper:arxiv:2512.17102
+  note: 同为以技能库为核心的智能体自改进方法

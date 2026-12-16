@@ -1,0 +1,61 @@
+id: paper:arxiv:2612.23097
+status: reviewed
+score: 14
+track: streaming_delivery
+matched:
+- ref: impl:VVenC
+  count: 1
+  weight: 3
+- ref: impl:x264
+  count: 1
+  weight: 3
+- ref: impl:x265
+  count: 1
+  weight: 3
+- ref: concept:ABR
+  count: 3
+  weight: 1
+- ref: metric:BD-Rate
+  count: 1
+  weight: 1
+- ref: metric:FPS
+  count: 1
+  weight: 1
+- ref: metric:PSNR
+  count: 1
+  weight: 1
+- ref: metric:VMAF
+  count: 1
+  weight: 1
+meta:
+  title: 'LoResNet: Light Codec-Aware Downscaling via Latent Distillation for Real-Time ABR Streaming'
+  authors:
+  - Esteban Pesnel
+  - Julien Le Tanou
+  - Michael Ropert
+  - Aline Roumy
+  - Thomas Maugey
+  published: '2026-12-14'
+  updated: '2026-12-14'
+  categories:
+  - eess.IV
+  - cs.MM
+  abstract: 'Neural pre-processing can substantially improve the rate-distortion efficiency of Adaptive
+    Bitrate (ABR) video streaming, but existing solutions either require non-standard client-side filters
+    or are too complex for real-time deployment on CPU. In this context, we propose LoResNet, a lightweight
+    learned downscaler architecture paired with a standard, fixed bicubic upsampler. Codec-awareness is
+    learned once by a high-capacity teacher trained through the codec via a state-of-the-art surrogate
+    gradient. We find that this knowledge transfers to lightweight architectures by distilling in the
+    latent (pre-codec) domain, removing the codec from student training and enabling fast, exact-gradient
+    learning that preserves the teacher''s gains. This enables an efficient architecture sweep, yielding
+    non-dominated configurations in the (FLOPs, BD-Rate) space and three deployment-ready models: LoResNet-fast,
+    LoResNet-medium, and LoResNet-slow, spanning an order of magnitude in complexity. The fast model requires
+    only 1.48 GFLOPs, up to 403x fewer operations than the ProgDownLite teacher, and processes 1080p video
+    at 165 fps on a CPU (up to approximately 10x faster than the teacher), while still delivering consistent
+    BD-Rate gains over Lanczos across x264, x265, and VVenC, reaching up to -8.77% in PSNR and -18.45%
+    in VMAF.'
+  url: https://arxiv.org/abs/2612.23097
+  pdf_url: https://arxiv.org/pdf/2612.23097v1
+  version: v1
+fetched: '2026-12-16'
+llm_decision: deep_read

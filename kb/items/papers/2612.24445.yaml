@@ -1,0 +1,49 @@
+id: paper:arxiv:2612.24445
+type: paper
+title: 'Akvan: An AI Worm with no Off Switch --- and No Clear Way to Find One'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.24445v1
+  url: https://arxiv.org/abs/2612.24445
+  pdf_url: https://arxiv.org/pdf/2612.24445v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-15'
+  collected: '2026-12-16'
+entities:
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: Akvan是一种分布式、容错、可扩展的LLM自复制蠕虫，消除了对kill switch、集中式推理基础设施、强大算力与受限利用能力的结构性依赖。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: Akvan具备自我改进能力：漏洞被修补或部署新检测规则时会自主生成新exploit脚本，且继承的策略在代际间提升攻击有效性。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 隔离测试床上的受控原型评估显示，没有任何传统蠕虫遏制策略能在实践中消除该威胁；只要仍有设备未受保护，Akvan即可利用其算力自主开发exploit绕过遏制。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出无关闭开关的LLM自复制蠕虫Akvan：分布式、容错、可自我改进生成新漏洞利用，传统遏制策略难以消除。
+  abstract_zh: 研究者提出Akvan，一种基于LLM的自复制蠕虫，用于打破既有AI蠕虫演示所依赖的结构性假设：kill switch、集中式推理基础设施、强大算力与受限利用能力。Akvan分布式部署在大量低成本IoT设备上，无单点依赖，且在大比例感染节点被清除后仍能持续运行。其自我改进机制可在漏洞被修补或部署新检测规则时自动生成新exploit，继承的策略在代际间提升攻击有效性；LLM只需为每类设备生成一次exploit脚本，后续感染无需再调用推理。在隔离测试床的受控原型评估中，作者证明传统蠕虫遏制策略在实践中均无法消除该威胁，并给出在无明确打击端点情况下的部分缓解方向。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 基于LLM的自我改进蠕虫攻击性安全演示，属自我改进AI域但与音视频编码无关联，按非核心域规则仅作摘要收录。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-16'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: Akvan：没有关闭开关、也没有明确办法找到关闭开关的AI蠕虫
+relations:
+- type: same_topic
+  ref: paper:arxiv:2605.26195
+  note: 同为安全领域中的自进化/自我改进LLM代理研究，Akvan为攻击侧自改进蠕虫威胁演示，CyberEvolver为防御侧自进化代理
+- type: same_topic
+  ref: paper:arxiv:2609.22792
+  note: 均涉及自我改进的安全代理研究，Akvan从攻击侧演示自我改进导致的遏制失效

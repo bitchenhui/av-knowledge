@@ -1,0 +1,73 @@
+id: paper:arxiv:2612.23313
+type: paper
+title: Rate-Constrained Edge Metadata for Sender-Receiver Generative Video Super-Resolution
+domain: video_image_coding
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.23313v1
+  url: https://arxiv.org/abs/2612.23313
+  pdf_url: https://arxiv.org/pdf/2612.23313v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-14'
+  collected: '2026-12-16'
+entities:
+- ref: concept:SuperResolution
+  role: subject
+- ref: metric:PSNR
+  role: measured_by
+- ref: metric:SSIM
+  role: measured_by
+claims:
+- statement: 在匹配总传输预算（含压缩视频与元数据）下，MetaVSR以更小的2B骨干在五个公开VSR基准上相比仅接收端DOVE-5B基线平均提升PSNR与SSIM。
+  confidence: reported
+  metrics:
+  - name: PSNR
+    value: +1.03 dB
+    scope: 五个公开VSR基准平均，vs DOVE-5B接收端基线，总预算匹配
+  - name: SSIM
+    value: '+0.055'
+    scope: 五个公开VSR基准平均，vs DOVE-5B接收端基线，总预算匹配
+  evidence: abstract（初筛，未读全文）
+- statement: 在MetaSPS数据集的率失真评估中，相比无元数据生成基线，预算化发送端边缘元数据带来显著码率节约，退化越重收益越大。
+  confidence: reported
+  metrics:
+  - name: 码率节约
+    value: 约20%
+    scope: MetaSPS，轻噪声退化，vs 无元数据生成基线
+  - name: 码率节约
+    value: '>50%'
+    scope: MetaSPS，重噪声退化，vs 无元数据生成基线
+  evidence: abstract（初筛，未读全文）
+- statement: 通过原生3D VAE在DiT注意力块内做token级元数据融合，无需额外控制分支即可将边信息注入一步扩散视频超分模型。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: MetaVSR以码率约束的Canny边缘元数据作为发送端边信息，在生成式视频超分中实现码率高效重建，较无元数据基线平均提升PSNR 1.03 dB、SSIM 0.055。
+  abstract_zh: 论文提出MetaVSR，一个计入码率的收发端协同生成式视频超分框架，发送端传输紧凑的结构化边缘元数据作为受比特预算约束的辅助信息。方法基于一步视频扩散Transformer（DOVE/CogVideoX家族），通过原生3D
+    VAE联合编码低质量视频与元数据，在原有DiT注意力块内实现token级融合，无需额外控制分支。作者进一步提出码率感知的Canny边缘元数据选择策略，把元数据比特集中分配给结构上难以重建的区域，并在包含压缩视频与元数据的总传输预算匹配条件下评估。在五个公开VSR基准上，采用更小的2B骨干相比DOVE-5B仅接收端基线平均提升PSNR
+    1.03 dB、SSIM 0.055；在MetaSPS上，相比无元数据生成基线，轻噪声退化下节约约20%码率，重噪声退化下超过50%。
+assessment:
+  relevance: high
+  decision: deep_read
+  reason: 提出码率约束的收发端协同生成式视频超分框架，将发送端边信息比特分配纳入率失真评估，属核心编码域的重要系统级创新。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-16'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 面向收发端协同生成式视频超分的码率约束边缘元数据
+relations:
+- type: same_topic
+  ref: paper:arxiv:2104.02322
+  note: 同为内容自适应超分辅助视频压缩的收发端协同编码思路
+- type: same_topic
+  ref: paper:arxiv:2305.04844
+  note: 同为超分用于码率降低的编码-增强协同主题
+- type: same_topic
+  ref: paper:arxiv:2211.08428
+  note: 同为编解码器感知的扩散模型视频增强/码流改进
+- type: same_topic
+  ref: paper:arxiv:2609.37328
+  note: 同为面向编码标准的内容自适应神经超分（接收端增强）

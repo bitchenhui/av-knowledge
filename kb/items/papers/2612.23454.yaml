@@ -1,0 +1,49 @@
+id: paper:arxiv:2612.23454
+type: paper
+title: 'TV-GS: Triplane Video-based Dynamic 3D Gaussian Splatting Representation for 2D Video Coding'
+domain: immersive_media
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.23454v1
+  url: https://arxiv.org/abs/2612.23454
+  pdf_url: https://arxiv.org/pdf/2612.23454v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-14'
+  collected: '2026-12-16'
+entities:
+- ref: concept:3DGS
+  role: subject
+- ref: concept:VolumetricVideo
+  role: subject
+claims:
+- statement: TV-GS采用锚点位置、三平面与轻量MLP的神经高斯框架，表示神经高斯相对锚点的外观与位置，并与标准2D视频编解码器兼容。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 将动态场景的3DGS信息组织为随时间演化的三平面视频，可利用标准2D视频压缩高效利用时空冗余，为体积视频流媒体提供可部署方案。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出TV-GS：锚点+三平面+轻量MLP将动态3DGS组织为三平面视频，用标准2D视频编解码器压缩体积视频。
+  abstract_zh: 3DGS可对体积视频实现高质量自由视点渲染，但数百万独立高斯各自携带属性，其时空冗余难以高效利用，传输开销大。TV-GS提出基于锚点的神经高斯框架：以锚点位置、三平面与轻量MLP联合表示神经高斯相对锚点的外观与位置，并与2D视频编解码器兼容。针对动态场景，将3DGS信息组织为2D平面并形成随时间演化的三平面视频，捕获场景结构与运动。由此可借助标准2D视频压缩高效利用时空冗余，为体积视频流媒体提供实用可部署方案。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 以动态3DGS表示体积视频并映射为三平面视频以复用标准2D视频编解码器，属沉浸式媒体与编码交叉的高相关工作，按规则仅收录为摘要级。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-16'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: TV-GS：面向二维视频编码的三平面视频式动态3D高斯泼溅表示
+relations:
+- type: same_topic
+  ref: paper:arxiv:2409.13648
+  note: 同为将动态高斯组织为2D表示以便流式观看体积视频（V^3）
+- type: same_topic
+  ref: paper:arxiv:2501.12060
+  note: 同为基于2D高斯的视频表示与压缩（GSVC）
+- type: same_topic
+  ref: paper:arxiv:2608.30184
+  note: 同为锚点式时间高斯表示体积视频（ATGS）

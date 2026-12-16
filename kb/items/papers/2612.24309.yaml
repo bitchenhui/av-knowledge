@@ -1,0 +1,49 @@
+id: paper:arxiv:2612.24309
+type: paper
+title: Boosting Continual Blind Image Quality Assessment with Distribution-Guided Mixture-of-Experts Adapters
+domain: quality_assessment
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.24309v1
+  url: https://arxiv.org/abs/2612.24309
+  pdf_url: https://arxiv.org/pdf/2612.24309v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-15'
+  collected: '2026-12-16'
+entities:
+- ref: concept:IQA
+  role: subject
+- ref: concept:MoE
+  role: uses
+claims:
+- statement: MAC-IQA是基于预训练CLIP的持续盲IQA框架，通过在视觉/文本编码器中插入小波感知视觉专家适配器与文本专家适配器学习数据集特定质量表示，训练中逐步扩展专家池以缓解灾难性遗忘。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 推理阶段用多层马氏距离识别（MMI）估计测试图像的数据集身份概率，并由概率混合路由（PMR）组合专家完成质量预测，避免重复编码测试图像；配合专家剪枝平衡性能与模型容量。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 在多数据集持续学习设定下，MAC-IQA的性能持续优于现有持续盲IQA方法。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出MAC-IQA：基于CLIP的分布引导混合专家适配器框架，通过专家池扩展、马氏距离识别与概率混合路由实现持续盲IQA并抗遗忘。
+  abstract_zh: 针对持续盲图像质量评估中新增数据集导致的灾难性遗忘问题，提出视觉-语言框架MAC-IQA。该框架基于预训练CLIP，在视觉与文本编码器中分别嵌入轻量级小波感知视觉专家适配器和文本专家适配器，学习数据集特定的质量表示；训练时逐步扩展专家池以覆盖新数据集并保留已有知识。推理时引入多层马氏距离识别（MMI）依据数据集特征分布估计数据集身份概率，再由概率混合路由（PMR）组合专家完成质量预测而无需重复编码测试图像，最后以专家剪枝平衡性能与模型容量。大量实验表明其持续优于现有持续盲IQA方法。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 非核心域的图像质量评估工作（持续学习+MoE），与编码链路关联较弱，仅作初筛摘要收录。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-16'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 基于分布引导混合专家适配器的持续盲图像质量评估增强
+relations:
+- type: same_topic
+  ref: paper:arxiv:2602.09531
+  note: 同属盲IQA专家化方向：DR.Experts同样采用失真感知专家机制做盲图像质量评估
+- type: same_topic
+  ref: paper:arxiv:2611.25510
+  note: 同属盲IQA+专家特化路线：Life-IQA+采用分层专家特化增强盲IQA，与本文MoE适配器思路同向

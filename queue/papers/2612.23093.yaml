@@ -1,0 +1,46 @@
+id: paper:arxiv:2612.23093
+status: reviewed
+score: 6
+track: video_image_coding
+matched:
+- ref: codec:VVC
+  count: 2
+  weight: 3
+- ref: concept:ABR
+  count: 2
+  weight: 1
+- ref: concept:RDO
+  count: 2
+  weight: 1
+- ref: metric:BD-Rate
+  count: 1
+  weight: 1
+meta:
+  title: 'PreSight: Single-Pass Multimodal Pre-Encoding for Fast Multi-Rate Video Coding'
+  authors:
+  - Ekrem Çetinkaya
+  published: '2026-12-14'
+  updated: '2026-12-14'
+  categories:
+  - eess.IV
+  - cs.AI
+  - cs.MM
+  abstract: Modern block-based video codecs owe much of their compression efficiency to recursive partition
+    trees and specialized intra and inter coding tools, evaluated exhaustively through rate-distortion
+    optimization (RDO). Exhaustive search makes encoding expensive, especially in adaptive bitrate streaming
+    where each title is encoded into a multi-rate ladder. Most learning-based fast encoders embed predictors
+    inside the RDO loop, repeating inference for every quality level and typically targeting block partitioning
+    alone. We present PreSight, a codec-agnostic pre-encoding framework that moves joint partitioning
+    and coding-tool decisions outside the encoder. A compact vision-language model analyzes each frame
+    once to extract global scene context shared across the bitrate ladder, modulating a lightweight block-level
+    convolutional network via Feature-wise Linear Modulation (FiLM) to produce conservative, calibrated
+    search restrictions through a thin external interface. Because the interface operates on generic spatial
+    cells and binary tool flags, it applies across block-based hybrid codecs. Experimental results on
+    Versatile Video Coding (VVC) show that PreSight reduces encoding time by roughly 41\% at under 0.75\%
+    BD-rate overhead in All-Intra coding and by roughly 31\% at 2.1\% BD-rate overhead in Random-Access
+    coding.
+  url: https://arxiv.org/abs/2612.23093
+  pdf_url: https://arxiv.org/pdf/2612.23093v1
+  version: v1
+fetched: '2026-12-16'
+llm_decision: deep_read

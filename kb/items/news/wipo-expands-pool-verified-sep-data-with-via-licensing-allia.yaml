@@ -9,24 +9,24 @@ source:
   url: https://ipfray.com/wipo-expands-pool-verified-sep-data-with-via-licensing-alliance-partnership/
 time:
   published: '2026-06-25'
-  collected: '2026-12-02'
+  collected: '2026-12-16'
 entities:
 - ref: org:Via-LA
   role: subject
 claims:
-- statement: WIPO与Via Licensing Alliance建立合作，用于扩展经专利池验证的SEP数据
+- statement: WIPO通过与Via Licensing Alliance的合作扩充了经专利池核验的SEP数据
   confidence: inferred
   evidence: abstract（初筛，未读全文）
 summaries:
-  one_liner_zh: WIPO与Via LA达成合作，扩展其经专利池验证的标准必要专利数据资源。
-  abstract_zh: 据标题，WIPO宣布与Via Licensing Alliance建立合作伙伴关系，以扩展其经专利池验证的标准必要专利（SEP）数据。合作的具体范围与细节未在标题中披露。
+  one_liner_zh: WIPO通过与Via LA合作，扩充经专利池核验的标准必要专利数据。
+  abstract_zh: 据标题，WIPO与Via Licensing Alliance达成合作，扩充其经专利池核验的标准必要专利（SEP）数据。具体合作细节与数据范围以正文为准。
 assessment:
   relevance: high
   decision: summary_only
-  reason: 新闻涉及WIPO与专利池组织Via LA合作扩展标准必要专利（SEP）验证数据，直接关联专利池与许可生态。
+  reason: 新闻涉及WIPO与专利池组织Via LA在标准必要专利数据方面的合作，属于专利池与许可生态范畴。
   reviewer: glm-5.3-flash(llm_review)
 provenance:
-  created: '2026-12-02'
+  created: '2026-12-16'
   actor: pipeline-v0
   pipeline: llm_review
-title_zh: ip fray：WIPO通过与Via Licensing Alliance合作扩展经专利池验证的SEP数据
+title_zh: WIPO与Via Licensing Alliance合作扩充经专利池核验的SEP数据

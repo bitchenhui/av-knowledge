@@ -1,0 +1,57 @@
+id: paper:arxiv:2612.23954
+type: paper
+title: 'FoamRSI: Dual-level Harness Evolution for Agentic CFD Simulation in OpenFOAM'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.23954v1
+  url: https://arxiv.org/abs/2612.23954
+  pdf_url: https://arxiv.org/pdf/2612.23954v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-15'
+  collected: '2026-12-16'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: FoamRSI 在多个底层 LLM 上的 CFD 任务表现优于现有通用 harness（如 Claude Code、Codex）与专用 harness。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 在 CFD 场景中，领域知识与软件知识对任务成功提供互补性指导。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: CFD 执行轨迹中存在重复且易错的操作序列，可被归纳为技能并沉淀为可复用工具。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 双层递归进化机制通过迭代反思与巩固，可同时精炼技能与开发工具。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 通过递归自我改进将通用 LLM harness 适配至 OpenFOAM CFD 仿真，双层协同进化技能与工具。
+  abstract_zh: CFD 仿真工作流复杂、依赖领域专家知识，Claude Code、Codex 等通用 harness 因缺乏 CFD 导向知识难以直接迁移。论文提出通过递归自我改进（RSI）从实际执行中持续积累
+    CFD 知识来适配通用 harness，并给出两点观察：领域知识与软件知识对任务成功提供互补指导；执行轨迹中存在重复且易错的操作序列。FoamRSI 先通过分层技能归纳从参考案例中蒸馏领域与软件知识，再以双层递归进化机制经迭代反思与巩固，同步精炼技能并开发可复用工具。实验表明
+    FoamRSI 在多个底层 LLM 上均优于现有通用与专用 harness。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 纯递归自我改进/harness 进化工作（应用于 CFD 仿真），与音视频技术无直接关联，按规则仅给摘要级。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-16'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: FoamRSI：面向 OpenFOAM 智能体 CFD 仿真的双层 Harness 进化
+relations:
+- type: same_topic
+  ref: paper:arxiv:2611.14525
+  note: 同为 OpenFOAM 智能体方向，均以技能进化改进 CFD 仿真任务。
+- type: same_topic
+  ref: paper:arxiv:2609.37950
+  note: 同为基于 harness 进化的递归自我改进范式，仅应用领域不同（视频理解 vs CFD）。
+- type: same_topic
+  ref: paper:arxiv:2310.02304
+  note: RSI 代码生成方向的代表性早期工作，FoamRSI 属该路线的领域适配扩展。

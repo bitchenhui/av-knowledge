@@ -1,0 +1,68 @@
+id: paper:arxiv:2612.23758
+type: paper
+title: 'Beyond Local Reconstruction: Transition Reconstruction for Quantizing Diffusion Models'
+domain: processing_enhancement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.23758v1
+  url: https://arxiv.org/abs/2612.23758
+  pdf_url: https://arxiv.org/pdf/2612.23758v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-15'
+  collected: '2026-12-16'
+entities:
+- ref: concept:SuperResolution
+  role: subject
+- ref: metric:PSNR
+  role: measured_by
+- ref: metric:SSIM
+  role: measured_by
+- ref: metric:LPIPS
+  role: measured_by
+claims:
+- statement: 在六个U-Net/DiT骨干、自然图像与遥感超分辨率基准上，4-bit权重与激活量化下TRecQ-DM的PSNR、SSIM、LPIPS均优于全部对比基线。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 校准效率最高：校准时间比最快基线最多快3.75倍，且峰值内存最低。
+  confidence: reported
+  metrics:
+  - name: 校准时间加速
+    value: 3.75×
+    scope: 相对最快对比基线的上限（校准效率对比）
+  evidence: abstract（初筛，未读全文）
+- statement: 原生INT4部署下实现去噪器加速2.91–4.55倍、存储压缩6.19–6.48倍。
+  confidence: reported
+  metrics:
+  - name: 去噪器加速
+    value: 2.91-4.55×
+    scope: 原生INT4部署、六个骨干
+  - name: 存储压缩
+    value: 6.19-6.48×
+    scope: 原生INT4部署、六个骨干
+  evidence: abstract（初筛，未读全文）
+- statement: 方法可推广至Stable Diffusion v1.4文生图生成任务。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出TRecQ-DM，直接重构扩散模型反向转移过程做后训练量化，4-bit下在超分辨率任务上精度与效率兼优。
+  abstract_zh: 针对扩散模型后训练量化中逐层/逐块局部重构导致量化误差跨量化点传播放大的问题，提出TRecQ-DM框架：去噪转移重构（DTR）在相同当前状态、条件、时间步与采样增量下对齐全精度与量化后的下一状态，转移引导量化求解器（TQS）联合优化等效通道缩放、逐权重量化舍入、权重缩放与时间步条件激活网格。在六个U-Net与DiT骨干的自然图像及遥感超分辨率基准上，4-bit权重与激活量化下PSNR、SSIM、LPIPS全面领先基线；校准时间比最快基线最多快3.75倍且峰值内存最低；原生INT4部署实现2.91–4.55倍去噪器加速与6.19–6.48倍存储压缩，并推广至Stable
+    Diffusion v1.4文生图。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 扩散模型后训练量化并以超分辨率任务验证，属编码链路增强方向的高效化工作，非核心编码域，按规则初筛收录。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-16'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 超越局部重构：面向扩散模型量化的转移重构（TRecQ-DM）
+relations:
+- type: same_topic
+  ref: paper:arxiv:2406.06649
+  note: 同为面向超分辨率的低比特后训练量化（2DQuant）；本工作对象为扩散模型（U-Net/DiT），2DQuant面向SR网络
+- type: same_topic
+  ref: paper:arxiv:2605.22351
+  note: 同属量化超分辨率模型（低比特SR）研究方向

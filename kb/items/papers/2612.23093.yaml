@@ -1,0 +1,74 @@
+id: paper:arxiv:2612.23093
+type: paper
+title: 'PreSight: Single-Pass Multimodal Pre-Encoding for Fast Multi-Rate Video Coding'
+domain: video_image_coding
+research_lines:
+- traditional_codec_opt
+source:
+  channel: arxiv
+  external_id: 2612.23093v1
+  url: https://arxiv.org/abs/2612.23093
+  pdf_url: https://arxiv.org/pdf/2612.23093v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-14'
+  collected: '2026-12-16'
+entities:
+- ref: codec:VVC
+  role: subject
+- ref: concept:ABR
+  role: uses
+- ref: concept:RDO
+  role: uses
+- ref: metric:BD-Rate
+  role: measured_by
+claims:
+- statement: PreSight在VVC All-Intra编码中减少约41%编码时间，同时BD-rate开销低于0.75%。
+  confidence: reported
+  metrics:
+  - name: 编码时间减少
+    value: 41%
+    scope: VVC All-Intra 配置
+  - name: BD-Rate 开销
+    value: <0.75%
+    scope: VVC All-Intra 配置
+  evidence: abstract（初筛，未读全文）
+- statement: PreSight在VVC Random-Access编码中减少约31%编码时间，BD-rate开销为2.1%。
+  confidence: reported
+  metrics:
+  - name: 编码时间减少
+    value: 31%
+    scope: VVC Random-Access 配置
+  - name: BD-Rate 开销
+    value: 2.1%
+    scope: VVC Random-Access 配置
+  evidence: abstract（初筛，未读全文）
+- statement: PreSight为编解码器无关的预编码框架：紧凑VLM每帧单次推理提取场景上下文并在比特率梯子间共享，经FiLM调制轻量块级CNN输出保守校准的搜索限制；接口基于通用空间单元与二值工具标志，可跨块混合编码器复用。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 与将预测器嵌入RDO循环、逐质量级重复推理的已有学习型快速编码器不同，PreSight将联合划分与工具决策移到编码器外部，单次分析覆盖整个多速率梯子。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 用VLM单帧预编码生成跨比特率梯子共享的搜索限制，VVC上AI省约41%编码时间、BD-rate开销<0.75%。
+  abstract_zh: 论文提出PreSight，一种编解码器无关的预编码框架，将联合块划分与编码工具决策移出编码器RDO主循环，避免在比特率梯子各质量级上重复推理。其用紧凑视觉-语言模型对每帧单次分析提取全局场景上下文，在多速率梯子间共享，并通过FiLM调制轻量块级卷积网络，输出保守且经校准的搜索限制。外部接口基于通用空间单元与二值工具标志，可跨块混合编码器复用。在VVC上实验：All-Intra配置编码时间降低约41%、BD-rate开销低于0.75%；Random-Access配置降低约31%、BD-rate开销2.1%。
+assessment:
+  relevance: high
+  decision: deep_read
+  reason: 核心域快速编码加速工作：面向VVC多速率编码，将划分与工具决策移出RDO循环，结果指标明确，值得深读。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-16'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: PreSight：单次多模态预编码实现快速多速率视频编码
+relations:
+- type: same_topic
+  ref: paper:arxiv:2312.08330
+  note: 同为面向流媒体的多速率VVC快速编码工作（同一研究方向的延续/扩展：预编码式搜索限制 vs 快速多速率编码）
+- type: same_topic
+  ref: paper:arxiv:2312.10567
+  note: 同属基于轻量CNN的VVC编码加速（划分决策加速）
+- type: same_topic
+  ref: paper:arxiv:2605.21526
+  note: 同属VVC划分树搜索加速主题（survey与本文方法可对照）

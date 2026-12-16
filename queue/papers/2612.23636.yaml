@@ -1,0 +1,36 @@
+id: paper:arxiv:2612.23636
+status: skipped
+score: 0
+track: streaming_delivery
+matched: []
+meta:
+  title: 'PULSE: Memory Contention-Aware Resource Orchestration for Video Analytics on a Shared AI-RAN
+    GPU'
+  authors:
+  - Donghyeon Kim
+  - Dongho Ham
+  - Jeongho Kwak
+  published: '2026-12-15'
+  updated: '2026-12-15'
+  categories:
+  - cs.DC
+  - cs.NI
+  abstract: AI-RAN enables low-latency video analytics (VA) by co-locating physical-layer (L1) processing
+    and AI inference on a shared GPU. However, even with isolated GPU compute resources, AI inference
+    disrupts latency-critical L1 processing through memory bandwidth contention. More importantly, AI
+    configurations determine both the uplink workload and GPU interference experienced by L1 processing,
+    creating a fundamental coupling overlooked by existing MEC and AI-RAN GPU sharing platforms. We present
+    PULSE, a cross-layer resource orchestration system that jointly adapts radio resources, GPU partitioning,
+    and per-UE AI configurations to protect L1 deadlines while maximizing application-level accuracy satisfaction
+    under latency constraints. The key insight is to exploit the aggregate uplink transport block (TB)
+    size per slot as a common control interface between AI resource orchestration and MAC scheduling.
+    PULSE combines a QoS-aware joint resource planner that determines a memory contention-aware slot TB
+    bound every second with a MAC scheduler that enforces the actual slot TB at slot granularity. On a
+    real AI-RAN testbed with DGX Spark, O-RU and seven commercial smartphones, PULSE maintains an L1 deadline
+    miss ratio of 0.17% under both static and dynamic network conditions, reduces deadline misses by 96-99%
+    compared with adapted AI-RAN GPU sharing baselines, and improves accuracy requirement satisfaction
+    by up to 32 percentage points over VA methods designed for MEC running on the same shared GPU.
+  url: https://arxiv.org/abs/2612.23636
+  pdf_url: https://arxiv.org/pdf/2612.23636v1
+  version: v1
+fetched: '2026-12-16'

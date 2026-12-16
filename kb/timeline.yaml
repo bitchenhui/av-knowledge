@@ -1,10 +1,34 @@
-generated: '2026-12-15'
-count: 1152
+generated: '2026-12-16'
+count: 1161
 by_kind:
-  research: 650
+  research: 659
   release: 55
   standard: 447
 facts:
+- date: '2026-12-15'
+  entity: concept:SelfImprovement
+  kind: research
+  fact: VLM在执行前审查机器人动作轨迹，并经离线递归自我改进自动进化跨任务共享的阶段结构化技能树，大幅提升冻结策略成功率。
+  evidence: paper:arxiv:2612.24235
+  url: https://arxiv.org/abs/2612.24235
+- date: '2026-12-15'
+  entity: concept:SelfImprovement
+  kind: research
+  fact: DiME代理通过持续蒸馏进化的外部记忆，无需重训练或答案标签即可从科学经验中自我改进。
+  evidence: paper:arxiv:2612.24873
+  url: https://arxiv.org/abs/2612.24873
+- date: '2026-12-15'
+  entity: concept:RSI
+  kind: research
+  fact: 零预采集数据的规则优先自我博弈框架，让 VLM 经代码验证标签实现视觉推理自我改进
+  evidence: paper:arxiv:2612.23921
+  url: https://arxiv.org/abs/2612.23921
+- date: '2026-12-14'
+  entity: concept:SuperResolution
+  kind: research
+  fact: MetaVSR以码率约束的Canny边缘元数据作为发送端边信息，在生成式视频超分中实现码率高效重建，较无元数据基线平均提升PSNR 1.03 dB、SSIM 0.055。
+  evidence: paper:arxiv:2612.23313
+  url: https://arxiv.org/abs/2612.23313
 - date: '2026-12-14'
   entity: concept:RSI
   kind: research
@@ -18,6 +42,12 @@ facts:
   evidence: paper:arxiv:2612.22670
   url: https://arxiv.org/abs/2612.22670
 - date: '2026-12-14'
+  entity: concept:RSI
+  kind: research
+  fact: 提出FALSELEAD基准，评测AI代理识别自身实验记录中误导性结论的能力，现有模型单次审计召回仅约38.9%。
+  evidence: paper:arxiv:2612.23467
+  url: https://arxiv.org/abs/2612.23467
+- date: '2026-12-14'
   entity: concept:LLM
   kind: research
   fact: 让训练任务难度随策略在线自适应改写，维持RL学习信号，大幅提升LLM智能体长程任务表现
@@ -29,6 +59,24 @@ facts:
   fact: 证明伪逆下采样MSE最优，编码器入环训练使下采样滤波器内容自适应，最多节省5.2% PSNR码率。
   evidence: paper:arxiv:2612.21957
   url: https://arxiv.org/abs/2612.21957
+- date: '2026-12-14'
+  entity: concept:ABR
+  kind: research
+  fact: 潜空间蒸馏将编码感知能力迁移至轻量下采样器，CPU实时165fps处理1080p，BD-Rate最高-18.45% VMAF。
+  evidence: paper:arxiv:2612.23097
+  url: https://arxiv.org/abs/2612.23097
+- date: '2026-12-14'
+  entity: concept:3DGS
+  kind: research
+  fact: 提出TV-GS：锚点+三平面+轻量MLP将动态3DGS组织为三平面视频，用标准2D视频编解码器压缩体积视频。
+  evidence: paper:arxiv:2612.23454
+  url: https://arxiv.org/abs/2612.23454
+- date: '2026-12-14'
+  entity: codec:VVC
+  kind: research
+  fact: 用VLM单帧预编码生成跨比特率梯子共享的搜索限制，VVC上AI省约41%编码时间、BD-rate开销<0.75%。
+  evidence: paper:arxiv:2612.23093
+  url: https://arxiv.org/abs/2612.23093
 - date: '2026-12-13'
   entity: concept:SelfImprovement
   kind: research
@@ -1529,6 +1577,12 @@ facts:
   fact: 以Lean证明助手为根基构建Causalean库与自我改进代理流程，实现因果推断理论研究的自动化生成与机器验证。
   evidence: paper:arxiv:2607.22511
   url: https://arxiv.org/abs/2607.22511
+- date: '2026-07-22'
+  entity: org:Via-LA
+  kind: research
+  fact: 美国专利商标局局长Squires将于10月在Via LA旗舰Bridge Summit上发表主旨演讲
+  evidence: industry_news:viala:uspto-director-squires-to-deliver-keynote-speech-at-via-lice
+  url: https://ipfray.com/uspto-director-squires-to-deliver-keynote-speech-at-via-licensing-alliances-marquee-bridge-summit-this-october/
 - date: '2026-07-21'
   entity: concept:SelfImprovement
   kind: research
@@ -1755,7 +1809,7 @@ facts:
 - date: '2026-06-25'
   entity: org:Via-LA
   kind: research
-  fact: WIPO与Via LA达成合作，扩展其经专利池验证的标准必要专利数据资源。
+  fact: WIPO通过与Via LA合作，扩充经专利池核验的标准必要专利数据。
   evidence: industry_news:viala:wipo-expands-pool-verified-sep-data-with-via-licensing-allia
   url: https://ipfray.com/wipo-expands-pool-verified-sep-data-with-via-licensing-alliance-partnership/
 - date: '2026-06-23'

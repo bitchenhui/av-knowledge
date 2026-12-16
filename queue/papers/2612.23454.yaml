@@ -1,0 +1,40 @@
+id: paper:arxiv:2612.23454
+status: reviewed
+score: 2
+track: immersive_media
+matched:
+- ref: concept:3DGS
+  count: 4
+  weight: 1
+- ref: concept:VolumetricVideo
+  count: 2
+  weight: 1
+meta:
+  title: 'TV-GS: Triplane Video-based Dynamic 3D Gaussian Splatting Representation for 2D Video Coding'
+  authors:
+  - Birendra Kathariya
+  - Dae Yeol Lee
+  - Tsung-Wei Huang
+  - Fangjun Pu
+  - Guan-Ming Su
+  - Peng Yin
+  - Sean McCarthy
+  published: '2026-12-14'
+  updated: '2026-12-14'
+  categories:
+  - cs.CV
+  abstract: 3D Gaussian Splatting (3DGS) enables high-quality free-viewpoint rendering of volumetric video
+    but transmitting 3DGS information efficiently is challenging. It is difficult to exploit spatial and
+    temporal redundancies in the millions of independent Gaussians, each with separate attributes, that
+    represent dynamic scenes. To address this, we propose Triplane Video-based 3DGS (TV-GS). TV-GS is
+    an anchor-based neural Gaussian framework compatible with 2D video codecs. TV-GS uses anchor positions,
+    triplanes, and lightweight Multi-Layer Perceptrons (MLPs) to represent the appearances and locations
+    of neural Gaussians relative to their anchors. For dynamic scenes, 3DGS information is organized into
+    2D planes to form triplane videos that capture the scene's structure and motion over time. TV-GS enables
+    spatial and temporal redundancies to be efficiently leveraged using standard 2D video compression,
+    making it a practical and deployable solution for volumetric video streaming.
+  url: https://arxiv.org/abs/2612.23454
+  pdf_url: https://arxiv.org/pdf/2612.23454v1
+  version: v1
+fetched: '2026-12-16'
+llm_decision: summary_only

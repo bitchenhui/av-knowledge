@@ -1,0 +1,85 @@
+id: paper:arxiv:2612.23097
+type: paper
+title: 'LoResNet: Light Codec-Aware Downscaling via Latent Distillation for Real-Time ABR Streaming'
+domain: video_image_coding
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.23097v1
+  url: https://arxiv.org/abs/2612.23097
+  pdf_url: https://arxiv.org/pdf/2612.23097v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-14'
+  collected: '2026-12-16'
+entities:
+- ref: concept:ABR
+  role: subject
+- ref: impl:x264
+  role: evaluated_on
+- ref: impl:x265
+  role: evaluated_on
+- ref: impl:VVenC
+  role: evaluated_on
+- ref: metric:BD-Rate
+  role: measured_by
+- ref: metric:PSNR
+  role: measured_by
+- ref: metric:VMAF
+  role: measured_by
+- ref: metric:FPS
+  role: measured_by
+claims:
+- statement: LoResNet-fast仅需1.48 GFLOPs，运算量较ProgDownLite教师网络最多减少403倍，并在CPU上以165fps实时处理1080p视频（约比教师快10倍）。
+  confidence: reported
+  metrics:
+  - name: FLOPs
+    value: 1.48 GFLOPs
+    scope: LoResNet-fast模型
+  - name: 运算量缩减
+    value: 403×
+    scope: 相对ProgDownLite教师网络（上限口径）
+  - name: 处理速度
+    value: 165 fps
+    scope: 1080p@CPU，约为教师网络10倍
+  evidence: abstract（初筛，未读全文）
+- statement: 相对Lanczos基线，LoResNet在x264、x265与VVenC三个编码器上均取得一致的BD-Rate增益。
+  confidence: reported
+  metrics:
+  - name: BD-Rate (PSNR)
+    value: -8.77%
+    scope: 相对Lanczos，跨x264/x265/VVenC最佳结果
+  - name: BD-Rate (VMAF)
+    value: -18.45%
+    scope: 相对Lanczos，跨x264/x265/VVenC最佳结果
+  evidence: abstract（初筛，未读全文）
+- statement: 在潜空间（编码前）进行蒸馏可把编码器从学生训练中移除，实现精确梯度的快速学习并保留教师模型的编码感知增益。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 潜空间蒸馏将编码感知能力迁移至轻量下采样器，CPU实时165fps处理1080p，BD-Rate最高-18.45% VMAF。
+  abstract_zh: 提出轻量学习型下采样器LoResNet，配合标准固定双三次上采样器，用于提升ABR流媒体的率失真效率。编码器感知能力由高容量教师网络经代理梯度穿越编码器一次性习得，再通过在潜空间（编码前）蒸馏将知识迁移到轻量学生网络，从而把编码器从学生训练中移除，实现快速精确梯度学习并保留教师增益。据此完成高效架构搜索，得到三个可部署模型LoResNet-fast/medium/slow，复杂度跨一个数量级。fast模型仅需1.48
+    GFLOPs（较教师ProgDownLite最多少403倍运算量），CPU上以165fps处理1080p，相对Lanczos在x264、x265与VVenC上均一致取得BD-Rate增益，PSNR最高-8.77%、VMAF最高-18.45%。
+assessment:
+  relevance: high
+  decision: deep_read
+  reason: 面向视频编码核心链路：轻量编码感知下采样经潜空间蒸馏实现CPU实时部署，跨x264/x265/VVenC一致BD-Rate增益，工程与学术价值兼备。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-16'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: LoResNet：面向实时ABR流媒体的轻量编码感知下采样——基于潜空间蒸馏
+relations:
+- type: same_topic
+  ref: paper:arxiv:2104.02322
+  note: 同属内容自适应下/上采样提升视频压缩效率的编码链路预处理方向
+- type: same_topic
+  ref: paper:arxiv:2201.08197
+  note: 同属ABR流媒体中基于学习的客户端视频处理（增强/超分）议题
+- type: same_topic
+  ref: paper:arxiv:2305.04844
+  note: 同属超分辨率用于视频编码码率降低的编码器组合评估基准
+- type: same_topic
+  ref: paper:arxiv:2612.21957
+  note: 同为编码器感知下采样（codec-aware downscaling）主题分析
