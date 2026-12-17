@@ -1,0 +1,69 @@
+id: paper:arxiv:2612.25423
+type: paper
+title: Can We Rely On Visual Quality Models When Assessing Video Super-Resolution Methods? Two Subjective
+  Datasets and a Cross-Dataset Benchmark
+domain: quality_assessment
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.25423v1
+  url: https://arxiv.org/abs/2612.25423
+  pdf_url: https://arxiv.org/pdf/2612.25423v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-15'
+  collected: '2026-12-17'
+entities:
+- ref: concept:SuperResolution
+  role: subject
+- ref: concept:IQA
+  role: subject
+- ref: codec:AV1
+  role: uses
+- ref: impl:DCVC-RT
+  role: uses
+claims:
+- statement: 现有全参考与无参考质量模型均不足以用于比较超分方法：在含两个新数据集的跨数据集基准中，序列内比较的平均Spearman相关最高仅0.79。
+  confidence: reported
+  metrics:
+  - name: 序列内平均Spearman相关（最高）
+    value: '0.79'
+    scope: 35个全/无参考模型在6个数据集（含AVT-VSR-1、AVT-VSR-2）上序列内比较的平均最高值
+  evidence: abstract（初筛，未读全文）
+- statement: 质量模型对不同上采样器存在一致性偏差，导致即使表现较好的模型也不可靠。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 发布两个主观数据集AVT-VSR-1（6种上采样方法，360p/720p→4K/UHD-1，AV1与DCVC-RT压缩及未压缩源）与AVT-VSR-2（10种方法，270p→1080p，AV1压缩源），连同用户评分与模型分数开放。
+  confidence: reported
+  metrics:
+  - name: 基准测试质量模型数量
+    value: '35'
+    scope: 视频与图像质量模型跨数据集评测
+  - name: AVT-VSR-2上采样方法数
+    value: '10'
+    scope: Lanczos、Real-ESRGAN、SwinIR、RealBasicVSR、DOVE、SeedVR2、FlashVSR、SparkVSR等（270p→1080p，AV1源）
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 发布AVT-VSR-1/2两个超分主观质量数据集，基准35个质量模型，发现无一足以可靠比较超分方法。
+  abstract_zh: 该文研究现有视频质量模型能否用于评估深度学习尤其是扩散类视频超分辨率（VSR）方法，并与主观测试结果对比。作者引入两个主观数据集：AVT-VSR-1将AV1或DCVC-RT压缩及未压缩的360p/720p视频经Lanczos、Rhea、SCST、DOVE、SeedVR2、Starlight
+    Mini六种方法上采样到4K/UHD-1；AVT-VSR-2将AV1压缩的270p视频经传统（Lanczos）、深度学习（Real-ESRGAN、SwinIR、RealBasicVSR）与扩散类（DOVE、SeedVR2、FlashVSR、SparkVSR）多种方法上采样到1080p。结合另外四个数据集，用35个视频和图像质量模型做跨数据集基准测试。结果显示没有任何全参考或无参考模型表现足以用于比较超分方法，序列内比较的平均Spearman相关最高仅0.79，且模型对不同上采样器存在一致偏差，即使表现较好的模型也不可靠。参考/受损/上采样视频、用户评分与模型分数作为开放数据发布。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 质量评估域工作：构建两个VSR主观数据集并基准测试35个质量模型，发现现有模型不足以可靠比较超分方法，非核心编码域故仅摘要收录。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-17'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 评估视频超分方法时我们能依赖视觉质量模型吗？两个主观数据集与跨数据集基准测试
+relations:
+- type: same_topic
+  ref: paper:arxiv:2605.25940
+  note: 同样评估视频质量模型对扩散类视频超分输出的准确性
+- type: same_topic
+  ref: paper:arxiv:2605.14847
+  note: 同属超分伪影主观评估数据集与协议构建
+- type: same_topic
+  ref: paper:arxiv:2603.16864
+  note: SparkVSR为本文AVT-VSR-2中被评测的超分方法之一

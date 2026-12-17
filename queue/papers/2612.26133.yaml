@@ -1,0 +1,39 @@
+id: paper:arxiv:2612.26133
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+meta:
+  title: 'SCOUT: Segment Curation for Optimal Understanding of Long-Form Videos'
+  authors:
+  - Anay Majee
+  - Gauri Jagatap
+  - Deepak Chandran
+  - Rishabh Iyer
+  - Andrea Fanelli
+  published: '2026-12-16'
+  updated: '2026-12-16'
+  categories:
+  - cs.CV
+  abstract: Identifying query-relevant video frames that cover all key concepts has been a key challenge
+    in long-form video understanding. Particularly for Video Question Answering (VQA), uniform or keyframe
+    sampling techniques have been adopted, which have been shown to capture redundant or irrelevant information
+    under the limited context window of Video LLMs. We propose **SCOUT** (**S**egment **C**uration for
+    **O**ptimal **U**nders**T**anding), a novel combinatorial (set-based) framework that models the identification
+    of diverse and query-relevant video information as a *targeted subset selection* problem. SCOUT employs
+    a two-stage hierarchical approach in VQA - at first, SCOUT performs segment-level inspection of video
+    frames locally to select query-relevant frames. Next, it pools these keyframes across different segments
+    and does a global video-level frame selection, which preserves diversity. SCOUT thus balances both
+    query-relevance and diversity, while capturing both local temporal context and longer global context.
+    Practically SCOUT is used as a plug-and-play architecture over existing VLLMs under a fixed frame
+    budget showing consistent performance gains of up to 9%, 1.56% and 20% on LongVB, VideoMME and LVBench
+    datasets over vanilla Video LLMs (with uniformly sampled frames) while enabling processing of video
+    frames at 4x higher frame rates over prior methods. This allows us to capture more fine-grained context,
+    while boosting downstream performance on long-form VQA tasks.
+  url: https://arxiv.org/abs/2612.26133
+  pdf_url: https://arxiv.org/pdf/2612.26133v1
+  version: v1
+fetched: '2026-12-17'

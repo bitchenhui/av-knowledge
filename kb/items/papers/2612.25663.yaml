@@ -1,0 +1,60 @@
+id: paper:arxiv:2612.25663
+type: paper
+title: 'NavRSI: Navigating Multi-Objective Recursive Self-Improvement of Agent Harnesses'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.25663v1
+  url: https://arxiv.org/abs/2612.25663
+  pdf_url: https://arxiv.org/pdf/2612.25663v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-16'
+  collected: '2026-12-17'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: 在四个智能体基准、五个骨干模型且匹配优化token预算的条件下，NavRSI的最佳框架整体得分优于代表性基线。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: NavRSI在帕累托前沿超体积指标上优于代表性基线，说明其搜索能更全面覆盖多目标权衡区域。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: NavRSI具备跨基准泛化能力，并对替代提议者和不同智能体框架保持鲁棒。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: NavSkill作为轻量级演化技能库，可从历史成功与失败中蒸馏分目标经验，在指导针对性hook修改的同时保留既有收益。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出闭环多目标Agent RSI框架NavRSI，以演化帕累托前沿引导搜索并配合NavSkill技能库蒸馏经验，提升总得分与前沿超体积。
+  abstract_zh: 论文研究LLM智能体递归自我改进中的框架优化问题，指出实践中必须在任务效用、安全性、token消耗和工具调用成本等相互冲突的目标之间权衡。提出NavRSI闭环框架，利用不断演化的帕累托前沿动态引导搜索：改进表现欠佳的目标，同时探索尚未覆盖的权衡区域。进一步引入NavSkill轻量级演化技能库，从过往成功与失败中蒸馏分目标经验，指导针对性的hook修改并保留既有收益。在四个智能体基准与五个骨干模型上、在匹配优化token预算的条件下，最佳框架整体得分与帕累托前沿超体积均优于代表性基线，并表现出跨基准泛化性和对替代提议者及智能体框架的鲁棒性。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 核心研究LLM智能体框架的多目标递归自我改进（RSI），属自我改进AI主议题，非音视频编码核心域，按收录规则仅给summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-17'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: NavRSI：智能体框架多目标递归自我改进的导航方法
+relations:
+- type: same_topic
+  ref: paper:arxiv:2610.25770
+  note: 同属Agent Harness递归自我改进且均采用帕累托优化处理性能-成本多目标权衡
+- type: same_topic
+  ref: paper:arxiv:2609.24972
+  note: 同为智能体框架的递归自我改进（RSI）研究，关注优化方向与收益保持
+- type: same_topic
+  ref: paper:arxiv:2610.28201
+  note: 同为Agent Harness层面的RSI框架改进工作
+- type: same_topic
+  ref: paper:arxiv:2310.02304
+  note: 同为递归自我改进代码生成的代表性早期工作，与本研究的基线谱系相关

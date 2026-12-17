@@ -1,0 +1,22 @@
+id: industry_news:viala:via-licensing-alliance-launches-mpeg-audio-program-offering-
+kind: news
+status: reviewed
+score: 5
+matched:
+- ref: codec:MPEG-H-Audio
+  count: 1
+  weight: 3
+- ref: org:MPEG
+  count: 1
+  weight: 1
+- ref: org:Via-LA
+  count: 1
+  weight: 1
+meta:
+  title: 'ip fray: Via Licensing Alliance launches MPEG Audio program, offering combined AAC and MPEG-H
+    3D Audio SEPs under single agreement'
+  published: '2026-12-16'
+  url: https://ipfray.com/via-licensing-alliance-launches-mpeg-audio-program-offering-combined-aac-and-mpeg-h-3d-audio-pool-license/
+  outlet: Via LA News
+fetched: '2026-12-17'
+llm_decision: summary_only

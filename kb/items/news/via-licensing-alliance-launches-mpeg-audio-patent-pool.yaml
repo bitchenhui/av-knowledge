@@ -1,0 +1,32 @@
+id: industry_news:viala:via-licensing-alliance-launches-mpeg-audio-patent-pool
+type: industry_news
+title: Via Licensing Alliance Launches MPEG Audio Patent Pool
+domain: standards_ecosystem
+research_lines: []
+source:
+  channel: viala
+  external_id: via-licensing-alliance-launches-mpeg-audio-patent-pool
+  url: https://www.via-la.com/via-licensing-alliance-launches-mpeg-audio-patent-pool/
+time:
+  published: '2026-12-16'
+  collected: '2026-12-17'
+entities:
+- ref: org:Via-LA
+  role: subject
+claims:
+- statement: Via Licensing Alliance 已推出 MPEG 音频专利池
+  confidence: inferred
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: Via LA 宣布设立 MPEG 音频专利池，用于集中许可相关音频编解码专利。
+  abstract_zh: 据标题，Via Licensing Alliance 推出 MPEG 音频专利池。具体许可费率、专利范围等细节在标题中未体现，不宜推断。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: Via LA 发布 MPEG 音频专利池新闻，直接涉及专利池与许可生态。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-17'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: Via Licensing Alliance 推出 MPEG 音频专利池

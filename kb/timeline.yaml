@@ -1,10 +1,40 @@
-generated: '2026-12-16'
-count: 1161
+generated: '2026-12-17'
+count: 1166
 by_kind:
-  research: 659
+  research: 664
   release: 55
   standard: 447
 facts:
+- date: '2026-12-16'
+  entity: org:Via-LA
+  kind: research
+  fact: Via LA 宣布设立 MPEG 音频专利池，用于集中许可相关音频编解码专利。
+  evidence: industry_news:viala:via-licensing-alliance-launches-mpeg-audio-patent-pool
+  url: https://www.via-la.com/via-licensing-alliance-launches-mpeg-audio-patent-pool/
+- date: '2026-12-16'
+  entity: org:Via-LA
+  kind: research
+  fact: Via LA推出MPEG Audio专利池，单协议打包AAC与MPEG-H 3D Audio标准必要专利许可。
+  evidence: industry_news:viala:via-licensing-alliance-launches-mpeg-audio-program-offering-
+  url: https://ipfray.com/via-licensing-alliance-launches-mpeg-audio-program-offering-combined-aac-and-mpeg-h-3d-audio-pool-license/
+- date: '2026-12-16'
+  entity: org:MPEG
+  kind: research
+  fact: IAM报道Hélène Jay促成14家专利权人加入Via新设立的MPEG Audio专利池。
+  evidence: industry_news:viala:how-helene-jay-brought-14-patent-owners-vias-new-mpeg-audio-
+  url: https://www.iam-media.com/article/how-helene-jay-brought-14-patent-owners-vias-new-mpeg-audio-pool
+- date: '2026-12-16'
+  entity: concept:RSI
+  kind: research
+  fact: 提出闭环多目标Agent RSI框架NavRSI，以演化帕累托前沿引导搜索并配合NavSkill技能库蒸馏经验，提升总得分与前沿超体积。
+  evidence: paper:arxiv:2612.25663
+  url: https://arxiv.org/abs/2612.25663
+- date: '2026-12-15'
+  entity: concept:SuperResolution
+  kind: research
+  fact: 发布AVT-VSR-1/2两个超分主观质量数据集，基准35个质量模型，发现无一足以可靠比较超分方法。
+  evidence: paper:arxiv:2612.25423
+  url: https://arxiv.org/abs/2612.25423
 - date: '2026-12-15'
   entity: concept:SelfImprovement
   kind: research

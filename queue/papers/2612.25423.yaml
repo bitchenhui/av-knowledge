@@ -1,0 +1,52 @@
+id: paper:arxiv:2612.25423
+status: reviewed
+score: 8
+track: processing_enhancement
+matched:
+- ref: codec:AV1
+  count: 1
+  weight: 3
+- ref: impl:DCVC-RT
+  count: 1
+  weight: 3
+- ref: concept:IQA
+  count: 1
+  weight: 1
+- ref: concept:SuperResolution
+  count: 1
+  weight: 1
+meta:
+  title: Can We Rely On Visual Quality Models When Assessing Video Super-Resolution Methods? Two Subjective
+    Datasets and a Cross-Dataset Benchmark
+  authors:
+  - Benjamin Herb
+  - Steve Göring
+  - Alexander Raake
+  - Rakesh Rao Ramachandra Rao
+  published: '2026-12-15'
+  updated: '2026-12-15'
+  categories:
+  - eess.IV
+  - cs.CV
+  abstract: Video super-resolution (VSR) has seen rapid development in recent years, with deep-learning-
+    and especially diffusion-based methods showing remarkable abilities to recover detail and improve
+    upon conventional upscaling methods. In this paper, we investigate whether existing video quality
+    models can be used to assess the performance of these VSR methods by comparing model predictions with
+    results from subjective tests. For this, two subjective quality datasets are introduced. The first
+    study (AVT-VSR-1) compares six upscaling methods (Lanczos, Rhea, SCST, DOVE, SeedVR2, Starlight Mini)
+    used to upscale both compressed (AV1 and DCVC-RT) and uncompressed low-resolution videos from 360p
+    and 720p to 4K/UHD-1. The second study (AVT-VSR-2) includes a wider selection of methods ranging from
+    conventional (Lanczos) and classic deep-learning-based (Real-ESRGAN, SwinIR, RealBasicVSR) to diffusion-based
+    (DOVE, SeedVR2, FlashVSR, SparkVSR) upscaling methods, used to upscale compressed (AV1) videos from
+    270p to 1080p. The results are analyzed together with four additional datasets using 35 video and
+    image quality models to assess how well they generalize for this new use case. None of the tested
+    full- and no-reference models perform well enough to be used for comparing super-resolution methods,
+    with no model exceeding an average Spearman correlation of 0.79 for within-sequence comparisons. Further
+    analysis also shows consistent biases for the different upscalers, making even the better performing
+    models unreliable. The reference, degraded, and upscaled videos as well as the user ratings and model
+    scores are made available with the paper as open data.
+  url: https://arxiv.org/abs/2612.25423
+  pdf_url: https://arxiv.org/pdf/2612.25423v1
+  version: v1
+fetched: '2026-12-17'
+llm_decision: summary_only

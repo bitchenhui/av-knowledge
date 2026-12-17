@@ -1,0 +1,15 @@
+id: industry_news:viala:how-helene-jay-brought-14-patent-owners-vias-new-mpeg-audio-
+kind: news
+status: reviewed
+score: 1
+matched:
+- ref: org:MPEG
+  count: 1
+  weight: 1
+meta:
+  title: 'IAM: How Hélène Jay brought 14 patent owners into Via’s new MPEG Audio pool'
+  published: '2026-12-16'
+  url: https://www.iam-media.com/article/how-helene-jay-brought-14-patent-owners-vias-new-mpeg-audio-pool
+  outlet: Via LA News
+fetched: '2026-12-17'
+llm_decision: summary_only

@@ -1,0 +1,40 @@
+id: paper:arxiv:2612.26217
+status: reviewed
+score: 2
+track: processing_enhancement
+matched:
+- ref: concept:SuperResolution
+  count: 1
+  weight: 1
+- ref: metric:PSNR
+  count: 1
+  weight: 1
+meta:
+  title: Adaptive Knot Quantization with Usage-Weighted Error for Efficient Look-Up Table Compression
+    in Image Super-Resolution
+  authors:
+  - Yuheng Xu
+  - Jie Liu
+  - Tong Lu
+  published: '2026-12-16'
+  updated: '2026-12-16'
+  categories:
+  - cs.CV
+  abstract: Look-Up Table (LUT) based methods have emerged as a promising paradigm for efficient image
+    super-resolution by replacing expensive convolution operations with fast memory lookups. However,
+    the storage requirements of LUT-based models remain a critical bottleneck for deployment on resource-constrained
+    edge devices. The state-of-the-art LUT-based method, ShiftLUT, uses Error-bounded Adaptive Sampling
+    (EAS) to compress individual LUTs by selecting a uniform sampling stride under a per-LUT error tolerance,
+    but its uniform stride assumption ignores the curvature of learned LUT functions and its error calculation
+    ignores the query frequency distribution across input indices. In this paper, we propose two novel
+    methods to compress LUTs. First, Adaptive Knot Quantization (AKQ) replaces uniform-stride quantization
+    with adaptive knot placement, allocating more samples where the LUT function exhibits high curvature
+    and fewer where it is near-linear. Second, Usage-Weighted Error (UWE) enhances the interpolation error
+    calculation with a query-frequency-weighted error objective, so rarely queried indices do not dominate
+    the compression decision. Combining our proposed AKQ and UWE with EAS reduces LUT storage from 107.52
+    KiB to 33.38 KiB-a 69.0% reduction-with almost no PSNR drop.
+  url: https://arxiv.org/abs/2612.26217
+  pdf_url: https://arxiv.org/pdf/2612.26217v1
+  version: v1
+fetched: '2026-12-17'
+llm_decision: summary_only

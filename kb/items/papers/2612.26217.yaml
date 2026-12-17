@@ -1,0 +1,64 @@
+id: paper:arxiv:2612.26217
+type: paper
+title: Adaptive Knot Quantization with Usage-Weighted Error for Efficient Look-Up Table Compression in
+  Image Super-Resolution
+domain: processing_enhancement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.26217v1
+  url: https://arxiv.org/abs/2612.26217
+  pdf_url: https://arxiv.org/pdf/2612.26217v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-16'
+  collected: '2026-12-17'
+entities:
+- ref: concept:SuperResolution
+  role: subject
+- ref: metric:PSNR
+  role: measured_by
+claims:
+- statement: AKQ以自适应节点放置替代均匀步长量化，在LUT函数高曲率区域分配更多采样点、近线性区域分配更少采样点。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: UWE用查询频率加权插值误差目标改进误差计算，使极少被查询的索引不再主导压缩决策。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: AKQ+UWE结合EAS后，单个LUT存储从107.52 KiB降至33.38 KiB，降幅69.0%，PSNR几乎无下降。
+  confidence: reported
+  metrics:
+  - name: LUT存储
+    value: 107.52 KiB
+    scope: 基线ShiftLUT（EAS均匀步长）单个LUT
+  - name: LUT存储
+    value: 33.38 KiB
+    scope: 本文AKQ+UWE+EAS单个LUT
+  - name: 存储降幅
+    value: 69.0%
+    scope: 相对ShiftLUT基线
+  - name: PSNR
+    value: 几乎无下降
+    scope: 与基线超分质量对比
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出AKQ自适应节点量化与UWE使用加权误差，将超分LUT存储降低69.0%且PSNR几乎无损。
+  abstract_zh: 基于查找表（LUT）的超分方法用内存查表替代昂贵卷积，但存储开销是边缘设备部署的瓶颈。现有最优方法ShiftLUT采用误差界自适应采样（EAS），其均匀步长假设忽略了LUT函数的曲率，误差计算也忽略了各输入索引的查询频率分布。本文提出自适应节点量化（AKQ），按曲率高低自适应分配采样点，在高曲率处加密、近线性处稀疏；并提出使用加权误差（UWE），以查询频率加权插值误差目标，避免极少被查询的索引主导压缩决策。AKQ与UWE结合EAS将单个LUT存储从107.52
+    KiB降至33.38 KiB（降低69.0%），PSNR几乎无下降。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 属超分模型压缩（LUT量化存储优化），与编码链路增强相关但非核心编码域，按规则给 summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-17'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 面向图像超分辨率高效查找表压缩的自适应节点量化与使用加权误差
+relations:
+- type: same_topic
+  ref: paper:arxiv:2303.00334
+  note: 同为LUT（卷积查找表）驱动的图像/视频超分技术路线
+- type: same_topic
+  ref: paper:arxiv:2407.10926
+  note: 同为训练式查找表压缩与查表加速思路，该工作用于环内滤波
