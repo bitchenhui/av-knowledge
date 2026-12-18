@@ -1,0 +1,51 @@
+id: paper:arxiv:2612.27955
+type: paper
+title: 'Compress What You Can''t Predict: Compressing Long Fixed-Camera Videos with a Learned Scene Prior'
+domain: video_image_coding
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.27955v1
+  url: https://arxiv.org/abs/2612.27955
+  pdf_url: https://arxiv.org/pdf/2612.27955v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-17'
+  collected: '2026-12-18'
+entities:
+- ref: codec:VVC
+  role: subject
+- ref: metric:BD-Rate
+  role: measured_by
+claims:
+- statement: 提出编解码端共享的生成式场景先验，按昼夜与季节趋势预测画面外观，码流仅编码不可预测内容；通过仅在 I 帧编码残差即可将该先验直接集成进传统编解码器 H.266/VVC。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 在训练时间跨度内的固定机位长视频上，该先验集成方案较 H.266/VVC 基线平均取得 55.7% 的 BD-rate 改善。
+  confidence: reported
+  metrics:
+  - name: BD-Rate
+    value: 55.7%
+    scope: 相对 H.266/VVC 基线的改善（码率节省），测试为训练时间跨度内的固定机位长视频，集成方式为仅 I 帧编码残差
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出编解码端共享的生成式场景先验，仅在I帧编码残差，较H.266/VVC基线平均BD-rate改善55.7%。
+  abstract_zh: 针对网络摄像头、安防相机等长时固定机位视频流，提出编码端与解码端均可用的生成式场景先验，依据昼夜与季节趋势预测画面外观，使码流只需承载难以预测的现象。方法将该先验以直截了当的方式集成进传统编解码器
+    H.266/VVC：仅在 I 帧处对残差进行编码。在训练时间跨度内的视频上，相对 H.266/VVC 基线平均取得 55.7% 的 BD-rate 改善。该工作凸显了针对此类视频流挖掘压缩效率收益的潜力。
+assessment:
+  relevance: high
+  decision: deep_read
+  reason: 核心域视频编码：将学习式生成场景先验嵌入 H.266/VVC，针对固定机位长视频这一独特冗余结构，BD-rate 收益显著且方向新颖。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-18'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 压缩不可预测之物：利用学习到的场景先验压缩长时固定机位视频
+relations:
+- type: same_topic
+  ref: paper:arxiv:2503.19604
+  note: 同为生成式先验驱动的视频压缩研究方向
+- type: same_topic
+  ref: paper:arxiv:2603.06095
+  note: 同关注静态/固定场景的神经视频压缩增强

@@ -1,0 +1,42 @@
+id: paper:arxiv:2612.27424
+status: skipped
+score: 1
+track: streaming_delivery
+matched:
+- ref: concept:ABR
+  count: 3
+  weight: 1
+meta:
+  title: From Explainability to Operational Verification using Symbolic AI for Deep Reinforcement Learning
+    in Mobile Networks
+  authors:
+  - Abhishek Duttagupta
+  - MohammadErfan Jabbari
+  - Claudio Fiandrino
+  - Marco Fiore
+  - Joerg Widmer
+  published: '2026-12-16'
+  updated: '2026-12-16'
+  categories:
+  - cs.NI
+  - cs.LG
+  abstract: The operational success of future 6th-generation (6G) mobile networks will depend on the effective
+    deployment of Deep Reinforcement Learning (DRL) agents that optimize network decisions in real-time.
+    However, their closed-box nature hinders adoption, as they lack both explainability and inherent methods
+    for operational verification. In this paper, we present SYMBXRL, a comprehensive framework that addresses
+    this challenge by creating a complete explain, verify, and control loop for DRL agents using symbolic
+    AI. First, SYMBXRL generates human-interpretable explanations of the agent's learned policy. Second,
+    it uses this symbolic model to power a novel Operational Verification Engine (OVE) that provides statistical
+    runtime diagnosis by comparing observed symbolic trajectories and reward outcomes against trusted
+    behavioral baselines. Finally, it closes the loop by enabling Intent-based Action Steering (IAS) to
+    correct and guide agent behavior. We validate SYMBXRL across three diverse use cases, including Network
+    slicing, Massive MIMO scheduling and Adaptive Bitrate streaming (ABR). We demonstrate that our OVE
+    provides a filter for identifying low confidence trajectories suffering from knowledge gaps. Our root-cause
+    analysis confirms these trajectories are dominated by suboptimal decisions patterns, and previously
+    unseen transitions, and our IAS can rectify them and in ABR streaming reduce rebuffering time by over
+    30%. Further, reward maximizing IAS for Massive MIMO agent improves median cumulative reward by 12%
+    over a pure DRL baseline.
+  url: https://arxiv.org/abs/2612.27424
+  pdf_url: https://arxiv.org/pdf/2612.27424v1
+  version: v1
+fetched: '2026-12-18'

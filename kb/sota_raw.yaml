@@ -1369,3 +1369,12 @@ paper:arxiv:2612.23097:
   basis: VMAF
   statistic: 跨编码器最佳结果
   value: -18.45
+paper:arxiv:2612.27955:
+- dataset: 训练时间跨度内的固定机位长视频
+  anchor: H.266/VVC 基线
+  metric: BD-Rate
+  unit: '%'
+  setup: 仅 I 帧编码残差的先验集成方案
+  basis: H.266/VVC 基线
+  statistic: 平均
+  value: -55.7

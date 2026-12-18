@@ -1,0 +1,39 @@
+id: paper:arxiv:2612.27955
+status: reviewed
+score: 4
+track: video_image_coding
+matched:
+- ref: codec:VVC
+  count: 2
+  weight: 3
+- ref: metric:BD-Rate
+  count: 1
+  weight: 1
+meta:
+  title: 'Compress What You Can''t Predict: Compressing Long Fixed-Camera Videos with a Learned Scene
+    Prior'
+  authors:
+  - Finn Eitreim
+  - Konnor Kooi
+  - Sean Allesina-McGrory
+  - Scott Wehrwein
+  published: '2026-12-17'
+  updated: '2026-12-17'
+  categories:
+  - cs.CV
+  - cs.MM
+  abstract: We study a restricted case of video compression, focusing on long, fixed-camera streams such
+    as those captured by webcams and security cameras. When captured over long periods of time, these
+    streams have unique redundancies and predictable structure not shared by general videos, which have
+    been the focus of most recent compression research. In this work, we propose a generative scene prior,
+    available to both the encoder and decoder, that predicts appearance based on diurnal and seasonal
+    trends, leaving the compressed bitstream free to represent only less predictable phenomena. We show
+    that straightforwardly integrating our learned prior into a traditional codec (H.266/VVC) by encoding
+    only the residual at I-frames yields an average BD-rate improvement of 55.7% over the H.266/VVC baseline
+    when compressing video from within the training timespan. Our work highlights the potential for compression
+    efficiency gains on this class of video streams.
+  url: https://arxiv.org/abs/2612.27955
+  pdf_url: https://arxiv.org/pdf/2612.27955v1
+  version: v1
+fetched: '2026-12-18'
+llm_decision: deep_read

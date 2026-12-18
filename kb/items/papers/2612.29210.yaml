@@ -1,0 +1,50 @@
+id: paper:arxiv:2612.29210
+type: paper
+title: 'TriLoupe: A Self-Evolving Multimodal Reasoning Agent for Hierarchical Taxonomic Identification
+  and Discovery'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.29210v1
+  url: https://arxiv.org/abs/2612.29210
+  pdf_url: https://arxiv.org/pdf/2612.29210v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-17'
+  collected: '2026-12-18'
+entities:
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: TriLoupe在BIOSCAN-Nova基准上，图像查询与DNA查询两种设定下均取得最高的联合鉴定与发现（identification and discovery）得分。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: BIOSCAN-Nova是基于BIOSCAN-5M构建的首个面向层级分类学鉴定与发现的多模态基准。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: TriLoupe将harness版本、推理轨迹与评分记录到进化历史图，并在其上迭代'分类学harness分析-进化-评估'以改进工具与技能，实现鉴定与发现双任务的持续自改进。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 与依赖预先固定证据的既有方法不同，TriLoupe可在已知或未描述物种与近缘种高度相似时，通过harness中的工具逐步检索并联合融合图像、DNA与文本模态的参考证据。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出TriLoupe：联合推理图像、DNA与分类学文本证据的自进化多模态智能体，在BIOSCAN-Nova上取得最优联合鉴定与发现成绩。
+  abstract_zh: 针对昆虫多样性调查中标本积累远超专家审核速度的问题，论文提出自进化多模态智能体TriLoupe，接受图像、DNA或成对查询，联合推理图像、DNA与分类学文本证据，并在证据支持的最具体分类阶元作答。方法分两部分：渐进式三模态证据推理，借助工具与技能构成的分类学harness逐步检索参考证据并融合可用模态；harness自进化机制，将harness版本连同推理轨迹与评分记录在进化历史图上，迭代执行分析、进化与评估以改进工具和技能。作者基于BIOSCAN-5M构建BIOSCAN-Nova，称其为首个覆盖层级分类鉴定与发现的多模态基准。实验显示，TriLoupe在图像查询与DNA查询两种设定下均取得最高的联合鉴定与发现得分。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 典型的harness自进化多模态智能体工作（分析-进化-评估迭代改进工具与技能），属self_improvement域；应用场景为生物分类学而非音视频，按规则仅给summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-18'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: TriLoupe：面向层级分类学鉴定与发现的自进化多模态推理智能体
+relations:
+- type: same_topic
+  ref: paper:arxiv:2603.05860
+  note: 同为面向科学领域任务、基于经验驱动工具/技能自进化的多模态智能体工作

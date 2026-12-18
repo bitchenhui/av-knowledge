@@ -1,10 +1,16 @@
-generated: '2026-12-17'
-count: 1166
+generated: '2026-12-18'
+count: 1167
 by_kind:
-  research: 664
+  research: 665
   release: 55
   standard: 447
 facts:
+- date: '2026-12-17'
+  entity: codec:VVC
+  kind: research
+  fact: 提出编解码端共享的生成式场景先验，仅在I帧编码残差，较H.266/VVC基线平均BD-rate改善55.7%。
+  evidence: paper:arxiv:2612.27955
+  url: https://arxiv.org/abs/2612.27955
 - date: '2026-12-16'
   entity: org:Via-LA
   kind: research
@@ -14,13 +20,13 @@ facts:
 - date: '2026-12-16'
   entity: org:Via-LA
   kind: research
-  fact: Via LA推出MPEG Audio专利池，单协议打包AAC与MPEG-H 3D Audio标准必要专利许可。
+  fact: Via LA 推出 MPEG Audio 专利池计划，将 AAC 与 MPEG-H 3D Audio 的标准必要专利合并为单一协议授权。
   evidence: industry_news:viala:via-licensing-alliance-launches-mpeg-audio-program-offering-
   url: https://ipfray.com/via-licensing-alliance-launches-mpeg-audio-program-offering-combined-aac-and-mpeg-h-3d-audio-pool-license/
 - date: '2026-12-16'
   entity: org:MPEG
   kind: research
-  fact: IAM报道Hélène Jay促成14家专利权人加入Via新设立的MPEG Audio专利池。
+  fact: Via LA推出新的MPEG音频专利池，Hélène Jay推动14家专利权人加入。
   evidence: industry_news:viala:how-helene-jay-brought-14-patent-owners-vias-new-mpeg-audio-
   url: https://www.iam-media.com/article/how-helene-jay-brought-14-patent-owners-vias-new-mpeg-audio-pool
 - date: '2026-12-16'
