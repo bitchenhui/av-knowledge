@@ -1,4 +1,4 @@
-generated: '2026-12-18'
+generated: '2026-12-19'
 count: 1167
 by_kind:
   research: 665
@@ -20,13 +20,13 @@ facts:
 - date: '2026-12-16'
   entity: org:Via-LA
   kind: research
-  fact: Via LA 推出 MPEG Audio 专利池计划，将 AAC 与 MPEG-H 3D Audio 的标准必要专利合并为单一协议授权。
+  fact: Via Licensing Alliance启动MPEG Audio许可计划，AAC与MPEG-H 3D Audio标准必要专利可经单一协议打包许可。
   evidence: industry_news:viala:via-licensing-alliance-launches-mpeg-audio-program-offering-
   url: https://ipfray.com/via-licensing-alliance-launches-mpeg-audio-program-offering-combined-aac-and-mpeg-h-3d-audio-pool-license/
 - date: '2026-12-16'
   entity: org:MPEG
   kind: research
-  fact: Via LA推出新的MPEG音频专利池，Hélène Jay推动14家专利权人加入。
+  fact: Via LA成立全新MPEG音频专利池，14家专利权人加入。
   evidence: industry_news:viala:how-helene-jay-brought-14-patent-owners-vias-new-mpeg-audio-
   url: https://www.iam-media.com/article/how-helene-jay-brought-14-patent-owners-vias-new-mpeg-audio-pool
 - date: '2026-12-16'

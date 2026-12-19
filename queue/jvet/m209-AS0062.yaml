@@ -1,0 +1,21 @@
+id: standard_proposal:jvet:m209-AS0062
+kind: jvet
+status: skipped
+score: 0
+matched: []
+meta:
+  docnum: JVET-AS0062
+  mpeg_num: m79280
+  title: 'AHG10: Update of the NX2 CleanSlate software'
+  authors: W. Ahmad, K. Andersson, D. Appelgren, L. Litwic, D. Liu, M. Pettersson, R. Sjöberg, N. Stegmaier,
+    S. Stopyra, J. Ström , P. Wennersten (Ericsson), C. Bartnik, J. Brandenburg, B. Bross , V. George,
+    J. Güther, G. Hege, C. Helmrich, A. Henkel, T. Hinz, H. Kirchhoffer, C. Lehmann, D. Marpe, T. Nguyen,
+    J. Pfaff, T. Schierl, H. Schwarz, B. Stallenberger, K. Sühring, A. Wieckowski, T. Wiegand (HHI), P.
+    Astola, S. Blasi, F. Cricri, D. Bugdayci Sansli, D. Fortin, J. Funnell , A. Hallapuro, M. M. Hannuksela,
+    S. Hong, J. Lainema, N. Le, L. Murn, J. Ridge, D. Rusanovskyy, S. Schwarz, H. Zhang, N. Zou (Nokia)
+  meeting: 2027-01-Brisbane
+  meeting_date: '2027-01-13'
+  url: https://jvet-experts.org/doc_end_user/current_document.php?id=17456
+  zip_url: https://jvet-experts.org/doc_end_user/doc_end_user/documents/45_Brisbane/wg11/JVET-AS0062-v1.zip
+  is_ahg: false
+fetched: '2026-12-19'
