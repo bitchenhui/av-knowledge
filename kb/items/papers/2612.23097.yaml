@@ -12,6 +12,7 @@ source:
 time:
   published: '2026-12-14'
   collected: '2026-12-16'
+  updated: '2026-12-20'
 entities:
 - ref: concept:ABR
   role: subject
@@ -60,6 +61,29 @@ summaries:
   one_liner_zh: 潜空间蒸馏将编码感知能力迁移至轻量下采样器，CPU实时165fps处理1080p，BD-Rate最高-18.45% VMAF。
   abstract_zh: 提出轻量学习型下采样器LoResNet，配合标准固定双三次上采样器，用于提升ABR流媒体的率失真效率。编码器感知能力由高容量教师网络经代理梯度穿越编码器一次性习得，再通过在潜空间（编码前）蒸馏将知识迁移到轻量学生网络，从而把编码器从学生训练中移除，实现快速精确梯度学习并保留教师增益。据此完成高效架构搜索，得到三个可部署模型LoResNet-fast/medium/slow，复杂度跨一个数量级。fast模型仅需1.48
     GFLOPs（较教师ProgDownLite最多少403倍运算量），CPU上以165fps处理1080p，相对Lanczos在x264、x265与VVenC上均一致取得BD-Rate增益，PSNR最高-8.77%、VMAF最高-18.45%。
+  deep_dive: docs/auto/2612.23097.md
+  research_brief:
+    method: LoResNet：4:2:0 原生、深度可分离的轻量下采样器族（宽度参数 pf/rf，重采样前后 1+3 个 stage），配固定 bicubic 上采样器；codec 感知由 ProgDownLite
+      教师经 SCALED 代理梯度（codec Jacobian 的 MSE 最优斜投影）穿过真实 codec 一次学得，再经潜域（编码前）蒸馏 L=‖y−yT‖² 以无 codec、精确梯度的方式传给学生
+      [p.1][p.2][p.3]。
+    findings:
+    - 在 Xiph+UVG 1080p（31 序列）、CQP QP17–47、medium preset、以 Lanczos↓/Bicubic↑ 为锚的 BD-Rate 下：LoResNet 三档在
+      x264/x265/VVenC 全部 ratio 上一致省码率；slow 在 x264 s=1/3 达 −8.77% PSNR（教师 −8.84%）且 VMAF −13.26% 略超教师 −13.18%；全文最大
+      VMAF 增益为 s=1/4 VVenC slow 的 −18.45%（PSNR −6.71%）；VVenC 上多个学生点追平或略超教师 [p.4]。
+    - 复杂度（每 1080p 帧计）：fast 点仅 1.48 GFLOPs（s=1/2, pf6/rf8），三档较教师 ProgDownLite FLOPs 缩减 96×–403×、OpenVINO/AMD
+      EPYC 9555 CPU 提速 6–10×；fast 在 FP-32 下 1080p 164.8 fps（摘要口径 165 fps）[p.1][p.3][p.4]。
+    - 蒸馏域消融（s=1/2、x264、LoResNet-medium、Xiph+UVG，对锚 BD-Rate）：纯重构损失仅 −1.07% PSNR/−4.87% VMAF；重构域 KD α=1
+      为 −6.50%/−3.81%（VMAF 反低于无 KD 基线）；潜域 KD α=1 为 −6.86%/−8.36%，且教师权重 α 从 0.5 升到 1 单调改善 [p.2][p.4]。
+    limitation: 适用范围受多条件约束：每个 (QP, 尺度) 需训练一个模型、几乎所有变体受教师上界约束（VVenC 为例外）、复杂度–性能扫选仅在 x264 上完成并跨 codec 复用（不做
+      per-codec 重选）；训练数据为 256×256 的 sandwiched 数据集而推理在 1080p；吞吐在特定 CPU/OpenVINO FP-32/16 且无进一步推理优化的条件下测得，FLOPs
+      缩减与墙钟提速差距大（depthwise 卷积 memory-bound）[p.3][p.4]。
+    review_status: model_extracted
+    source_sha256: d9e77ab5776a14c6395269d56baa35aa0fe0c2f754c87862bdfc2a22f76d8894
+    source_locations:
+    - https://arxiv.org/pdf/2612.23097v1#page=1
+    - https://arxiv.org/pdf/2612.23097v1#page=2
+    - https://arxiv.org/pdf/2612.23097v1#page=3
+    - https://arxiv.org/pdf/2612.23097v1#page=4
 assessment:
   relevance: high
   decision: deep_read
