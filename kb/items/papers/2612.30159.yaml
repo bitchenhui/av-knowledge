@@ -1,0 +1,82 @@
+id: paper:arxiv:2612.30159
+type: paper
+title: 'BabelFish: Decoupled Transport and Buffering for Full-Duplex Multimodal Serving Over Real WANs'
+domain: streaming_delivery
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.30159v1
+  url: https://arxiv.org/abs/2612.30159
+  pdf_url: https://arxiv.org/pdf/2612.30159v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-18'
+  collected: '2026-12-21'
+entities:
+- ref: concept:QUIC
+  role: subject
+- ref: concept:WebRTC
+  role: compared_against
+claims:
+- statement: 在丢包环境下，去除传输层可靠重传可消除等时语音播放失效：可靠传输基线出现92.82%的播放截止错过率与0.95–15.79 s/min卡顿，BabelFish将其完全消除。
+  confidence: reported
+  metrics:
+  - name: 播放截止错过率
+    value: 92.82%
+    scope: 丢包条件下WebSockets/WebRTC可靠传输基线的观测值
+  - name: 卡顿时长
+    value: 0.95–15.79 s/min
+    scope: 丢包条件下可靠传输基线
+  evidence: abstract（初筛，未读全文）
+- statement: BabelFish在干净10 Mbps链路与孤立的200 ms链路停顿下可满足160 ms音频播放预算。
+  confidence: reported
+  metrics:
+  - name: 音频播放预算
+    value: 160 ms
+    scope: 干净10 Mbps链路与孤立200 ms链路停顿场景
+  evidence: abstract（初筛，未读全文）
+- statement: 真实WAN带宽悬崖下，无界在途视频流卡死BabelFish的共享拥塞窗口，导致严重尾部音频时延，且带宽恢复后视频无法恢复。
+  confidence: reported
+  metrics:
+  - name: 尾部音频时延
+    value: 15.6–120.5 s
+    scope: 真实WAN带宽悬崖场景
+  - name: 视频恢复
+    value: '0'
+    scope: 带宽恢复至5 Mbps后
+  evidence: abstract（初筛，未读全文）
+- statement: 现实抖动会使BabelFish的反应式播放缓冲钉在其80 ms tick下限，无法产生任何计算节省。
+  confidence: reported
+  metrics:
+  - name: 播放缓冲下限
+    value: 80 ms
+    scope: 现实抖动条件下反应式播放缓冲
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出基于QUIC的传输—缓冲解耦架构BabelFish，消除全双工多模态音视频广域播放的卡顿并定位跨层开放问题。
+  abstract_zh: 论文针对全双工多模态模型同时收听语音、观看摄像头视频并按80–160 ms固定节奏播出语音回复的场景，测量了可靠传输在真实广域网上如何破坏等时语音播放。作者提出与服务引擎无关的模块化架构BabelFish：基于标准QUIC原语与客户端播放控制，对实时音频帧取消传输层重传，将音频与视频对象映射到独立的单向QUIC流并施加应用层停滞门控，配合反应式自适应播放缓冲和用户打断时的本地播放即时刷新。评估使用真实多模态模型、校园Wi-Fi实测trace、五种子网络仿真测试床以及100段真实对话的trace驱动离散事件仿真，并与WebSockets和WebRTC对比。结果显示：去除可靠重传消除了丢包下92.82%的播放截止错过率与0.95–15.79
+    s/min的卡顿，并在干净10 Mbps链路与孤立200 ms停顿下满足160 ms音频预算；但在真实带宽悬崖下无界在途视频流卡死共享拥塞窗口，造成15.6–120.5 s尾部音频时延且带宽恢复至5
+    Mbps后视频零恢复，现实抖动还使其反应式缓冲钉在80 ms下限、零计算节省。作者据此归纳出四个需要广域传输成帧与服务端多模态服务引擎协同设计的跨层开放问题。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 论文属流媒体与传输域，研究QUIC/WebRTC上实时音视频等时播放的传输与缓冲解耦设计，非视频图像编码核心域，按收录基准仅作初筛。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-21'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: BabelFish：面向真实广域网全双工多模态服务的传输与缓冲解耦
+relations:
+- type: same_topic
+  ref: paper:arxiv:2505.21769
+  note: 同为QUIC承载实时/流式视频的传输研究
+- type: same_topic
+  ref: paper:arxiv:2608.06102
+  note: Media-over-QUIC用于鲁棒流式视频传输，同属QUIC媒体传输方向
+- type: same_topic
+  ref: paper:arxiv:2308.03643
+  note: 面向WebRTC实时通信的自适应优化，同为实时音视频传输方向
+- type: same_topic
+  ref: paper:arxiv:2612.09183
+  note: WebRTC传输机制的实证测量研究，同属实时传输评测方向

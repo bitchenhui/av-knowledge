@@ -1,0 +1,52 @@
+id: paper:arxiv:2612.29880
+status: reviewed
+score: 3
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 3
+  weight: 1
+- ref: concept:TrainingFree
+  count: 1
+  weight: 1
+- ref: metric:MOS
+  count: 1
+  weight: 1
+meta:
+  title: 'Quality Signal Is Already There: Training-Free Cross-Domain IQA by Amplifying latent Quality
+    Direction in Frozen CLIP'
+  authors:
+  - Yu Li
+  - Yukang Ding
+  - Zhengran Shen
+  - Puchao Zhou
+  - Yachun Mi
+  - Ying Chen
+  - Shaohui Liu
+  published: '2026-12-18'
+  updated: '2026-12-18'
+  categories:
+  - cs.CV
+  abstract: 'Cross-domain image quality assessment (CD-IQA) normally requires target-domain images, distribution
+    alignment, and retraining whenever the deployment domain changes. Frozen contrastive vision-language
+    models such as CLIP offer a training-free alternative, yet their semantic-dominant representations
+    are relatively insensitive to perceptual quality. Probing frozen CLIP across heterogeneous IQA datasets,
+    we find that independently estimated quality directions align non-randomly and concentrate in a few
+    shared components, while the quality signal occupies only a small fraction of overall feature energy.
+    Perceptual quality is thus latent rather than absent: transferable quality structure is already encoded
+    in CLIP but underweighted in its default similarity space. This partial cross-domain commonality suggests
+    that a direction instantiated from an accessible synthetic source can act as a transferable prior
+    that strengthens quality-related components in unseen domains without reproducing each target distribution.
+    We therefore propose a simple quality-directional feature amplification framework. A source-instantiated
+    quality direction is built by contrasting high- and low-quality feature centroids, using subjective
+    ratings when available or, notably, without MOS by ranking synthetic distortions according to their
+    affinity to pristine references. At inference, we amplify both the image and text features with this
+    source-derived prior before standard cosine-similarity readout. The method needs no target-domain
+    data, parameter optimization, or extra modules. Though training-free, it is competitive with trained
+    cross-domain and VLM-based IQA methods and consistently improves the frozen CLIP baseline across synthetic,
+    held-out algorithmic, authentic, and AIGC benchmarks.'
+  url: https://arxiv.org/abs/2612.29880
+  pdf_url: https://arxiv.org/pdf/2612.29880v1
+  version: v1
+fetched: '2026-12-21'
+llm_decision: summary_only

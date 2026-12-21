@@ -1,0 +1,38 @@
+id: paper:arxiv:2612.30169
+status: skipped
+score: 1
+track: video_image_coding
+matched:
+- ref: metric:BD-Rate
+  count: 1
+  weight: 1
+meta:
+  title: 'Preserving Identity: A Near-Free Lunch in Ultra-Low-Rate Face Compression'
+  authors:
+  - Jooyoung Lee
+  - Yeongwoong Kim
+  - Seong-Jun Bae
+  - Jungwon Kang
+  published: '2026-12-18'
+  updated: '2026-12-18'
+  categories:
+  - eess.IV
+  - cs.CV
+  abstract: 'Generative codecs enable image compression at ultra-low bitrates, but on faces they exhibit
+    identity drift: the reconstruction is perceptually plausible yet depicts a different person, a failure
+    that standard fidelity/perceptual metrics do not capture. We build a face codec on a generative compression
+    architecture whose decoder is a one-step diffusion model. To this, we add an identity loss supervised
+    by a frozen recognition network at training time. On a rate-distortion basis -- with actual entropy-coded
+    bitstreams -- the loss yields a large identity gain (measured by held-out recognition networks) at
+    an almost negligible cost on every other axis: a near-free lunch. On FFHQ, the same codec without
+    the identity loss needs 50.9% more bitrate to match our identity, while the BD-rate on all distortion,
+    perceptual, and distributional metrics stays within +/-5%; recent generative codecs need 116-260%
+    more bitrate for our identity. Controlled experiments show the gain is identity-specific structural
+    alignment (drift suppression) rather than generic feature regularization or high-frequency hallucination.
+    The identity gain transfers across codecs and datasets, and the codec extends to a single resolution-agnostic
+    model that keeps its identity lead on in-the-wild unaligned faces, and to face-video compression --
+    a near-free route to identity-faithful face compression. Our code will be released at https://github.com/JooyoungLeeETRI/IdentiCodec'
+  url: https://arxiv.org/abs/2612.30169
+  pdf_url: https://arxiv.org/pdf/2612.30169v1
+  version: v1
+fetched: '2026-12-21'

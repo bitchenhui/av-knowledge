@@ -1,0 +1,75 @@
+id: paper:arxiv:2612.29655
+type: paper
+title: 'MARCO: Multi-Agent Research-and-Coding for Algorithm Optimization using External Knowledge'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.29655v1
+  url: https://arxiv.org/abs/2612.29655
+  pdf_url: https://arxiv.org/pdf/2612.29655v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-04'
+  collected: '2026-12-21'
+entities:
+- ref: concept:AlphaEvolve
+  role: subject
+claims:
+- statement: MARCO采用研究、编码、评估、审查四个智能体协作架构，将文献调研与方案设计（研究阶段）同实现与基准测试（编码阶段）显式分离，区别于AlphaEvolve、OpenEvolve、SimpleTES、EvoX等将同一LLM直接耦合程序变异器的进化式代码搜索系统。
+  confidence: reported
+  metrics:
+  - name: 智能体数量
+    value: '4'
+    scope: 研究/编码/评估/审查四个智能体
+  evidence: abstract（初筛，未读全文）
+- statement: MARCO生成的LZ4 GPU压缩/解压内核在42个数据集上的几何平均吞吐超过闭源nvCOMP-LZ4基线。
+  confidence: reported
+  metrics:
+  - name: 压缩吞吐加速比
+    value: 2×
+    scope: vs nvCOMP-LZ4基线，42个数据集几何平均
+  - name: 解压吞吐加速比
+    value: 2.06–5.36×
+    scope: vs nvCOMP-LZ4基线，42个数据集几何平均
+  - name: 评测数据集数量
+    value: '42'
+    scope: LZ4压缩/解压吞吐基准数据集
+  evidence: abstract（初筛，未读全文）
+- statement: MARCO在LZ4无损压缩GPU优化上的实例化从上游开源CPU参考实现出发，由Claude Opus-4.8经Claude Code驱动完成。
+  confidence: reported
+  metrics:
+  - name: 驱动模型
+    value: Claude Opus-4.8
+    scope: 经Claude Code智能体框架运行
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出研究/编码两阶段分离的四智能体算法优化框架MARCO，LZ4 GPU内核速度超nvCOMP基线2–5.36倍
+  abstract_zh: MARCO将算法优化显式分为研究阶段（智能体通过网络检索与文档阅读做文献调研并设计候选方案）与编码阶段（实现、基准测试与结果推理），由研究、编码、评估、审查四个智能体协作完成，区别于AlphaEvolve、OpenEvolve、EvoX等将LLM直接耦合程序变异器的进化式代码搜索系统。作者在LZ4无损压缩的GPU优化上实例化该方法：从上游开源CPU参考实现出发，以闭源nvCOMP-LZ4为对比基线，由Claude
+    Opus-4.8经Claude Code驱动。在42个数据集上，生成的两个GPU内核压缩吞吐几何平均达nvCOMP的2倍，解压达2.06–5.36倍。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: LLM多智能体研究与编码分离的算法自优化系统，属self_improvement跟踪域，但验证对象LZ4通用数据压缩与音视频关联较弱，非核心域仅给summary_only
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-21'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: MARCO：利用外部知识的多智能体研究-编码算法优化方法
+relations:
+- type: same_topic
+  ref: paper:arxiv:2506.13131
+  note: 摘要将MARCO与AlphaEvolve代表的进化式代码搜索系统直接对比定位
+- type: same_topic
+  ref: paper:arxiv:2602.23413
+  note: 摘要点名EvoX为LLM直接耦合程序变异器的对比系统之一
+- type: same_topic
+  ref: paper:arxiv:2510.14150
+  note: 摘要点名开源进化式编码智能体CodeEvolve为同类对比系统
+- type: same_topic
+  ref: paper:arxiv:2511.20987
+  note: 摘要点名OpenEvolve为MARCO所对比的开源进化式代码搜索系统
+- type: same_topic
+  ref: paper:arxiv:2511.15915
+  note: 同为面向硬件内核优化的LLM自改进智能体系统（AccelOpt优化AI加速器内核）

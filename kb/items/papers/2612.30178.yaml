@@ -1,0 +1,56 @@
+id: paper:arxiv:2612.30178
+type: paper
+title: 'Fidelity Where You Look, Realism Everywhere: Attention-Guided Additive Fidelity Allocation for
+  Generative Image Compression'
+domain: video_image_coding
+research_lines:
+- generative_compression
+source:
+  channel: arxiv
+  external_id: 2612.30178v1
+  url: https://arxiv.org/abs/2612.30178
+  pdf_url: https://arxiv.org/pdf/2612.30178v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-18'
+  collected: '2026-12-21'
+entities:
+- ref: impl:OneDC
+  role: subject
+- ref: metric:MOS
+  role: measured_by
+claims:
+- statement: 在 37 名观察者的主观质量评估中，FLaRE 相比 OneDC 与 AEIC-ME 的 MOS 提升 0.29-0.57，且至少 35 名观察者对其平均评分高于任一对比方法。
+  confidence: reported
+  metrics:
+  - name: MOS 提升
+    value: 0.29-0.57
+    scope: 37 人主观实验，对比 OneDC 与 AEIC-ME
+  evidence: abstract（初筛，未读全文）
+- statement: 消息码率按保真需求场的指示空间分配，随场幅值单调增长，在请求区域提升保真度而不损害背景。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 由于保留真实感编解码器的底座目标，FLaRE 在零超额保真设置下仍与该底座编解码器性能相当。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: FLaRE 单步生成式图像编解码器，按空间保真需求场在真实感底座上按需叠加保真度。
+  abstract_zh: FLaRE 是一种单步生成式图像编解码器，在真实感编解码器目标之上空间化扩展率-失真-感知（RDP）优化，并将目标分解为真实感底座目标与超额保真分配问题。训练期专用辅助解码器让专用消息潜变量承载所需源证据而不对重建施加强局部回归；场条件化的潜变量门控与缩放控制消息码率投向何处与投入多少，场本身不传输，单步解码路径不随场变化。实验表明消息码率按场指示空间分配、随幅值单调增长，在请求区域提升保真度且不损害背景。以现成的预测注意力实例化保真需求场（由注视分析支持：注意力集中于人脸、文字等信息承载内容），37
+    名观察者的主观测试中 FLaRE 相比 OneDC 和 AEIC-ME 的 MOS 提升 0.29-0.57。
+assessment:
+  relevance: high
+  decision: deep_read
+  reason: 核心域生成式图像压缩：单步编解码器中的空间保真度按需分配与RDP优化，含主观质量实验，属重点方向。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-21'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 看哪里保真，处处真实：注意力引导的生成式图像压缩附加保真度分配
+relations:
+- type: same_topic
+  ref: paper:arxiv:2606.13366
+  note: 均研究生成式图像压缩中的率-失真-感知（RDP）优化与保真-真实权衡
+- type: same_topic
+  ref: paper:arxiv:2506.21977
+  note: 同属一步扩散式生成图像压缩方向

@@ -1,0 +1,43 @@
+id: paper:arxiv:2612.30159
+status: reviewed
+score: 2
+track: streaming_delivery
+matched:
+- ref: concept:QUIC
+  count: 1
+  weight: 1
+- ref: concept:WebRTC
+  count: 1
+  weight: 1
+meta:
+  title: 'BabelFish: Decoupled Transport and Buffering for Full-Duplex Multimodal Serving Over Real WANs'
+  authors:
+  - Li Chen
+  published: '2026-12-18'
+  updated: '2026-12-18'
+  categories:
+  - cs.NI
+  abstract: Full-duplex multimodal models simultaneously listen to user speech, observe camera video,
+    and emit spoken responses on fixed playout intervals of 80 ms to 160 ms. Existing serving engines
+    optimize token throughput inside datacenter networks and leave wide-area delivery to unmodified WebSockets,
+    WebRTC, or client-side jitter buffers. We measure how reliable transport breaks isochronous speech
+    playout over wide-area networks and propose BabelFish, a modular, serving-engine-agnostic architecture
+    built from standard QUIC primitives and client-side playout control. BabelFish removes transport retransmission
+    for real-time audio frames, maps audio and video objects onto independent unidirectional QUIC streams
+    with application-level stall gating, and pairs a reactive client-side adaptive playout buffer with
+    immediate local playout flush on user barge-in. We evaluate BabelFish alongside WebSockets and WebRTC
+    using a real multimodal model, live campus Wi-Fi traces, a five-seed network emulation testbed, and
+    trace-driven discrete-event simulation across 100 real dialogue traces. Our evaluation shows where
+    a decoupled design succeeds and where it breaks structurally. Removing reliable retransmission eliminates
+    the 92.82% playout deadline miss rate and 0.95 to 15.79 s/min of stall observed under packet loss,
+    and BabelFish meets the 160 ms audio budget on clean 10 Mbps links and isolated 200 ms link stalls.
+    Under real WAN bandwidth cliffs, however, unbounded in-flight video streams wedge BabelFish's shared
+    congestion window, causing 15.6 to 120.5 s tail audio delay and zero video recovery after bandwidth
+    returns to 5 Mbps, while realistic jitter pins BabelFish's reactive playout buffer at its 80 ms tick
+    floor with zero compute savings. These failures pinpoint four open cross-layer problems that require
+    co-designing wide-area transport framing with server-side multimodal serving engines.
+  url: https://arxiv.org/abs/2612.30159
+  pdf_url: https://arxiv.org/pdf/2612.30159v1
+  version: v1
+fetched: '2026-12-21'
+llm_decision: summary_only

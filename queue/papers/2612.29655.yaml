@@ -1,0 +1,41 @@
+id: paper:arxiv:2612.29655
+status: reviewed
+score: 4
+track: self_improvement
+matched:
+- ref: codec:Opus
+  count: 1
+  weight: 3
+- ref: concept:AlphaEvolve
+  count: 1
+  weight: 1
+meta:
+  title: 'MARCO: Multi-Agent Research-and-Coding for Algorithm Optimization using External Knowledge'
+  authors:
+  - Sandeep Nishad
+  - Venkatraman Ramakrishna
+  - Akshar Kaul
+  - Jayant Kalagnanam
+  - Andrea Giovannini
+  published: '2026-12-04'
+  updated: '2026-12-04'
+  categories:
+  - cs.MA
+  - cs.AI
+  - cs.NE
+  abstract: 'We propose MARCO, a methodology for multi-agent-driven algorithm optimization that explicitly
+    separates the research phase (literature survey and design of proposal alternatives via the agent''s
+    web search and document reading tools) from the coding phase (implement, benchmark, and reason about
+    the result). The system comprises 4 agents: research, coding, evaluator and a reviewer agent. This
+    contrasts with evolutionary code-search systems such as AlphaEvolve and its open-source counterparts
+    OpenEvolve, SimpleTES and SkyDiscover AdaEvolve and EvoX, which couple the same language model directly
+    to a program mutator. We instantiate the methodology on the GPU optimization of LZ4 lossless compression,
+    starting from the upstream open-source CPU reference and targeting the closed-source nvCOMP-LZ4 codec
+    as baseline. Driven by Claude Opus-4.8 through Claude Code, we report two generated GPU kernels that
+    exceed nvCOMP by $2\times$ (compress) and $2.06-5.36\times$ (decompress) in geometric mean across
+    42 datasets.'
+  url: https://arxiv.org/abs/2612.29655
+  pdf_url: https://arxiv.org/pdf/2612.29655v1
+  version: v1
+fetched: '2026-12-21'
+llm_decision: summary_only

@@ -1,0 +1,74 @@
+id: paper:arxiv:2612.30693
+type: paper
+title: Learning Dynamics for Feedback-Aware Recursive Self-Improvement
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.30693v1
+  url: https://arxiv.org/abs/2612.30693
+  pdf_url: https://arxiv.org/pdf/2612.30693v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-18'
+  collected: '2026-12-21'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: PRELUDE-RFT 在匹配总算力下较 Iterative RFT 提升累积准确率增益 ∑Δ：Qwen3-4B-Base 提升 28.37 个百分点，OLMo-3-7B-Base
+    提升 21.98 个百分点。
+  confidence: reported
+  metrics:
+  - name: ∑Δ 提升幅度
+    value: 28.37 个百分点
+    scope: PRELUDE-RFT vs Iterative RFT，Qwen3-4B-Base，七个数学推理基准，匹配总算力
+  - name: ∑Δ 提升幅度
+    value: 21.98 个百分点
+    scope: PRELUDE-RFT vs Iterative RFT，OLMo-3-7B-Base，七个数学推理基准，匹配总算力
+  evidence: abstract（初筛，未读全文）
+- statement: PRELUDE-GRPO 在匹配总算力下较 GRPO 提升累积准确率增益 ∑Δ：Qwen3-4B-Base 提升 34.99 个百分点，OLMo-3-7B-Base 提升 31.28
+    个百分点。
+  confidence: reported
+  metrics:
+  - name: ∑Δ 提升幅度
+    value: 34.99 个百分点
+    scope: PRELUDE-GRPO vs GRPO，Qwen3-4B-Base，七个数学推理基准，匹配总算力
+  - name: ∑Δ 提升幅度
+    value: 31.28 个百分点
+    scope: PRELUDE-GRPO vs GRPO，OLMo-3-7B-Base，七个数学推理基准，匹配总算力
+  evidence: abstract（初筛，未读全文）
+- statement: 理论结果：证明在完全正确的解之间仍可发生一阶排序反转；在显式 softmax 自训练族中导出误差界以认证最优选择，并给出相对穷举评估的成本节省准则。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出PRELUDE：用学习动力学沿共享参考续写预测RSI候选更新的未来表现，预算内择优续训，大幅提升参数级自我改进收益。
+  abstract_zh: 语言模型可通过反复生成并学习经验证的解实现参数级递归自我改进（RSI），每轮更新后的学习者即生成下一轮监督。预算受限下的更新选择需考虑学习者与其材料间的反馈效应，仅凭即时或共享材料评估会失效，穷举评估又造成重复训练。PRELUDE
+    利用学习动力学沿一条共享参考续写传播学习者与材料的影响以预测未来性能，每轮最多续训一个候选。理论上证明在全正确解之间可发生一阶排序反转，并在显式 softmax 自训练族中导出认证最优选择的误差界与相对穷举评估的成本准则。在七个数学推理基准、匹配总算力下，Qwen3-4B-Base
+    与 OLMo-3-7B-Base 上 PRELUDE-RFT 较 Iterative RFT 提升 ∑Δ 28.37/21.98 个百分点，PRELUDE-GRPO 较 GRPO 提升 34.99/31.28
+    个百分点。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 自我改进域重要方法论文：针对参数级RSI预算受限更新选择提出学习动力学方法并给出理论保证与显著实证增益，非核心域按基准仅初筛收录。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-21'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 面向反馈感知递归自我改进的学习动力学
+relations:
+- type: same_topic
+  ref: paper:arxiv:2505.19475
+  note: 同属参数级RSI循环中的更新/样本选择问题，PRELUDE以学习动力学预测替代验证驱动筛选
+- type: same_topic
+  ref: paper:arxiv:2610.09239
+  note: 同关注RSI循环中的选择噪声与排序问题，PRELUDE证明一阶排序反转
+- type: same_topic
+  ref: paper:arxiv:2611.40416
+  note: 同为自改进循环的接受/择优模型，PRELUDE从学习动力学角度做预算受限选择
+- type: same_topic
+  ref: paper:arxiv:2210.11610
+  note: LLM参数级自我改进的思想源头，PRELUDE属其迭代式后继工作

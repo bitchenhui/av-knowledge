@@ -1,0 +1,52 @@
+id: paper:arxiv:2612.30342
+type: paper
+title: Higher Order Gaussian Splatting
+domain: immersive_media
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.30342v1
+  url: https://arxiv.org/abs/2612.30342
+  pdf_url: https://arxiv.org/pdf/2612.30342v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-18'
+  collected: '2026-12-21'
+entities:
+- ref: concept:3DGS
+  role: subject
+- ref: concept:SuperResolution
+  role: uses
+claims:
+- statement: HOGS将高斯splats与厄米特多项式堆叠相乘，可表达斑点、边缘、线条等基元形状，提升单个splats的表示复杂度。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 在相同splats数量下，加入高阶多项式的HOGS在2D与3D超分辨率任务上均优于普通高斯泼溅的重建质量。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 通过提高单个splats复杂度减少所需splats总数，可缓解基于token的注意力机制二次复杂度开销。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 用Hermite多项式堆叠增强高斯泼溅单元表达能力，同数量splats下提升重建质量。
+  abstract_zh: 论文回顾了高斯泼溅自2023年以来的发展，指出其近年已被直接拟合稠密数据以生成稀疏表示，可用于压缩与实时渲染。由于transformer处理splats时注意力成本随token数二次增长，提高单个splats的复杂度可在更少数量下达到同等重建质量。受高斯-厄米特矩与厄米特变换启发，作者提出高阶高斯泼溅（HOGS）：将高斯splats乘以厄米特多项式堆叠，使其能够表达斑点、边缘、线条等基元形状。在2D与3D超分辨率任务上验证，结果表明相同splats数量下加入高阶多项式可提升重建质量。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 提出高阶高斯泼溅（3DGS表示改进），属沉浸式与三维域，按规则仅作摘要收录。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-21'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 高阶高斯泼溅（HOGS）
+relations:
+- type: same_topic
+  ref: paper:arxiv:2501.12060
+  note: 同样将（2D）高斯泼溅作为稠密数据的稀疏压缩/表示手段
+- type: same_topic
+  ref: paper:arxiv:2408.14823
+  note: 同属3DGS表示与自适应流式传输方向
+- type: same_topic
+  ref: paper:arxiv:2609.14129
+  note: 同属基于2D高斯泼溅的视频压缩表示方向

@@ -1,0 +1,43 @@
+id: paper:arxiv:2612.29975
+status: skipped
+score: 0
+track: quality_assessment
+matched: []
+meta:
+  title: 'FIRE: Adapting Referring Video Object Segmentation to Egocentric Videos via FIlter-REfine'
+  authors:
+  - Keshen Zhou
+  - Zhuqiang Lu
+  - Yu Luo
+  - Hui Ye
+  - Xiu-Chuan Li
+  - Lintao Wang
+  - Kun Hu
+  - Zhiyong Wang
+  published: '2026-12-18'
+  updated: '2026-12-18'
+  categories:
+  - cs.CV
+  - cs.MM
+  abstract: 'Referring Video Object Segmentation (RVOS) models achieve strong performance on exocentric
+    videos but suffer substantial performance degradation in egocentric videos. We find that this degradation
+    largely stems from distinct temporal patterns in the two settings: while target objects tend to remain
+    continuously visible with smooth changes in appearance and position in exocentric videos, they frequently
+    disappear and reappear with abrupt changes in egocentric videos. RVOS models tend to produce false-positive
+    predictions when targets disappear and inaccurate segmentation masks when they reappear. Mainstream
+    RVOS models exploit temporal information primarily through memory banks, which retain model predictions
+    on selected frames as references to guide segmentation throughout the video. The volatile temporal
+    patterns of egocentric videos place great demands on reference quality. To track and segment target
+    objects amid abrupt changes across frames, we need references that not only contain reliable predictions
+    but also provide effective guidance across substantial temporal changes. Motivated by this insight,
+    we propose FIRE (FIlter--REfine), a framework that adapts RVOS models to egocentric videos by improving
+    reference selection at test time. FIlter leverages target-presence information encoded in vision-language
+    aligned features to exclude frames where the target is likely absent. REfine further identifies suitable
+    references among the remaining candidates by evaluating bidirectional propagation consistency. With
+    such references, RVOS models can better suppress false-positive predictions during target absence
+    and accurately recover the target upon its reappearance, thereby substantially improving performance
+    in egocentric scenarios.'
+  url: https://arxiv.org/abs/2612.29975
+  pdf_url: https://arxiv.org/pdf/2612.29975v1
+  version: v1
+fetched: '2026-12-21'

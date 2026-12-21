@@ -1,0 +1,59 @@
+id: paper:arxiv:2612.29880
+type: paper
+title: 'Quality Signal Is Already There: Training-Free Cross-Domain IQA by Amplifying latent Quality Direction
+  in Frozen CLIP'
+domain: quality_assessment
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.29880v1
+  url: https://arxiv.org/abs/2612.29880
+  pdf_url: https://arxiv.org/pdf/2612.29880v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-18'
+  collected: '2026-12-21'
+entities:
+- ref: concept:IQA
+  role: subject
+- ref: concept:TrainingFree
+  role: uses
+- ref: metric:MOS
+  role: measured_by
+claims:
+- statement: 独立估计的质量方向跨异构IQA数据集非随机对齐并集中于少数共享分量，质量信号仅占冻结CLIP整体特征能量的小部分，属潜在而非缺失。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 从可访问合成源实例化的质量方向可作为可迁移先验，在未见域中强化质量相关分量，而无需复现各目标域分布。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 所提免训练方法在合成、留出算法、真实及AIGC基准上一致提升冻结CLIP基线，并与有训练的跨域及VLM-based IQA方法具竞争力，且无需目标域数据、参数优化或额外模块。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 发现冻结CLIP中已内嵌可迁移质量方向，提出免训练的特征放大框架实现跨域IQA，无需目标域数据即媲美有训练方法。
+  abstract_zh: 论文发现冻结CLIP中独立估计的质量方向跨异构IQA数据集非随机对齐、集中于少数共享分量，说明感知质量是潜在存在但被默认相似度空间低估的信号。据此提出质量方向特征放大框架：通过对比高/低质量特征质心构建源域实例化的质量方向，有MOS时用主观评分，无MOS时按合成失真与原始参考的亲和度排序构建。推理时用该源域先验放大图像与文本特征后再做余弦相似度读出，全程无需目标域数据、参数优化或额外模块。免训练方法即可与有训练的跨域及VLM-based
+    IQA方法竞争，并在合成、留出算法、真实及AIGC基准上一致提升冻结CLIP基线。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 跨域图像质量评估(IQA)论文，属质量评估域而非核心编码域，按收录基准仅给 summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-21'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 质量信号本已存在：通过放大冻结CLIP中的潜在质量方向实现免训练跨域图像质量评估
+relations:
+- type: same_topic
+  ref: paper:arxiv:2612.19151
+  note: 均研究视觉嵌入空间中的质量方向/可排序性用于IQA
+- type: same_topic
+  ref: paper:arxiv:2601.08311
+  note: 均借助视觉-语言模型(LMM/VLM)提升图像质量评估能力
+- type: same_topic
+  ref: paper:arxiv:2601.05741
+  note: 同为免训练(training-free)质量评估路线
+- type: same_topic
+  ref: paper:arxiv:2605.24553
+  note: 同属IQA方法体系，关注多粒度图像质量评估
