@@ -1,0 +1,43 @@
+id: paper:arxiv:2612.34177
+status: skipped
+score: 0
+track: audio_coding
+matched: []
+meta:
+  title: 'FlowVQ: A Flow-based Speech Quantification and Reconstruction Method for Neural Codec in Speech
+    Communication'
+  authors:
+  - Yifan Liao
+  - Gang Li
+  - Chenyu Liu
+  - Xingwei Sun
+  - Yadong Niu
+  - Heinrich Dinkel
+  - Yuhong Yang
+  - Weiping Tu
+  - Jian Luan
+  published: '2026-12-21'
+  updated: '2026-12-21'
+  categories:
+  - eess.AS
+  - cs.SD
+  abstract: In speech communication, there is a longstanding trade-off between low bitrates and high speech
+    quality, and neural speech codecs have emerged as a key technique for alleviating this conflict. However,
+    mainstream codecs heavily rely on residual vector quantization (RVQ), whose stage-wise nearest-neighbor
+    assignment inherently leads to inefficient bandwidth utilization and cumulative quantization errors.
+    To overcome the intrinsic limitations of RVQ, we propose FlowVQ, a generative feature-space quantization
+    strategy that replaces the multi-layer hierarchy with synergy of a single-layer codebook and conditional
+    flow matching (CFM). Specifically, we design a Zipformer-based vector field estimator only conditioned
+    on discrete primary vectors, which is subsequently optimized via masking strategies and multi-domain
+    fine-tuning to minimize generation mismatch and ensure high acoustic fidelity. Serving as a plug-and-play
+    enhancement module, FlowVQ seamlessly integrates into existing pretrained backbones, such as X-Codec
+    and DAC. Extensive experiments demonstrate that our approach achieves superior comprehensive performance
+    across various objective metrics at equivalent bitrates. Most notably, at an ultra-low bitrate of
+    just 0.5 kbps, FlowVQ_X-Codec achieves a UTMOS of 4.1804, surpassing both the 4~kbps full-RVQ baseline
+    and even the ground-truth audio in perceptual listening quality. By mitigating the perception-distortion
+    trade-off, FlowVQ drastically reduces bandwidth consumption while delivering exceptional speech quality.
+    Code and models are available at https://github.com/fsijphfsfhuiawe/FlowVQ.
+  url: https://arxiv.org/abs/2612.34177
+  pdf_url: https://arxiv.org/pdf/2612.34177v1
+  version: v1
+fetched: '2026-12-22'

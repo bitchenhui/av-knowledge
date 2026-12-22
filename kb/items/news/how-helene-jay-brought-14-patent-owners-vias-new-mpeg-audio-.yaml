@@ -9,30 +9,30 @@ source:
   url: https://www.iam-media.com/article/how-helene-jay-brought-14-patent-owners-vias-new-mpeg-audio-pool
 time:
   published: '2026-12-16'
-  collected: '2026-12-21'
+  collected: '2026-12-22'
 entities:
 - ref: org:MPEG
   role: subject
 claims:
-- statement: Via LA设立了新的MPEG Audio专利池
+- statement: Via LA 成立了新的 MPEG Audio 专利池
   confidence: inferred
   evidence: abstract（初筛，未读全文）
-- statement: 14家专利权人已加入该MPEG Audio专利池
+- statement: 该专利池已吸纳 14 家专利权人
   confidence: inferred
   evidence: abstract（初筛，未读全文）
-- statement: Hélène Jay在促成专利权人加入过程中发挥了关键作用
+- statement: Hélène Jay 在促成专利权人加入过程中发挥了关键作用
   confidence: inferred
   evidence: abstract（初筛，未读全文）
 summaries:
-  one_liner_zh: Via LA新设MPEG Audio专利池，Hélène Jay促成14家专利权人加入。
-  abstract_zh: 据IAM报道，Via LA成立新的MPEG Audio专利池，由Hélène Jay主导促成14家专利权人加入。仅凭标题可知专利池设立与加入方数量，具体许可条款未披露。
+  one_liner_zh: Via LA 成立 MPEG Audio 新专利池，Hélène Jay 促成 14 家专利权人加入。
+  abstract_zh: 据 IAM 报道，Via LA 新设立了 MPEG Audio 专利池，在 Hélène Jay 的推动下已有 14 家专利权人加入。许可费率、许可范围等细节标题未披露，不作推断。
 assessment:
   relevance: high
   decision: summary_only
-  reason: 新闻涉及Via LA新设MPEG Audio专利池及专利权人加入，与专利池许可生态直接相关。
+  reason: 新闻涉及Via LA新成立的MPEG Audio专利池及14家专利权人加入，属专利池与许可生态动态。
   reviewer: glm-5.3-flash(llm_review)
 provenance:
-  created: '2026-12-21'
+  created: '2026-12-22'
   actor: pipeline-v0
   pipeline: llm_review
-title_zh: IAM：Hélène Jay如何将14家专利权人引入Via新设的MPEG Audio专利池
+title_zh: IAM：Hélène Jay 如何为 Via 的新 MPEG Audio 专利池引入 14 家专利权人

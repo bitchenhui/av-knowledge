@@ -1,0 +1,84 @@
+id: paper:arxiv:2612.32951
+type: paper
+title: 'EvoPart: An Open, Lightweight, and Strong Hypergraph Partitioner Evolved with LLM Coder'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.32951v1
+  url: https://arxiv.org/abs/2612.32951
+  pdf_url: https://arxiv.org/pdf/2612.32951v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-20'
+  collected: '2026-12-22'
+entities:
+- ref: concept:AlphaEvolve
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: 在ISPD98与Titan23全部基准上，EvoPart的割质量比KaHyPar低5.5%，且墙钟时间仅为其70%。
+  confidence: reported
+  metrics:
+  - name: cut降低
+    value: 5.5%
+    scope: 相对KaHyPar，ISPD98+Titan23共40实例（30个演化未见）
+  - name: 墙钟时间比
+    value: 70%
+    scope: 相对KaHyPar
+  evidence: abstract（初筛，未读全文）
+- statement: 在相同基准上，EvoPart的割比hMETIS低5.1%，墙钟时间约相当。
+  confidence: reported
+  metrics:
+  - name: cut降低
+    value: 5.1%
+    scope: 相对hMETIS，ISPD98+Titan23基准
+  - name: 墙钟时间
+    value: 约相同
+    scope: 相对hMETIS
+  evidence: abstract（初筛，未读全文）
+- statement: EvoPart为1186行单线程C++单文件求解器，代码量较KaHyPar（约27000行）少22.5倍。
+  confidence: reported
+  metrics:
+  - name: 代码行数
+    value: 1186 行
+    scope: 单线程C++单文件
+  - name: 代码缩减
+    value: 22.5x
+    scope: 相对KaHyPar约27000行
+  evidence: abstract（初筛，未读全文）
+- statement: 从割为KaHyPar 97倍的轮转初始程序出发，单次200迭代演化即达到上述性能。
+  confidence: reported
+  metrics:
+  - name: 初始割倍数
+    value: 97x
+    scope: 初始轮转程序相对KaHyPar
+  - name: 演化迭代数
+    value: '200'
+    scope: 单次运行
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 基于OpenEvolve演化整个求解器得到1186行C++的EvoPart，割低于KaHyPar/hMETIS且更快更轻量。
+  abstract_zh: 针对超图划分（VLSI物理设计、科学计算与LLM基础设施中的NP难问题）缺乏既开放又轻量强大的工具，作者基于AlphaEvolve的开源对应物OpenEvolve构建了演化整个求解器而非单个启发式的harness：按运行时间与跨k相对强度将程序放入MAP-Elites网格、以划分指纹去重，并把每实例割与墙钟时间反馈进提示。从割为KaHyPar
+    97倍的轮转初始程序出发，200次迭代即产出EvoPart——1186行单线程C++单文件，代码量较KaHyPar少22.5倍。在ISPD98与Titan23全部40个基准实例（其中30个为演化未见）上，割比KaHyPar低5.5%且墙钟时间仅为其70%，比hMETIS低5.1%而时间相当。其含新的对冲式粗化技术（重启中赛跑网尺寸优先级相反的两个粗化），并以V-cycle、流细化与从零多级二分重划每一对最终块，划分器与harness均已开源。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 属LLM编码智能体演化求解器（AlphaEvolve/OpenEvolve路线）的自我改进AI工作，与音视频技术无直接关联，按非核心域收录为初筛摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-22'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: EvoPart：用LLM编码智能体演化出的开放、轻量且强大的超图划分器
+relations:
+- type: same_topic
+  ref: paper:arxiv:2506.13131
+  note: 同为AlphaEvolve编码智能体算法发现路线，本文基于其开源对应物OpenEvolve演化完整求解器
+- type: same_topic
+  ref: paper:arxiv:2605.15221
+  note: 同属编码智能体harness工程与算法自动发现主题
+- type: same_topic
+  ref: paper:arxiv:2511.20987
+  note: 同为基于OpenEvolve的程序演化与自动算法设计研究

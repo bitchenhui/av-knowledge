@@ -1,0 +1,67 @@
+id: paper:arxiv:2612.32345
+type: paper
+title: 'MUSEA: Towards Sample-Efficient Recursive Self-Improvement in Algorithm Synthesis'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.32345v1
+  url: https://arxiv.org/abs/2612.32345
+  pdf_url: https://arxiv.org/pdf/2612.32345v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-19'
+  collected: '2026-12-22'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: MUSEA 在树搜索循环中协调负责提议生成、评估与实现的专业化智能体，实现样本高效的算法合成递归自我改进。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: Branch-Global Memory（BGM）将过往扩展蒸馏为紧凑的局部与全局经验，并维护校准的评审标准，逐步改进提议生成与评估。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 在数学发现、组合优化与机器学习任务上的评估显示 MUSEA 取得有前景的结果且样本效率强。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 现有算法合成框架普遍样本效率低下，缺乏实现前的显式任务规划与候选评估以及搜索中的有效自我改进机制。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出多智能体自进化框架 MUSEA，以树搜索与分支-全局记忆实现样本高效的算法合成递归自我改进。
+  abstract_zh: MUSEA 是一个面向算法合成的样本高效递归自我改进（RSI）框架，针对现有框架缺乏显式任务规划、实现前候选评估及搜索中自我改进机制的问题。该框架在树搜索循环中协调专业化智能体，分别承担提议生成、评估与实现。为支持搜索过程中的自我改进，Branch-Global
+    Memory（BGM）将过往扩展蒸馏为紧凑的局部与全局经验，并维护校准的评审标准，从而持续改进提议生成与评估质量。在数学发现、组合优化与机器学习三类任务上的评估显示出有前景的结果与强样本效率。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 算法合成中的递归自我改进（RSI）核心论文，属自我改进域，与音视频核心域无关，按基准仅初筛摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-22'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: MUSEA：面向算法合成中样本高效的递归自我改进
+relations:
+- type: same_topic
+  ref: paper:arxiv:2401.02051
+  note: 同属 LLM 驱动的自动算法/启发式设计研究线，MUSEA 强调样本效率改进
+- type: same_topic
+  ref: paper:arxiv:2506.13131
+  note: 同为编码智能体进行算法发现与优化（AlphaEvolve 类）
+- type: same_topic
+  ref: paper:arxiv:2310.02304
+  note: 同为递归自我改进的代码/算法生成（STOP）
+- type: same_topic
+  ref: paper:arxiv:2505.12285
+  note: 同为算法与语言模型协同进化的自动启发式设计（CALM）
+- type: same_topic
+  ref: paper:arxiv:2508.03082
+  note: 同属基于 LLM 的启发式自动设计进化方法（EoH-S）
+- type: same_topic
+  ref: paper:arxiv:2412.14995
+  note: 同属 LLM 驱动启发式设计进化框架（HSEvo）

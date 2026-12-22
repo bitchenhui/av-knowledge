@@ -1,0 +1,17 @@
+id: standard_proposal:jvet:m209-AS0063
+kind: jvet
+status: skipped
+score: 0
+matched: []
+meta:
+  docnum: JVET-AS0063
+  mpeg_num: m79285
+  title: 'AHG9: [GSC] Adaptive Quantization of Gaussian Splats SH components signalling in the GSI SEI
+    message'
+  authors: M. S. Khan Gul, C. Schinabeck, L. Müller, J. Keinert (Fraunhofer IIS)
+  meeting: 2027-01-Brisbane
+  meeting_date: '2027-01-13'
+  url: https://jvet-experts.org/doc_end_user/current_document.php?id=17457
+  zip_url: null
+  is_ahg: false
+fetched: '2026-12-22'

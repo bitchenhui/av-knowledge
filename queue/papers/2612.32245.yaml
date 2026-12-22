@@ -1,0 +1,40 @@
+id: paper:arxiv:2612.32245
+status: skipped
+score: 1
+track: self_improvement
+matched:
+- ref: concept:SelfImprovement
+  count: 3
+  weight: 1
+meta:
+  title: 'Skill-$π$: Skill-Policy Co-Evolution for Self-Improving Multimodal Reasoning'
+  authors:
+  - Pingyi Miao
+  - Xianlai Chen
+  - Yunbo Wang
+  - Yuxin Peng
+  published: '2026-12-19'
+  updated: '2026-12-19'
+  categories:
+  - cs.AI
+  abstract: Post-training with explicit reasoning trajectories is important for enhancing the reasoning
+    capabilities of Multimodal Large Language Models (MLLMs). However, obtaining high-quality reasoning
+    trajectories typically requires costly human annotation or supervision from stronger external models.
+    To reduce this cost, self-improvement paradigms have emerged, enabling models to generate, verify,
+    and learn from their own reasoning experience. Despite their effectiveness, existing self-improvement
+    methods remain largely trajectory-centric, repeatedly consuming sample-specific reasoning trajectories
+    while leaving persistently unresolved samples with little contribution to subsequent improvement.
+    In this work, we introduce Skill-$π$, \textit{a \textbf{skill}-\textbf{p}ol\textbf{i}cy co-evolution
+    framework that turns self-generated multimodal experience into reusable reasoning skills and continuously
+    expands their capability coverage.} In Skill-$π$, a shared MLLM policy jointly performs skill selection,
+    utilization, and evolution, with stage-specific credit assignment yielding learning signals according
+    to the downstream consequences of each decision. The newly-recovered successful experience further
+    improves the parametric policy and evolves the skill library, allowing reusable skills and the policy
+    to improve iteratively across evolution rounds. Experiments show that Skill-$π$ achieves up to $3\times$
+    higher evolutionary efficiency and $2.7\times$ greater data efficiency than existing self-improvement
+    methods. Across diverse benchmarks spanning mathematical, chart/document, and general multimodal reasoning,
+    Skill-$π$ also achieves stronger performance against representative multimodal reasoning models.
+  url: https://arxiv.org/abs/2612.32245
+  pdf_url: https://arxiv.org/pdf/2612.32245v1
+  version: v1
+fetched: '2026-12-22'

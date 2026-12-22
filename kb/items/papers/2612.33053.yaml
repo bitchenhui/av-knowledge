@@ -1,0 +1,60 @@
+id: paper:arxiv:2612.33053
+type: paper
+title: 'From Failures to Evolution: Behavioral Rubrics for Self-Evolving Agent Harnesses'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.33053v1
+  url: https://arxiv.org/abs/2612.33053
+  pdf_url: https://arxiv.org/pdf/2612.33053v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-20'
+  collected: '2026-12-22'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: RHE 在 SWE-bench Verified 与 AppWorld 两个基准上、跨三个骨干模型，持续优于现有 harness 进化方法与经验型自改进方法。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 在 SWE-bench Verified 上发现的行为准则可有效迁移到 AppWorld 环境，表明行为准则支持跨环境泛化的 harness 进化，而非轨迹特定优化。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 行为准则作为执行证据与 harness 修改之间实现无关的接口，将行为目标与提示、记忆、工具、中间件等具体实现解耦，一条准则可指导同一行为需求的多种实现。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 分层经验记忆保留执行证据、行为准则与历史实现间的溯源关系，实现跨进化迭代的持续复用。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出准则引导的 harness 进化（RHE），以行为准则为中间接口将行为目标与具体实现解耦，在 SWE-bench Verified 与 AppWorld 上超越现有自进化方法。
+  abstract_zh: 论文指出 LLM 智能体依赖管理上下文、工具与执行策略的外部 harness，自动化 harness 进化为不更新模型参数的递归自我改进（RSI）提供可行路径，但现有方法缺少分离'该做什么'与'如何实现'的中间行为规范。为此提出准则引导的
+    harness 进化（RHE），将行为准则作为执行证据与 harness 修改之间实现无关的接口，覆盖提示、记忆、工具与中间件等实现层面，一条准则可指导同一行为需求的多种实现。分层经验记忆保留执行证据、行为准则与历史实现间的溯源关系，支持跨迭代持续复用。在
+    SWE-bench Verified 与 AppWorld 上跨三个骨干模型评估，RHE 持续优于现有 harness 进化与经验型自改进方法；跨环境迁移实验显示在 SWE-bench Verified
+    上发现的准则可有效迁移至 AppWorld，证明行为准则支持超出轨迹特定优化的泛化性 harness 进化。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 直接属于 RSI/智能体外壳进化主题：提出行为准则作为实现无关接口引导 harness 自进化，是自我改进域核心工作，按基准仅 summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-22'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 从失败到进化：面向自进化智能体外壳的行为准则
+relations:
+- type: same_topic
+  ref: paper:arxiv:2610.15708
+  note: 同为面向编码智能体的行为规范/准则驱动递归自我改进（RSI）
+- type: same_topic
+  ref: paper:arxiv:2604.21725
+  note: 同为开放环境下智能体外壳自进化研究
+- type: same_topic
+  ref: paper:arxiv:2601.15808
+  note: 同为准则引导的智能体自进化，本文将准则用于 harness 进化接口

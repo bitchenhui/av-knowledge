@@ -1,0 +1,20 @@
+id: standard_proposal:jvet:m208-AR1012
+kind: jvet
+status: skipped
+score: 1
+matched:
+- ref: org:JVET
+  count: 1
+  weight: 1
+meta:
+  docnum: JVET-AR1012
+  mpeg_num: m79143
+  title: Overview of IT systems, and assets for conformance testing, software, and test materials used
+    in JVET
+  authors: J.-R. Ohm, I. Moccagatta, K. Sühring, M. Wien
+  meeting: 2026-10-Hangzhou
+  meeting_date: '2026-10-17'
+  url: https://jvet-experts.org/doc_end_user/current_document.php?id=17440
+  zip_url: https://jvet-experts.org/doc_end_user/doc_end_user/documents/44_Hangzhou/wg11/JVET-AR1012-v1.zip
+  is_ahg: false
+fetched: '2026-12-22'

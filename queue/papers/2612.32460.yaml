@@ -1,0 +1,45 @@
+id: paper:arxiv:2612.32460
+status: skipped
+score: 2
+track: video_image_coding
+matched:
+- ref: concept:LLM
+  count: 1
+  weight: 1
+- ref: concept:TrainingFree
+  count: 1
+  weight: 1
+meta:
+  title: 'CoGCo: Codec Guided Training-free Video-LLM Token Compressor'
+  authors:
+  - Yidan Shen
+  - Edward Ratner
+  - Zhipeng Cai
+  - Aakash Agarwal
+  - Daryl Alfaro
+  - Yu Wen
+  - Xin Fu
+  - Renjie Hu
+  published: '2026-12-15'
+  updated: '2026-12-15'
+  categories:
+  - cs.CV
+  - cs.LG
+  - eess.IV
+  abstract: Video Large Language Models (Video LLMs) process thousands of visual tokens from sampled frames,
+    making redundant video representations a major source of inference cost. Training-free video token
+    compression must preserve persistent scene context and subtle temporal changes, yet token saliency
+    alone does not reveal which information requires an additional representative. We present \method,
+    which exploits the structure of standard video codecs to separate these complementary responsibilities.
+    Reference-frame tokens establish semantic anchors through attention- and diversity-aware selection,
+    supplemented by reference locations supported by subsequent updates. Prediction-frame selection combines
+    camera-compensated motion vectors, residuals, and within-frame diversity to preserve complementary
+    temporal evidence. It excludes a small fraction of the highest-attention tokens from independent selection,
+    as our analysis suggests that such features primarily capture overall semantic context rather than
+    fine-grained updates. Moreover, we leverage codec frame packets to efficiently allocate the token
+    budget. Across five benchmarks and five backbones, \method achieves higher aggregate accuracy than
+    the SOTA training-free compression baselines at evaluated retention settings of 15%, 20%, and 25%.
+  url: https://arxiv.org/abs/2612.32460
+  pdf_url: https://arxiv.org/pdf/2612.32460v1
+  version: v1
+fetched: '2026-12-22'

@@ -1,0 +1,40 @@
+id: paper:arxiv:2612.34640
+status: skipped
+score: 1
+track: audio_coding
+matched:
+- ref: concept:NeuralAudioCodec
+  count: 2
+  weight: 1
+meta:
+  title: 'Which Partials Move: A 12-TET Pull Above the Band Edge of a Neural Codec Decoder'
+  authors:
+  - Shivam Chauhan
+  - Nikhil Ranjan
+  published: '2026-12-21'
+  updated: '2026-12-21'
+  categories:
+  - cs.SD
+  abstract: 'Neural synthesis pulls output tuning toward 12-TET, as recently reported for mel-to-audio
+    vocoders. We ask where inside a neural audio codec that happens. At low bitrate a decoder transmits
+    a tone''s lower partials and invents the rest above a band edge that rises with bitrate within a codec.
+    The transmitted fundamental stays put through EnCodec, whereas the vocoder we measure moves it by
+    3.1 cents (a cent is a hundredth of a semitone). The invented partials land most of the way onto the
+    harmonic ladder of the nearest 12-TET pitch, and a pitch estimator fitting across the edge averages
+    them, reporting a displacement no partial underwent: a median of 4.37 cents over twenty-four stimuli.
+    Where the invented partials land follows the decoder''s fine-tuning corpus. When only EnCodec''s decoder
+    is fine-tuned, so that every arm reads bit-identical tokens, retuning its corpus by 33 cents moves
+    the decoder''s grid by 32.7 +/- 2.8 cents at seed-level spread, while grid-preserving resamplings
+    leave it in place. Classical codecs show no pull. At a 440 Hz reference six of eleven measurable neural
+    conditions show the effect, four by more than five cents across two codec families and under every
+    variance treatment; the other two fall below their own detection floors. The practical exposure falls
+    on full-band harmonic fitting, ours more than salience-based tools. After one round trip, 22 of 200
+    Carnatic and 11 of 60 Turkish makam recordings switch to fitting 12-TET better than their own corpus''s
+    measured degrees, while a period tracker is largely spared. The remedy is simple where it applies:
+    fit no partial above the edge, leaving margin below it in tools that weight the upper spectrum more
+    heavily than ours. The band-edge account replaced a pre-registered one that failed, and its registered
+    pass on fifteen fresh checkpoints is a consistency check rather than a confirmation.'
+  url: https://arxiv.org/abs/2612.34640
+  pdf_url: https://arxiv.org/pdf/2612.34640v1
+  version: v1
+fetched: '2026-12-22'
