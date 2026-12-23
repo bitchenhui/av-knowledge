@@ -12,6 +12,7 @@ source:
 time:
   published: '2026-12-04'
   collected: '2026-12-08'
+  updated: '2026-12-23'
 entities:
 - ref: codec:HEVC
   role: subject
@@ -65,6 +66,75 @@ summaries:
   one_liner_zh: 片段级生成式视频编码器：外观仅编码一次、运动以极紧凑时空潜变量表示，在<0.01 bpp下感知率失真显著优于GVC1D。
   abstract_zh: 论文提出ClipFactor，一种片段级生成式视频编解码器，针对clip内与clip间冗余利用不足的问题：每个16帧片段仅用压缩后的中心帧参考编码共享外观一次，同时用一个位置数比原视频少4096倍的3D时空潜变量表示时序变化。重建时通过交叉注意力从参考中检索多尺度外观特征以跨帧复用细粒度视觉细节，并采用解耦的时序记忆为编码与重建分别提供跨片段历史信息。在HEVC
     Class B、UVG和MCL-JCV上的实验表明其感知率失真性能优于现有方法，尤其在0.01 bpp以下：HEVC Class B上相对GVC1D在匹配LPIPS与DISTS时分别取得62.8%和41.0%的BD-rate节省；1080p下解码每帧0.098秒，速度约为GVC1D的2倍。
+  deep_dive: docs/auto/2612.08177.md
+  research_brief:
+    method: We present ClipFac- tor, a clip-level generative video codec that encodes shared appearance
+      once while representing temporal variations in an extremely compact latent space. … By encoding
+      shared appearance only once per clip, Clip- Factor reduces redundant information coding and enables
+      a 4,096-fold reduction in the number of spatiotemporal latent positions while preserving high perceptual
+      quality. … • We develop an appearance-conditioned generative decoder that dynamically retrieves
+      multi-scale reference features through cross-attention, enabling fine-grained detail recon- struction
+      from highly compact motion representations. … We use the center frame to rep- resent shared scene
+      structure, object appearance, and fine textures, and reuse its decoded features throughout recon-
+      struction.
+    findings:
+    - On HEVC Class B, ClipFactor achieves 62.8% and 41.0% BD-rate savings over GVC1D at matched LPIPS
+      and DISTS, respectively.
+    - Across all comparisons, ClipFactor achieves BD-metric gains of 0.001-0.032 in DISTS and 0.024-0.096
+      in LPIPS.
+    - Adding the entropy model (EM) to the baseline (1) yields setting (2), reduc- ing BD-rate increases
+      from 62.5%, 61.2%, and 54.6% to 15.7%, 28.1%, and 19.3% on HEVC-B, UVG, and MCL- JCV, respectively.
+    limitation: '[41]. To address this limitation, our proposed ClipFactor focuses on percep- tual reconstruction
+      and leverages generative priors to recover more realistic visual details under highly constrained
+      bit budgets. … Conclusion In this paper, we present ClipFactor, a generative video compression framework
+      designed for ultra-low bitrates.'
+    evidence:
+      method:
+      - page: 1
+        quote: We present ClipFac- tor, a clip-level generative video codec that encodes shared appearance
+          once while representing temporal variations in an extremely compact latent space.
+      - page: 2
+        quote: By encoding shared appearance only once per clip, Clip- Factor reduces redundant information
+          coding and enables a 4,096-fold reduction in the number of spatiotemporal latent positions while
+          preserving high perceptual quality.
+      - page: 2
+        quote: • We develop an appearance-conditioned generative decoder that dynamically retrieves multi-scale
+          reference features through cross-attention, enabling fine-grained detail recon- struction from
+          highly compact motion representations.
+      - page: 4
+        quote: We use the center frame to rep- resent shared scene structure, object appearance, and fine
+          textures, and reuse its decoded features throughout recon- struction.
+      findings:
+      - - page: 1
+          quote: On HEVC Class B, ClipFactor achieves 62.8% and 41.0% BD-rate savings over GVC1D at matched
+            LPIPS and DISTS, respectively.
+      - - page: 6
+          quote: Across all comparisons, ClipFactor achieves BD-metric gains of 0.001-0.032 in DISTS and
+            0.024-0.096 in LPIPS.
+      - - page: 7
+          quote: Adding the entropy model (EM) to the baseline (1) yields setting (2), reduc- ing BD-rate
+            increases from 62.5%, 61.2%, and 54.6% to 15.7%, 28.1%, and 19.3% on HEVC-B, UVG, and MCL-
+            JCV, respectively.
+      limitation:
+      - page: 3
+        quote: '[41]. To address this limitation, our proposed ClipFactor focuses on percep- tual reconstruction
+          and leverages generative priors to recover more realistic visual details under highly constrained
+          bit budgets.'
+      - page: 8
+        quote: Conclusion In this paper, we present ClipFactor, a generative video compression framework
+          designed for ultra-low bitrates.
+    evidence_schema: anchored_v1
+    source_version: 2612.08177v1
+    review_status: model_extracted
+    source_sha256: af1cf226e0325e6757ba1c4629c267edaa054f4cfc3d0809d3c36d8771e13c53
+    source_locations:
+    - https://arxiv.org/pdf/2612.08177v1#page=1
+    - https://arxiv.org/pdf/2612.08177v1#page=2
+    - https://arxiv.org/pdf/2612.08177v1#page=3
+    - https://arxiv.org/pdf/2612.08177v1#page=4
+    - https://arxiv.org/pdf/2612.08177v1#page=6
+    - https://arxiv.org/pdf/2612.08177v1#page=7
+    - https://arxiv.org/pdf/2612.08177v1#page=8
 assessment:
   relevance: high
   decision: deep_read

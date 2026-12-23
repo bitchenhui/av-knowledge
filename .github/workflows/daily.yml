@@ -58,7 +58,7 @@ jobs:
 
       - name: 深读（每日 3 篇增量消化 deep_read 积压）
         if: ${{ !inputs.archive_only }}
-        run: uv run --with pyyaml --with pymupdf python scripts/deep_read.py --limit 3
+        run: uv run --with pyyaml --with pymupdf python scripts/deep_read.py --limit 3 --candidate-evidence --candidate-compact --explain
 
       - name: 周报、语料、时间线与校验
         if: ${{ !inputs.archive_only }}

@@ -193,6 +193,10 @@ def build_jvet_prompt(rec: dict, entities: dict) -> str:
 
 # ---------- LLM 客户端（Responses / chat-completions 自适应） ----------
 
+class OutputBudgetExceeded(RuntimeError):
+    """Responses explicitly ended with incomplete_details.reason=max_output_tokens."""
+
+
 class LLM:
     def __init__(self, cfg: dict):
         self.base = cfg["base_url"].rstrip("/")
@@ -203,11 +207,17 @@ class LLM:
         self.usage = {"in": 0, "out": 0, "calls": 0}
 
     def chat(self, prompt: str, tier: str = "review", instructions: str | None = None,
-             max_tokens: int | None = None) -> str:
+             max_tokens: int | None = None, *, retry_output_budget: bool = True,
+             single_attempt: bool = False) -> str:
         model = self.models[tier]
-        max_tok = max_tokens or self.req.get("max_output_tokens", 4000)
+        # The review tier's short classification budget must not truncate deep reading.
+        max_tok = max_tokens
+        if max_tok is None and tier != "deep":
+            max_tok = self.req.get("max_output_tokens", 4000)
         system = instructions if instructions is not None else INSTRUCTIONS
-        payload = {"stream": True, "max_output_tokens": max_tok}
+        payload = {"stream": True}
+        if max_tok is not None:
+            payload["max_output_tokens"] = max_tok
         if self.wire == "responses":
             payload.update({"model": model, "input": prompt, "instructions": system})
             effort = self.req.get(f"{tier}_reasoning")
@@ -220,25 +230,29 @@ class LLM:
                                          {"role": "user", "content": prompt}]})
             url = f"{self.base}/chat/completions"
         try:
+            if single_attempt:
+                return self._post_stream(url, payload, attempts=1)
             return self._post_stream(url, payload)
-        except RuntimeError as e:
-            if "INCOMPLETE_OUTPUT" in str(e) and max_tok < 60000:
+        except OutputBudgetExceeded:
+            if retry_output_budget and not single_attempt and max_tok is not None and max_tok < 60000:
                 # max_output_tokens 含推理 token；推理吃光预算时自动升档重试一次
                 bumped = min(max_tok * 2, 60000)
-                print(f"    [输出预算不足({e})] {max_tok} → {bumped} 重试", flush=True)
+                print(f"    [输出预算不足] {max_tok} → {bumped} 重试", flush=True)
                 payload["max_output_tokens"] = bumped
                 return self._post_stream(url, payload)
-            if self.wire == "responses" and ("404" in str(e) or "400" in str(e)):
+            raise
+        except RuntimeError as e:
+            if not single_attempt and self.wire == "responses" and ("404" in str(e) or "400" in str(e)):
                 print("    [wire] responses 不可用，切换 chat/completions", flush=True)
                 self.wire = "chat"
-                return self.chat(prompt, tier, instructions, max_tokens)
+                return self.chat(prompt, tier, instructions, max_tokens, retry_output_budget=retry_output_budget)
             raise
 
-    def _post_stream(self, url: str, payload: dict) -> str:
+    def _post_stream(self, url: str, payload: dict, attempts: int = 5) -> str:
         """SSE 流式：分块持续到达，避免长推理（深读 5-15 分钟）触发读超时。"""
         data = json.dumps(payload).encode()
         last = None
-        for attempt in range(1, 6):
+        for attempt in range(1, attempts + 1):
             try:
                 req = urllib.request.Request(url, data=data, headers={
                     "Authorization": f"Bearer {self.key}",
@@ -281,11 +295,15 @@ class LLM:
                                 usage = ev["usage"]
                             if ev.get("choices") and ev["choices"][-1].get("finish_reason"):
                                 completed = True
+                                if ev["choices"][-1]["finish_reason"] == "length":
+                                    incomplete_reason = "max_output_tokens"
                             for ch in ev.get("choices", []):
                                 parts.append((ch.get("delta") or {}).get("content") or "")
                     if not completed:
                         raise RuntimeError("SSE 流提前结束（无终止事件，输出可能被截断）")
                     self._track(usage)
+                    if incomplete_reason == "max_output_tokens":
+                        raise OutputBudgetExceeded("INCOMPLETE_OUTPUT:max_output_tokens")
                     if incomplete_reason:
                         raise RuntimeError(f"INCOMPLETE_OUTPUT:{incomplete_reason}")
                     out = "".join(parts)
@@ -295,19 +313,23 @@ class LLM:
             except urllib.error.HTTPError as e:
                 body = e.read()[:300].decode(errors="replace")
                 if e.code in (429, 500, 502, 503, 504):
+                    last = f"HTTP {e.code}: {body}"
+                    if attempt == attempts:
+                        break
                     wait = 20 * attempt
                     print(f"    [HTTP {e.code}] 退避 {wait}s", flush=True)
                     time.sleep(wait)
-                    last = f"HTTP {e.code}: {body}"
                     continue
                 raise RuntimeError(f"HTTP {e.code}: {body}") from e
             except Exception as e:  # noqa: BLE001
                 if "INCOMPLETE_OUTPUT" in str(e):
                     raise  # 输出预算问题：同预算重试无意义，交 chat() 升档处理
+                last = repr(e)
+                if attempt == attempts:
+                    break
                 wait = 15 * attempt
                 print(f"    [流中断 {type(e).__name__}] 退避 {wait}s", flush=True)
                 time.sleep(wait)
-                last = repr(e)
         raise RuntimeError(f"流式重试耗尽: {last}")
 
     def _track(self, usage: dict | None) -> None:
