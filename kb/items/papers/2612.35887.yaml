@@ -1,0 +1,77 @@
+id: paper:arxiv:2612.35887
+type: paper
+title: Do LLMs Have Research Taste? An Analysis Using BoLeBench
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.35887v1
+  url: https://arxiv.org/abs/2612.35887
+  pdf_url: https://arxiv.org/pdf/2612.35887v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-21'
+  collected: '2026-12-23'
+entities:
+- ref: concept:LLM
+  role: subject
+- ref: concept:RSI
+  role: uses
+- ref: concept:SelfImprovement
+  role: uses
+claims:
+- statement: 最强判者在 agent-attempt 语料上得分 70.3%，高于九判者多数的 66.4%，但 16 名判者中相邻排名无统计显著差异，结果只能按梯队解读。
+  confidence: reported
+  metrics:
+  - name: 最强判者得分
+    value: 70.3%
+    scope: BoLeBench agent-attempt 语料上的最佳单判者
+  - name: 九判者多数得分
+    value: 66.4%
+    scope: 同上语料的九判者多数基线
+  evidence: abstract（初筛，未读全文）
+- statement: 在从十次尝试中选出最佳一次的任务上，最强判者正确率 36.0%，远高于 10% 的随机水平但仍有很大改进空间。
+  confidence: reported
+  metrics:
+  - name: 十选一正确率
+    value: 36.0%
+    scope: 最强判者
+  - name: 随机基线
+    value: 10%
+    scope: 十选一随机猜测
+  evidence: abstract（初筛，未读全文）
+- statement: 在 AI4AI 且大胆度差距明显的样本对上，'选更大胆者'简单启发式胜过所有基于完整描述的判者；最强判者虽能在该先验不成立的样本对上偏离先验，但偏离频率过低，整体仍不敌始终遵循该启发式。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 发布 BoLeBench 基准，含来自四个语料库的 4,059 对盲测样本；在十个共享锚点对上，人类多数与模型多数做出完全相同的选择（包括相同的三处错误）。
+  confidence: reported
+  metrics:
+  - name: 盲测样本对数
+    value: '4059'
+    scope: 四个语料库合计
+  - name: 共享锚点对数
+    value: '10'
+    scope: 人类与模型多数一致性检验
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出 BoLeBench 基准，以执行结果为真值衡量 LLM 在递归自我改进中挑选研究想法的前瞻判断力。
+  abstract_zh: 论文提出 BoLeBench，用'事后检验前瞻'的方式测量 LLM 的研究品味：多个 agent 在相同算力预算下对同一 ML 研究基线做并行改进尝试，LLM 仅阅读不含结果的缩略描述，预测哪次尝试得分更高，以实际执行结果为真值，无需人工结果标注。基准覆盖五类研究决策、四个信息层级和多维评分轴，并从模型训练截止后的语料构建新条目库。结果显示：在具有明显大胆度差距的
+    AI4AI 对上，'选更大胆者'这一简单启发式胜过所有全描述判者，最强判者也难与之抗衡；16 名判者排行榜上相邻排名无统计显著差异，需按梯队解读。最强判者在 agent-attempt 语料上得分
+    70.3%（九判者多数 66.4%），在十选一任务中正确率 36.0%（随机 10%），说明当前判者的研究品味仍有很大提升空间。作者发布了包含来自四个语料库的 4,059 对盲测样本的 BoLeBench。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 直接研究递归自我改进（RSI）场景下 LLM 的研究品味/前瞻判断力，属自我改进 AI 核心议题，但非视频编码核心域，按基准只给 summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-23'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: LLM 具有研究品味吗？基于 BoLeBench 的分析
+relations:
+- type: same_topic
+  ref: paper:arxiv:2610.22599
+  note: 同为核心问题：LLM 能否在结果未知时预测 ML 实验/尝试的成败，BoLeBench 以并行 rollout 执行结果为真值系统化该能力
+- type: same_topic
+  ref: paper:arxiv:2606.21008
+  note: 同属无人工真值、随模型演进的 LLM 评测基准设计思路

@@ -1,0 +1,49 @@
+id: paper:arxiv:2612.36153
+status: skipped_by_llm
+score: 2
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+- ref: concept:TrainingFree
+  count: 1
+  weight: 1
+meta:
+  title: 'Vision-Language-Action Models are Inherent Verifiers: Test-Time-Scaling via Likelihood-Based
+    Visual Prompting'
+  authors:
+  - Donghwan Kim
+  - Taewook Kang
+  - Hyeonbeom Choi
+  - Jonghyun Choi
+  - Tae-Kyun Kim
+  published: '2026-12-22'
+  updated: '2026-12-22'
+  categories:
+  - cs.CV
+  - cs.AI
+  - cs.LG
+  - cs.RO
+  abstract: Test-time scaling (TTS) has recently emerged as a powerful paradigm for improving Vision-Language-Action
+    (VLA) models without requiring expensive fine-tuning. However, existing TTS approaches typically rely
+    on training external verifiers or are strictly limited to autoregressive action decoders. To address
+    these limitations, we introduce Likelihood-Based Visual Prompting (LVP), a training-free, verifier-free
+    test-time scaling framework and reveal that generalist VLA policies can serve as their own inherent
+    verifiers. LVP first projects action candidates directly into the 2D image space via perspective-aware
+    action projection, overlaying future trajectory and gripper poses as structured visual prompts. We
+    then reframe action verification as an evaluative Visual Question Answering (VQA) task. By prompting
+    the VLA to evaluate the quality of the visually prompted action via a multiple-choice question (e.g.,
+    grading the action from "Poor" to "Excellent"), we leverage the model's internal conditional token
+    likelihoods to compute an expected action quality score for candidate ranking. Furthermore, we introduce
+    an attention-guided token pruning mechanism to alleviate the computational overhead of processing
+    multi-sample visual prompts. By leveraging the visual attention maps generated during the action proposal
+    stage, LVP dynamically discards task-irrelevant visual tokens during the verification phase. In the
+    experiments, LVP improves autoregressive and diffusion/flow-matching based VLA models across diverse
+    simulation and real-world benchmarks.
+  url: https://arxiv.org/abs/2612.36153
+  pdf_url: https://arxiv.org/pdf/2612.36153v1
+  version: v1
+fetched: '2026-12-23'
+llm_decision: skip
+llm_reason: 该文研究机器人 VLA 策略的免训练测试时动作自验证与扩展，属具身智能而非音视频技术；此处 VQA 指视觉问答而非视频质量评估，IQA 匹配为噪声。

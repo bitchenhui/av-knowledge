@@ -1,0 +1,77 @@
+id: paper:arxiv:2612.35479
+type: paper
+title: $R^3$ = RSI Freedom? One Model, Three Roles, and the Ability to Improve the Improver
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.35479v2
+  url: https://arxiv.org/abs/2612.35479
+  pdf_url: https://arxiv.org/pdf/2612.35479v2
+  venue: arXiv preprint
+time:
+  published: '2026-12-21'
+  collected: '2026-12-23'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: R³让同一模型承担求解器、改进器与'改进改进器'三重嵌套角色，三代进化后在MATH-Hard与BBH选择面板上平均修复分数提升56.8%
+  confidence: reported
+  metrics:
+  - name: 平均修复分数提升
+    value: 56.8%
+    scope: 三代进化，MATH-Hard+BBH选择面板
+  evidence: abstract（初筛，未读全文）
+- statement: 换用全新采样种子评估时平均修复分数仍提升8.3%，说明进化改进具有泛化性
+  confidence: reported
+  metrics:
+  - name: 平均修复分数提升
+    value: 8.3%
+    scope: 新鲜采样种子下的泛化评估
+  evidence: abstract（初筛，未读全文）
+- statement: 进化过程中编辑器自身thinking模式准确率变化不超过0.5个百分点，自身能力基本保持
+  confidence: reported
+  metrics:
+  - name: thinking模式准确率变化上限
+    value: '0.5'
+    scope: 编辑器自身能力，单位为百分点
+  evidence: abstract（初筛，未读全文）
+- statement: 仅在小型控制网络上演化的编辑器迁移到数学任务：使9B求解器在490道held-out数学题上准确率提升2.24个百分点，高于直接解题更强的数学专家的0.82个百分点
+  confidence: reported
+  metrics:
+  - name: 求解器准确率提升
+    value: '2.24'
+    scope: 9B求解器，490道held-out数学题，单位为百分点
+  - name: 对比锚点：数学专家编辑的提升
+    value: '0.82'
+    scope: 同一490题设置，单位为百分点
+  evidence: abstract（初筛，未读全文）
+- statement: 给定相同的27B权重待编辑，经数学演化的模型在数学开发面板一步测试中产出的编辑器优于其祖先
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出R³框架：同一模型兼任求解者、改进者与'改进改进者'，借权重空间编程实现递归自改进并可跨任务迁移。
+  abstract_zh: R³是一个递归自改进（RSI）框架，让同一模型（Qwen3.8-27B）扮演三层嵌套角色：求解任务、改进求解器、再改进改进器本身，把'改进模型的能力'变成显式进化目标——表现最佳的编辑器通过权重空间编程重写自身权重生成下一代。三代进化后，MATH-Hard与BBH选择面板上平均修复分数提升56.8%，换新采样种子仍提升8.3%，而编辑器自身thinking模式准确率变化不超过0.5个百分点。仅在小型控制网络上演化的编辑器可迁移到未见控制环境乃至数学：其编辑使9B求解器在490道held-out数学题上提升2.24个百分点，超过直接解题更强的数学专家（0.82个百分点）。在相同27B权重上，数学演化的模型一步测试中产出的编辑器也优于其祖先，结果指向'RSI自由'：任何可靠打分的任务都可成为递归自改进环境。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 纯正递归自改进（RSI）工作：单模型三重嵌套角色并改进改进器自身，属self_improvement域，按基准只给初筛摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-23'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: R³ = RSI自由？一个模型、三种角色，以及改进'改进者'的能力
+relations:
+- type: same_topic
+  ref: paper:arxiv:2611.28833
+  note: 同为权重空间编程驱动的LLM自改进，R³将该技术指向改进器自身权重
+- type: same_topic
+  ref: paper:arxiv:2611.21885
+  note: R³建立在'LLM重写神经网络权重'的权重空间编程路线之上
+- type: same_topic
+  ref: paper:arxiv:2611.23138
+  note: 同属'训练模型去训练模型/改进改进器'的递归自改进主题

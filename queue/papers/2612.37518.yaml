@@ -1,0 +1,27 @@
+id: paper:arxiv:2612.37518
+status: skipped
+score: 1
+track: video_image_coding
+matched:
+- ref: dataset:Kodak
+  count: 1
+  weight: 1
+meta:
+  title: 'LoGiC: Long-Range Gradient Context for Low-Complexity Overfitted Image Compression'
+  authors:
+  - Martin Benjak
+  - Jörn Ostermann
+  published: '2026-12-22'
+  updated: '2026-12-22'
+  categories:
+  - eess.IV
+  abstract: We propose LoGiC, a long-range gradient context for the autoregressive model (ARM) of overfitted
+    image codecs. The ARM predicts the probability distribution of each latent from already decoded neighboring
+    latents. Its cost grows quadratically with the number of its inputs, which limits it to a few neighbors.
+    LoGiC instead summarizes a large window of decoded latents into only three inputs, derived from the
+    absolute gradients in four directions, and adds only 27 multiply-accumulate operations (MACs) per
+    pixel. It reduces the rate of Cool-Chic 5.0 by 0.8 to 3.1% on Kodak and 0.5 to 2.5% on CLIC 2020.
+  url: https://arxiv.org/abs/2612.37518
+  pdf_url: https://arxiv.org/pdf/2612.37518v1
+  version: v1
+fetched: '2026-12-23'

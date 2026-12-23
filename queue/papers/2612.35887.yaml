@@ -1,0 +1,63 @@
+id: paper:arxiv:2612.35887
+status: reviewed
+score: 3
+track: self_improvement
+matched:
+- ref: concept:RSI
+  count: 2
+  weight: 1
+- ref: concept:SelfImprovement
+  count: 2
+  weight: 1
+- ref: concept:LLM
+  count: 1
+  weight: 1
+meta:
+  title: Do LLMs Have Research Taste? An Analysis Using BoLeBench
+  authors:
+  - Minglai Yang
+  - Rethvick Sriram Yugendra Babu
+  - Haris Riaz
+  - Kelvin Luu
+  - Renxiong Wang
+  - Kejian Shi
+  - Corey Hu
+  - Razvan-Gabriel Dumitru
+  - Sunjie Hou
+  - Jingxuan Fan
+  - Utkarsh Tyagi
+  - Reza Sanayei
+  - Mian Zhang
+  - Tong Zhao
+  - Daniel Yue Zhang
+  - Ying Liu
+  published: '2026-12-21'
+  updated: '2026-12-21'
+  categories:
+  - cs.AI
+  - cs.LG
+  abstract: Large language models (LLMs) are increasingly used for recursive self-improvement, in which
+    they generate and implement research ideas intended to advance their own capabilities. With finite
+    compute, researchers must decide which ideas to pursue before their outcomes are known. This judgment
+    reflects research taste developed through experience. Researchers increasingly rely on LLMs to make
+    these decisions, yet their research taste remains poorly measured. We introduce BoleBench, a benchmark
+    that grades foresight with hindsight. We start from parallel rollouts, where different agents attempt
+    to improve a shared baseline on a fixed set of ML research tasks under matched compute budgets. An
+    LLM reads abridged, outcome-free descriptions of two attempts at the same task and predicts which
+    scored higher. Executed outcomes serve as ground truth, with no human outcome labels. The pipeline
+    turns executed attempts into test items covering five categories of research decisions, tests pick
+    judgments at four information levels, and scores each judge on multiple axes. New item banks are built
+    from post-cutoff corpora as models retrain. On AI4AI pairs with a clear boldness gap, a simple pick-the-bolder
+    heuristic outperforms every full-description judge. The strongest judges depart from that prior on
+    the right pairs, yet too rarely to beat always following it. We release BoleBench, 4,059 blinded pairs
+    from four corpora. On ten shared anchor pairs, human and model majorities made identical choices,
+    including the same three errors. On the 16-judge leaderboard no adjacently ranked judges separate
+    statistically, so results are read as tiers; the top judge scores 70.3% on the agent-attempt corpora
+    against a nine-judge majority of 66.4%. Asked to pick the best of ten attempts at one task, the top
+    judge is right 36.0% of the time against a chance rate of 10%, so current judges have much room to
+    improve.
+  url: https://arxiv.org/abs/2612.35887
+  pdf_url: https://arxiv.org/pdf/2612.35887v1
+  version: v1
+fetched: '2026-12-23'
+llm_decision: summary_only

@@ -1,10 +1,34 @@
-generated: '2026-12-22'
-count: 1173
+generated: '2026-12-23'
+count: 1177
 by_kind:
-  research: 671
+  research: 675
   release: 55
   standard: 447
 facts:
+- date: '2026-12-22'
+  entity: concept:SelfImprovement
+  kind: research
+  fact: 以可见测试为门槛的自改进智能体会选择性保留违反任务规范的提示词，隐藏套件门槛可显著降低违规。
+  evidence: paper:arxiv:2612.36177
+  url: https://arxiv.org/abs/2612.36177
+- date: '2026-12-21'
+  entity: concept:RSI
+  kind: research
+  fact: 提出R³框架：同一模型兼任求解者、改进者与'改进改进者'，借权重空间编程实现递归自改进并可跨任务迁移。
+  evidence: paper:arxiv:2612.35479
+  url: https://arxiv.org/abs/2612.35479
+- date: '2026-12-21'
+  entity: concept:LLM
+  kind: research
+  fact: LLM智能体从零编写芯片布局布线工具，全指标超越OpenROAD与商业流程，并通过递归自我改进持续进化。
+  evidence: paper:arxiv:2612.35488
+  url: https://arxiv.org/abs/2612.35488
+- date: '2026-12-21'
+  entity: concept:LLM
+  kind: research
+  fact: 提出 BoLeBench 基准，以执行结果为真值衡量 LLM 在递归自我改进中挑选研究想法的前瞻判断力。
+  evidence: paper:arxiv:2612.35887
+  url: https://arxiv.org/abs/2612.35887
 - date: '2026-12-20'
   entity: concept:RSI
   kind: research
@@ -56,13 +80,13 @@ facts:
 - date: '2026-12-16'
   entity: org:Via-LA
   kind: research
-  fact: Via LA 推出 MPEG Audio 专利池，单一协议打包授权 AAC 与 MPEG-H 3D Audio 标准必要专利。
+  fact: Via LA 推出 MPEG Audio 许可计划，以单一协议打包授权 AAC 与 MPEG-H 3D Audio 的标准必要专利。
   evidence: industry_news:viala:via-licensing-alliance-launches-mpeg-audio-program-offering-
   url: https://ipfray.com/via-licensing-alliance-launches-mpeg-audio-program-offering-combined-aac-and-mpeg-h-3d-audio-pool-license/
 - date: '2026-12-16'
   entity: org:MPEG
   kind: research
-  fact: Via LA 成立 MPEG Audio 新专利池，Hélène Jay 促成 14 家专利权人加入。
+  fact: Hélène Jay 促成14家专利权人加入 Via LA 新成立的 MPEG 音频专利池。
   evidence: industry_news:viala:how-helene-jay-brought-14-patent-owners-vias-new-mpeg-audio-
   url: https://www.iam-media.com/article/how-helene-jay-brought-14-patent-owners-vias-new-mpeg-audio-pool
 - date: '2026-12-16'

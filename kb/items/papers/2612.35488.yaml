@@ -1,0 +1,99 @@
+id: paper:arxiv:2612.35488
+type: paper
+title: LLM Agents Can Beat Commercial EDA Tool from Scratch
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.35488v1
+  url: https://arxiv.org/abs/2612.35488
+  pdf_url: https://arxiv.org/pdf/2612.35488v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-21'
+  collected: '2026-12-23'
+entities:
+- ref: concept:LLM
+  role: subject
+- ref: concept:SelfImprovement
+  role: uses
+- ref: concept:RSI
+  role: uses
+claims:
+- statement: 仅以PPA与验证反馈为引导的LLM智能体（GPT-6.3-Astra）从零开发的布局布线工具，在45nm与7nm下七个RISC-V设计上全部五项PPA指标超越OpenROAD与领先商业EDA流程，且零DRC/DRV违例。
+  confidence: reported
+  metrics:
+  - name: PPA指标覆盖
+    value: 5/5
+    scope: 7个RISC-V设计×45nm/7nm，对比OpenROAD与商业流程
+  - name: DRC/DRV违例
+    value: '0'
+    scope: 全部七个设计
+  evidence: abstract（初筛，未读全文）
+- statement: 智能体工具在14个测试例中12例满足建立时序，商业流程为10例。
+  confidence: reported
+  metrics:
+  - name: 建立时序满足数
+    value: 12/14
+    scope: 智能体工具
+  - name: 建立时序满足数（商业流程）
+    value: 10/14
+    scope: 商业EDA流程基线
+  evidence: abstract（初筛，未读全文）
+- statement: 经递归自我改进精炼的共享脚手架（代码库+工程技能手册）迁移到未见设计后，智能体在全部五项PPA指标上超越商业流程，并取得1.81×加速比；五个开源权重模型均可适配该工具并产出无DRC版图。
+  confidence: reported
+  metrics:
+  - name: 加速比
+    value: 1.81×
+    scope: 未见设计上对比商业流程
+  - name: PPA指标覆盖
+    value: 5/5
+    scope: 未见设计，对比商业流程
+  - name: 可适配的开源模型数
+    value: '5'
+    scope: 开源权重模型迁移测试
+  evidence: abstract（初筛，未读全文）
+- statement: 智能体8小时内开发的后布局时序优化器在全部12项基准上超越ISPD 2026人类冠军。
+  confidence: reported
+  metrics:
+  - name: 开发耗时
+    value: 8小时
+    scope: 智能体自主开发
+  - name: 基准胜率
+    value: 12/12
+    scope: ISPD 2026竞赛全部基准对比人类冠军
+  evidence: abstract（初筛，未读全文）
+- statement: 八个面对面对3D堆叠布局全部通过验证，单die面积较商业2D基线缩小约40%，其中五个在建立时序、功耗与布线线长上持平或更优。
+  confidence: reported
+  metrics:
+  - name: 单die面积缩减
+    value: 约40%
+    scope: 对比商业2D基线
+  - name: 通过验证的3D布局数
+    value: 8/8
+    scope: 面对面对3D堆叠
+  - name: 持平或优于基线的3D布局数
+    value: 5/8
+    scope: 建立时序、功耗、布线线长
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: LLM智能体从零编写芯片布局布线工具，全指标超越OpenROAD与商业流程，并通过递归自我改进持续进化。
+  abstract_zh: 该论文首次证明仅以PPA和验证反馈为引导的LLM智能体（GPT-6.3-Astra）能从零开发布局布线C++工具：在45nm与7nm工艺下对七个RISC-V设计，全部五项PPA指标超越OpenROAD与领先商业流程，且无DRC/DRV违例，14例中12例满足建立时序（商业流程为10例）。单一代码库使智能体可跨阶段联合优化布局与布线。智能体通过递归自我改进持续精炼共享脚手架（工具代码库与工程技能手册），在未见设计上以1.81×加速比全面超越商业流程，且五个开源权重模型均可适配该工具生成无DRC版图。此外，智能体8小时内开发出超越ISPD
+    2026人类冠军的后布局时序优化器（12项基准全胜），八个面对面对3D堆叠布局全部通过验证，单die面积较商业2D基线缩小约40%。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: LLM智能体从零开发EDA工具并以递归自我改进持续精炼脚手架，属自我改进AI领域的重要标杆工作（非核心视频编码域，仅初筛摘要）。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-23'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: LLM智能体可从零起步击败商业EDA工具
+relations:
+- type: same_topic
+  ref: paper:arxiv:2604.15082
+  note: 同为LLM/多智能体自进化应用于EDA工具研发的工作
+- type: same_topic
+  ref: paper:arxiv:2506.13131
+  note: 同为LLM编码智能体进行算法/软件自主发现与进化（AlphaEvolve范式）

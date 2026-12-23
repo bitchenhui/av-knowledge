@@ -1,0 +1,31 @@
+id: paper:arxiv:2612.35814
+status: skipped
+score: 0
+track: audio_coding
+matched: []
+meta:
+  title: Baseline Systems for the Second Low-Resource Audio Codec Challenge (LRAC 2.0)
+  authors:
+  - Yusuf Ziya Isik
+  - Rafał Łaganowski
+  - Daniel Arismendi
+  published: '2026-12-21'
+  updated: '2026-12-21'
+  categories:
+  - cs.SD
+  abstract: The Low-Resource Audio Codec (LRAC) Challenge studies speech codecs that operate under simultaneous
+    constraints on bitrate, compute, and latency. This paper describes the official baseline systems for
+    the second edition of the challenge, LRAC 2.0. Both tracks address transparent coding at 24 kHz; Track
+    2 adds a 1.5-million-parameter cap and a memory-bandwidth penalty. The systems adapt and extend VoCodec,
+    one of the strongest entries in the first LRAC Challenge, by using a time-frequency encoder and decoder,
+    bounded causal self-attention with rotary position embeddings, and a 24-layer DAC-style residual vector
+    quantizer. We document the training data, architecture, losses, optimization, bitrate modes, resource
+    accounting, checkpoint selection, and evaluation procedure. Extended analyses examine how the distribution
+    of bitrate modes during training affects the balance between 1-kbps quality and higher-rate performance,
+    how input level affects the codec transfer function and latent representation, and how successive
+    RVQ operating points affect decoded audio. The recipes, analytical model-design sheets, and trained
+    checkpoints are publicly available.
+  url: https://arxiv.org/abs/2612.35814
+  pdf_url: https://arxiv.org/pdf/2612.35814v1
+  version: v1
+fetched: '2026-12-23'
