@@ -1,10 +1,16 @@
-generated: '2026-12-23'
-count: 1177
+generated: '2026-12-24'
+count: 1178
 by_kind:
-  research: 675
+  research: 676
   release: 55
   standard: 447
 facts:
+- date: '2026-12-23'
+  entity: concept:LLM
+  kind: research
+  fact: 推出内生安全的MoE智能体家族Agent-Venus，以三引擎递归自我改进循环同步提升能力与安全性，6B激活参数在多数基准领先。
+  evidence: paper:arxiv:2612.39625
+  url: https://arxiv.org/abs/2612.39625
 - date: '2026-12-22'
   entity: concept:SelfImprovement
   kind: research
@@ -80,13 +86,13 @@ facts:
 - date: '2026-12-16'
   entity: org:Via-LA
   kind: research
-  fact: Via LA 推出 MPEG Audio 许可计划，以单一协议打包授权 AAC 与 MPEG-H 3D Audio 的标准必要专利。
+  fact: Via LA 推出 MPEG Audio 计划，将 AAC 与 MPEG-H 3D Audio 标准必要专利合并为单一协议统一许可。
   evidence: industry_news:viala:via-licensing-alliance-launches-mpeg-audio-program-offering-
   url: https://ipfray.com/via-licensing-alliance-launches-mpeg-audio-program-offering-combined-aac-and-mpeg-h-3d-audio-pool-license/
 - date: '2026-12-16'
   entity: org:MPEG
   kind: research
-  fact: Hélène Jay 促成14家专利权人加入 Via LA 新成立的 MPEG 音频专利池。
+  fact: Via LA组建MPEG音频新专利池，Hélène Jay促成14家专利权人加入。
   evidence: industry_news:viala:how-helene-jay-brought-14-patent-owners-vias-new-mpeg-audio-
   url: https://www.iam-media.com/article/how-helene-jay-brought-14-patent-owners-vias-new-mpeg-audio-pool
 - date: '2026-12-16'

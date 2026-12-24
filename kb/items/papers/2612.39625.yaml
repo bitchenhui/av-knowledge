@@ -1,0 +1,69 @@
+id: paper:arxiv:2612.39625
+type: paper
+title: 'Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.39625v1
+  url: https://arxiv.org/abs/2612.39625
+  pdf_url: https://arxiv.org/pdf/2612.39625v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-23'
+  collected: '2026-12-24'
+entities:
+- ref: concept:LLM
+  role: subject
+- ref: concept:RSI
+  role: uses
+- ref: concept:SelfImprovement
+  role: uses
+- ref: concept:MoE
+  role: uses
+claims:
+- statement: Agent-Venus-125BA6B在20个能力基准中的18个上超越所有评估基线
+  confidence: reported
+  metrics:
+  - name: 基准领先数
+    value: 18/20
+    scope: 20个能力基准，对比所有评估基线
+  evidence: abstract（初筛，未读全文）
+- statement: 在匹配harness基准上较骨干模型显著减少生成token
+  confidence: reported
+  metrics:
+  - name: 生成token减少
+    value: 最高61.7%
+    scope: 16个匹配harness基准中的12个，相对骨干模型
+  evidence: abstract（初筛，未读全文）
+- statement: 两款Agent-Venus模型在智能体行为安全聚合上均超越所有评估基线并保持高任务效用
+  confidence: reported
+  metrics:
+  - name: 安全聚合基准领先数
+    value: 10/10
+    scope: 10基准agentic行为安全聚合，全部评估基线
+  evidence: abstract（初筛，未读全文）
+- statement: 在本地复现的Artificial Analysis Safety Index v1上领先所有评估的开源权重模型
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 推出内生安全的MoE智能体家族Agent-Venus，以三引擎递归自我改进循环同步提升能力与安全性，6B激活参数在多数基准领先。
+  abstract_zh: 论文提出Agent-Venus家族（125BA6B与35BA3B两款MoE智能体），在紧凑参数规模下同时推进能力与安全边界。能力构建采用三引擎递归自我改进循环，利用重复失败与高成本成功共演化可验证环境、执行harness与经过程审计的监督数据；安全训练在同一可执行环境上对意图、证据与权限做反事实控制，按统一安全分类法训练风险与授权边界。后训练分三阶段：早期安全暴露、轮级损失掩码与紧凑安全退火，并支持256K上下文的多模态栈。结果上，125BA6B以6B激活参数在20个能力基准中的18个超越所有评估基线，并在12/16匹配harness基准上较骨干模型最高减少61.7%生成token；两款模型在10基准的智能体行为安全聚合上均领先，保持高任务效用的同时在本地复现的Artificial
+    Analysis Safety Index v1上居开源权重模型之首。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 基于LLM的MoE智能体家族，核心为递归自我改进（RSI）循环构建能力与安全，属自我改进AI领域，非核心编码域故不给deep_read。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-24'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: Agent-Venus：推进高效智能体智能的能力-安全前沿
+relations:
+- type: same_topic
+  ref: paper:arxiv:2604.21725
+  note: 同为开放环境中智能体harness演化/共演化，与本文RSI循环共演化环境与harness的方法路线同主题
+- type: same_topic
+  ref: paper:arxiv:2210.11610
+  note: LLM自我改进的奠基工作，与本文RSI循环同属LLM自我改进谱系

@@ -1,0 +1,46 @@
+id: paper:arxiv:2612.38465
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 3
+  weight: 1
+meta:
+  title: 'OASIS: An Open-dimension Assessment System for Image Scoring via Definition-Driven Visual Evidence
+    Learning'
+  authors:
+  - Chenghao Li
+  - Liangjiang Chen
+  - Yasong Wang
+  - Xiwei Zhang
+  - Kunming Luo
+  - Fanman Meng
+  - Lei Xie
+  published: '2026-12-23'
+  updated: '2026-12-23'
+  categories:
+  - cs.CV
+  abstract: Image filtering and vision-system monitoring require application-specific criteria that may
+    change after an assessment model has been trained. However, models trained for predefined assessment
+    objectives offer limited flexibility when new criteria are introduced. To address this limitation,
+    we study open-dimension image scoring, in which a model predicts a continuous score from an image
+    and a natural-language evaluation definition. The focus is on criteria not used as scoring targets
+    during task-specific training, with model parameters fixed at inference. To this end, we propose OASIS
+    (Open-dimension Assessment System for Image Scoring), a two-stage framework that connects evaluation
+    definitions, criterion-relevant visual evidence and continuous scores. Specifically, definition-conditioned
+    descriptive supervision is first used to guide the model toward visual evidence relevant to the specified
+    criterion. The model is then trained for scoring with semantics-preserving definition augmentation
+    and ordinal distribution learning, which encourage reliance on definition content and account for
+    the ordering and distance between score levels. To support training and evaluation, we construct MD61,
+    comprising 40 base dimensions with scores and evidence descriptions curated through a Score-and-Rank
+    Verification Process, and 21 held-out dimensions annotated by five computer vision experts. Experimental
+    results on the held-out dimensions show that OASIS outperforms evaluated baselines, such as conventional
+    and language-driven image quality assessment (IQA) methods, and achieves an overall PLCC/SRCC of 0.829/0.823.
+    Further experiments demonstrate that its scores correlate with downstream vision performance under
+    controlled image degradations and that multidimensional supervision improves cross-dataset transfer
+    on conventional IQA benchmarks.
+  url: https://arxiv.org/abs/2612.38465
+  pdf_url: https://arxiv.org/pdf/2612.38465v1
+  version: v1
+fetched: '2026-12-24'

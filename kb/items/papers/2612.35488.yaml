@@ -12,6 +12,7 @@ source:
 time:
   published: '2026-12-21'
   collected: '2026-12-23'
+  updated: '2026-12-24'
 entities:
 - ref: concept:LLM
   role: subject
@@ -80,6 +81,54 @@ summaries:
   one_liner_zh: LLM智能体从零编写芯片布局布线工具，全指标超越OpenROAD与商业流程，并通过递归自我改进持续进化。
   abstract_zh: 该论文首次证明仅以PPA和验证反馈为引导的LLM智能体（GPT-6.3-Astra）能从零开发布局布线C++工具：在45nm与7nm工艺下对七个RISC-V设计，全部五项PPA指标超越OpenROAD与领先商业流程，且无DRC/DRV违例，14例中12例满足建立时序（商业流程为10例）。单一代码库使智能体可跨阶段联合优化布局与布线。智能体通过递归自我改进持续精炼共享脚手架（工具代码库与工程技能手册），在未见设计上以1.81×加速比全面超越商业流程，且五个开源权重模型均可适配该工具生成无DRC版图。此外，智能体8小时内开发出超越ISPD
     2026人类冠军的后布局时序优化器（12项基准全胜），八个面对面对3D堆叠布局全部通过验证，单die面积较商业2D基线缩小约40%。
+  deep_dive: docs/auto/2612.35488.md
+  research_brief:
+    method: We give the agent shell access to a network-isolated Linux container containing only the design
+      files for D and standard programming tools, with no existing physical design engines, reference
+      implementations, or human-written skills.
+    findings:
+    - Our tools meet setup timing on 12 of the 14 design–technology pairs, compared with 10 for the commercial
+      flow.
+    - All 14 layouts produced by the agent pass Double CEC with zero physical DRC violations and zero
+      electrical DRVs.
+    - Compared with the commercial flow, the agent reduces the worst setup violation on this design from
+      690 to 254 ps at 45 nm and from 172 to 17 ps at 7 nm.
+    limitation: We use the strongest uniform configuration for OpenROAD and enable high-effort settings
+      for the commercial baseline. … After the synthesis budget expires, we run a separate DRV-closure
+      stage without external EDA tools on the 14 final layouts to eliminate any remaining max_cap or max_tran
+      violations.
+    evidence:
+      method:
+      - page: 5
+        quote: We give the agent shell access to a network-isolated Linux container containing only the
+          design files for D and standard programming tools, with no existing physical design engines,
+          reference implementations, or human-written skills.
+      findings:
+      - - page: 2
+          quote: Our tools meet setup timing on 12 of the 14 design–technology pairs, compared with 10
+            for the commercial flow.
+      - - page: 8
+          quote: All 14 layouts produced by the agent pass Double CEC with zero physical DRC violations
+            and zero electrical DRVs.
+      - - page: 8
+          quote: Compared with the commercial flow, the agent reduces the worst setup violation on this
+            design from 690 to 254 ps at 45 nm and from 172 to 17 ps at 7 nm.
+      limitation:
+      - page: 7
+        quote: We use the strongest uniform configuration for OpenROAD and enable high-effort settings
+          for the commercial baseline.
+      - page: 7
+        quote: After the synthesis budget expires, we run a separate DRV-closure stage without external
+          EDA tools on the 14 final layouts to eliminate any remaining max_cap or max_tran violations.
+    evidence_schema: anchored_v1
+    source_version: 2612.35488v1
+    review_status: model_extracted
+    source_sha256: 370fe6f17452aefce0901c36e72e406e2116fa4152fc511d7be44a6889715450
+    source_locations:
+    - https://arxiv.org/pdf/2612.35488v1#page=2
+    - https://arxiv.org/pdf/2612.35488v1#page=5
+    - https://arxiv.org/pdf/2612.35488v1#page=7
+    - https://arxiv.org/pdf/2612.35488v1#page=8
 assessment:
   relevance: high
   decision: summary_only

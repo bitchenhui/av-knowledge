@@ -1,0 +1,38 @@
+id: paper:arxiv:2612.39597
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 3
+  weight: 1
+meta:
+  title: On the Transmission of Image Quality Cues in Vision Encoders
+  authors:
+  - Jiangcan Jia
+  - Zihan Gu
+  - Anran Ding
+  - Lulu Zhao
+  - Hua Zhang
+  - Haichuan Song
+  published: '2026-12-23'
+  updated: '2026-12-23'
+  categories:
+  - cs.CV
+  abstract: 'No-reference image quality assessment relies on localized perceptual cues that recognition
+    encoders discard. We study how intermediate quality representations reach a pretrained encoder''s
+    output and how quality supervision alters that transmission. Through counterfactual weight transplants
+    between CLIP and its quality-adapted counterpart under a fixed output pipeline, we uncover a transfer
+    reversal: localized updates that improve external quality ranking in the frozen backbone degrade transfer
+    when completing the adapted encoder, whereas source-domain ranking rarely reverses. Probing frozen
+    CLIP reveals linearly accessible intermediate cues that attenuate toward the output; across objectives,
+    fine-tuning realigns late residual writes with this axis while impairing recognition. Because token
+    handoffs show that frozen late blocks convey quality, we introduce residual protection, an orthogonal
+    projection holding a compact quality subspace invariant across later updates with frozen weights,
+    raising external ranking across encoder families while largely retaining recognition. In multimodal
+    scorers, anchored spatial and convolution-free token relays show complementary cross-domain transfer
+    against matched-budget LoRA, with the token relay better retaining visual-interface recognition.'
+  url: https://arxiv.org/abs/2612.39597
+  pdf_url: https://arxiv.org/pdf/2612.39597v1
+  version: v1
+fetched: '2026-12-24'

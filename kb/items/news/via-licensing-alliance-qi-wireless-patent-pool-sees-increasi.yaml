@@ -10,33 +10,30 @@ source:
   url: https://www.via-la.com/via-licensing-alliance-qi-wireless-patent-pool-sees-increasing-momentum-with-the-addition-of-oppo-and-nidec-mobility-corporation-as-licensees/
 time:
   published: '2026-10-08'
-  collected: '2026-12-08'
+  collected: '2026-12-24'
 entities:
 - ref: org:Via-LA
   role: subject
 claims:
-- statement: Via LA运营Qi无线专利池
+- statement: Via Licensing Alliance运营的Qi无线充电专利池新增OPPO为被许可方
   confidence: inferred
   evidence: abstract（初筛，未读全文）
-- statement: OPPO加入该专利池成为被许可方
+- statement: Nidec Mobility Corporation亦加入该Qi无线专利池成为被许可方
   confidence: inferred
   evidence: abstract（初筛，未读全文）
-- statement: Nidec Mobility Corporation加入该专利池成为被许可方
-  confidence: inferred
-  evidence: abstract（初筛，未读全文）
-- statement: 该Qi无线专利池整体呈增长势头
+- statement: Via LA称该专利池许可势头正在增长
   confidence: inferred
   evidence: abstract（初筛，未读全文）
 summaries:
-  one_liner_zh: OPPO与Nidec Mobility加入Via LA的Qi无线专利池成为被许可方，专利池发展势头增强。
-  abstract_zh: 据Via LA新闻标题，其Qi无线专利池新增OPPO与Nidec Mobility Corporation两家被许可方。标题显示该专利池许可规模正持续扩大、势头增强。
+  one_liner_zh: Via LA宣布OPPO和Nidec Mobility加入Qi无线专利池成为被许可方，池内许可势头增强。
+  abstract_zh: 据标题，Via Licensing Alliance的Qi无线充电专利池宣布新增OPPO与Nidec Mobility Corporation两家被许可方，显示该专利池许可进展持续加速。
 assessment:
   relevance: medium
   decision: summary_only
-  reason: 专利池许可动态，符合专利池/许可政策收录基准，但属Qi无线充电领域而非音视频核心标准，定为摘要级。
+  reason: 属于Via LA专利池许可动态（Qi无线充电池新增被许可方），符合专利池/许可政策收录基准，但与音视频编解码无直接关联
   reviewer: glm-5.3-flash(llm_review)
 provenance:
-  created: '2026-12-08'
+  created: '2026-12-24'
   actor: pipeline-v0
   pipeline: llm_review
-title_zh: Via许可联盟Qi无线专利池迎来增长势头：OPPO与Nidec Mobility加入成为被许可方
+title_zh: Via LA Qi无线充电专利池新增OPPO与Nidec Mobility为被许可方，势头持续增长

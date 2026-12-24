@@ -12,6 +12,6 @@ meta:
   published: '2026-09-10'
   url: https://www.via-la.com/via-licensing-alliance-formally-launches-first-patent-pool-in-the-datacenter-space-with-signed-licensors-in-its-dram-memory-program-announces-plans-for-another/
   outlet: Via LA News
-fetched: '2026-12-23'
+fetched: '2026-12-24'
 llm_decision: skip
-llm_reason: 该新闻为数据中心DRAM存储器专利池的推出，属存储领域许可动态，与音视频编解码标准或专利池无关
+llm_reason: 该新闻为DRAM数据中心存储专利池，与音视频编解码标准及技术生态无关，超出收录范围
