@@ -1,0 +1,79 @@
+id: paper:arxiv:2612.41450
+type: paper
+title: 'RSIBench: Can AI Agents Improve Their Own Harnesses?'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.41450v1
+  url: https://arxiv.org/abs/2612.41450
+  pdf_url: https://arxiv.org/pdf/2612.41450v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-24'
+  collected: '2026-12-25'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: uses
+claims:
+- statement: Claude Opus 5 在 RSIBench 全部留出任务上实现 +8.33 个百分点的 RSI lift。
+  confidence: reported
+  metrics:
+  - name: RSI lift
+    value: +8.33pp
+    scope: Claude Opus 5，全部留出（held-out）任务，最终 harness 减初始 harness 分数
+  evidence: abstract（初筛，未读全文）
+- statement: GPT-5.5 整体提升很小且不均衡：在 Science 训练任务上有改进，但在留出任务上反而损失 8.33pp。
+  confidence: reported
+  metrics:
+  - name: 总体 RSI lift
+    value: +0.55pp
+    scope: GPT-5.5，全部留出任务
+  - name: 留出任务分数变化
+    value: -8.33pp
+    scope: GPT-5.5，Science 留出任务
+  evidence: abstract（初筛，未读全文）
+- statement: 跨域迁移随源-目标域组合不同而变化，表明 RSI 研究必须在留出任务上评估而非仅看训练任务提升。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: RSIBench 在 100 个任务（Terminal、环境学习、软件工程、科学四类）上评测了 7 个模型。
+  confidence: reported
+  metrics:
+  - name: 评测规模
+    value: 7 模型 / 100 任务 / 4 领域
+    scope: RSIBench 全基准
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出RSIBench基准，测试智能体在模型权重固定下迭代修订自身Pi harness并检验留出任务泛化。
+  abstract_zh: 论文提出 RSIBench，用于检验智能体能否改进自身 harness：每轮智能体利用任务轨迹修订其开源 Pi harness，模型权重保持固定，若修订在训练任务上提升性能则替换当前
+    harness 并进入下一轮。与多数先前工作不同，最终 harness 在留出任务上评估，定义 RSI lift 为最终与初始 harness 留出分数之差。基准覆盖 Terminal、环境学习、软件工程与科学四类共
+    100 个任务，评测七个模型。结果显示 Claude Opus 5 在全部留出任务上获得 +8.33 个百分点提升，而 GPT-5.5 总体仅 +0.55pp 且不均衡：在 Science 训练任务上提升却在留出任务上损失
+    8.33pp，跨域迁移因源-目标对而异，凸显留出评估的重要性。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 直接以递归自我改进（RSI）为研究对象，提出智能体 harness 自演化的留出评估基准，属于自我改进 AI 核心工作，按基准规则最高只给 summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-25'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: RSIBench：AI智能体能否改进自身的行为框架（Harness）？
+relations:
+- type: same_topic
+  ref: paper:arxiv:2607.25886
+  note: RSIBench-Data 同属 RSIBench 基准系列，均面向递归自我改进评测
+- type: same_topic
+  ref: paper:arxiv:2310.02304
+  note: 同为递归自我改进（RSI）代码生成闭环工作，本文以留出任务评估加以区分
+- type: same_topic
+  ref: paper:arxiv:2604.21725
+  note: 同为 agent harness 自演化（harness evolution）主题
+- type: same_topic
+  ref: paper:arxiv:2610.28201
+  note: 同为针对 agent harness 的递归自我改进框架
+- type: same_topic
+  ref: paper:arxiv:2410.04444
+  note: 同为自指递归自我改进的智能体框架研究

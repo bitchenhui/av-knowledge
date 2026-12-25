@@ -1,0 +1,103 @@
+id: paper:arxiv:2612.41368
+type: paper
+title: 'RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.41368v1
+  url: https://arxiv.org/abs/2612.41368
+  pdf_url: https://arxiv.org/pdf/2612.41368v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-24'
+  collected: '2026-12-25'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: 在 DeepSeek-V4.1-Flash-1017 上，基于 ReAct 的即插即用 harness 进化在三个基准上均带来明显提升，并在 Codex 上平均复现增益，且增益集中于非
+    Easy 任务。
+  confidence: reported
+  metrics:
+  - name: AutomationBench 提升
+    value: +6.33 pp
+    scope: ReAct+即插即用进化 vs ReAct 基线，DeepSeek-V4.1-Flash-1017
+  - name: MCPMark Verified 提升
+    value: +5.51 pp
+    scope: 同上
+  - name: SkillsBench 提升
+    value: +4.79 pp
+    scope: 同上
+  - name: Codex 平均提升
+    value: +4.48 pp
+    scope: 跨三基准平均
+  evidence: abstract（初筛，未读全文）
+- statement: 在任务集合规模上，有界进化将训练池覆盖率从 h0 的 52.4% 提升至 79.5%，在静态 harness 完全失败的 0/4 硬案例上达到 65.4% 覆盖率，同时将中位交互轮数降
+    1.67 倍、缩短 SFT 数据长度。
+  confidence: reported
+  metrics:
+  - name: 训练池覆盖率
+    value: 52.4%→79.5%（h1–h5 累计 +27.1 pp）
+    scope: 有界进化 vs 静态 harness pass@4 的 47.8%
+  - name: 难例覆盖率
+    value: 65.4%
+    scope: 静态 harness 0/4 的硬案例
+  - name: 中位轮数
+    value: 1.67×（40→24）
+    scope: 进化后 harness vs 进化前
+  - name: SFT 数据长度
+    value: 155.9k→126.6k
+    scope: 蒸馏训练数据 token/样本长度
+  evidence: abstract（初筛，未读全文）
+- statement: 将 harness 多样性通过 SFT 内化进 Qwen3.6-27B 后，任务级×harness 级扩展在全部三个基准上超越 Static Pass@4。
+  confidence: reported
+  metrics:
+  - name: MCPMark
+    value: 79.53 vs 73.23
+    scope: 内化 Qwen3.6-27B vs Static Pass@4
+  - name: AutomationBench
+    value: 52.33 vs 47.17
+    scope: 同上
+  - name: SkillsBench
+    value: 62.92 vs 49.26
+    scope: 同上
+  - name: 三基准平均
+    value: 64.93 vs 56.55
+    scope: 同上，原生 harness 下评测
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 统一进化—扩展—内化三阶段的递归自我改进框架，将 harness 优化蒸馏进通用 LLM 智能体。
+  abstract_zh: 提出 RSI-Galaxy，一个面向通用 LLM 智能体的递归自我改进框架，统一三个耦合阶段。Evolve 在固定的 Fixed Main Loop 中锁定不变机制，通过有界的
+    Generate→Analyze→Evolve 循环按任务优化 Prompt/Plan/Tool/Memory/Compact 五个可选激活模块。Scale 将 1000+ 开源 MCP 服务聚合为可验证的
+    RSI-Task Galaxy（10000+ 任务），并生成组合多样的 RSI-Harness Galaxy。Internalize 通过训练时 harness 蒸馏，把高通过率轨迹（含静态重试无法达成的难例）SFT
+    进一个通用智能体。实验显示即插即用进化在 DeepSeek-V4.1-Flash-1017 上使三个基准提升 4.79–6.33 pp 并在 Codex 上平均复现 +4.48 pp；任务级×harness
+    级扩展将训练池覆盖率从 52.4% 提至 79.5%、中位轮数降 1.67×；内化进 Qwen3.6-27B 后在 MCPMark、AutomationBench、SkillsBench 上全面超越
+    Static Pass@4。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: RSI/agent harness 进化+蒸馏内化的自我改进核心工作，但非视频图像编码域，按规则只给 summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-25'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: RSI-Galaxy：面向通用智能体的进化、扩展与内化 Harness 框架
+relations:
+- type: same_topic
+  ref: paper:arxiv:2312.10003
+  note: 同为多步推理 LLM agent 自我改进；本文同样以 ReAct 为基线骨架做即插即用进化
+- type: same_topic
+  ref: paper:arxiv:2612.41450
+  note: 同属 agent harness 递归自我改进研究线；本文是进化—扩展—内化的统一 harness 框架
+- type: same_topic
+  ref: paper:arxiv:2210.08229
+  note: LLM 自我改进的早期代表性工作，与本文研究主题一致
+- type: same_topic
+  ref: paper:arxiv:2506.13131
+  note: 同为 LLM 驱动的递归自我改进/进化式编码智能体框架

@@ -1,0 +1,20 @@
+id: standard_proposal:jvet:m209-AS0064
+kind: jvet
+status: reviewed
+score: 3
+matched:
+- ref: impl:VTM
+  count: 1
+  weight: 3
+meta:
+  docnum: JVET-AS0064
+  mpeg_num: m79289
+  title: 'AHG10: On non-normative aspects of InterDigital&#039;s CfP response applied to VTM'
+  authors: F. Bossen , F. Galpin, F. Le Léannec , T. Poirier, S. Puri (InterDigital)
+  meeting: 2027-01-Brisbane
+  meeting_date: '2027-01-13'
+  url: https://jvet-experts.org/doc_end_user/current_document.php?id=17458
+  zip_url: null
+  is_ahg: false
+fetched: '2026-12-25'
+llm_decision: summary_only

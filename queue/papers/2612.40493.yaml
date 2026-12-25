@@ -1,0 +1,37 @@
+id: paper:arxiv:2612.40493
+status: skipped
+score: 1
+track: audio_coding
+matched:
+- ref: concept:NeuralAudioCodec
+  count: 1
+  weight: 1
+meta:
+  title: 'LatentAttack: A Black-Box Framework for Audio Watermark Removal in Neural Codec Latent Spaces'
+  authors:
+  - Xincong Zhong
+  - Shengyao Wang
+  - Lingfeng Yao
+  - Yihang Bao
+  - Miao Pan
+  - Jiang Liu
+  published: '2026-12-24'
+  updated: '2026-12-24'
+  categories:
+  - cs.CR
+  - cs.SD
+  abstract: Audio watermarking, now widely used to label and trace AI-generated speech, faces a threat
+    that has gradually shifted from signal-level distortion to neural re-synthesis. To withstand re-synthesis,
+    a growing number of schemes couple the watermark to the latent space of a neural audio codec, thereby
+    exposing a more accessible attack direction. We propose LatentAttack, a watermark removal framework
+    built on a neural audio codec. A generator trained on pairs of clean and watermarked speech produced
+    with the watermark embedder predicts the watermark residual in the latent space of the codec, and
+    the residual is subtracted before decoding. In a black-box setting without access to the detector,
+    LatentAttack removes seven publicly released state-of-the-art watermarks while keeping speech quality
+    and content preservation competitive with existing intentional removal attacks. We call on designers
+    of future watermarks to include this attack in their security evaluation to ensure the reliability
+    of their schemes in real-world deployment. Code and demos are available at https://latentattack.github.io/latentattack-demo/.
+  url: https://arxiv.org/abs/2612.40493
+  pdf_url: https://arxiv.org/pdf/2612.40493v1
+  version: v1
+fetched: '2026-12-25'

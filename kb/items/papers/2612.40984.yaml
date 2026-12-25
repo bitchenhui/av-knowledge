@@ -1,0 +1,65 @@
+id: paper:arxiv:2612.40984
+type: paper
+title: 'OneCritic: Unified Video Generation Evaluation via Self-Evolving Harnesses and Verifiable RL'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.40984v1
+  url: https://arxiv.org/abs/2612.40984
+  pdf_url: https://arxiv.org/pdf/2612.40984v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-24'
+  collected: '2026-12-25'
+entities:
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:RSI
+  role: uses
+- ref: concept:LLM
+  role: builds_on
+claims:
+- statement: OneCritic 无需训练即可在 21 项生产级视觉与音频评估准则上缩小跨骨干（cross-backbone）评估差距
+  confidence: reported
+  metrics:
+  - name: 评估准则数
+    value: '21'
+    scope: 生产级视觉与音频准则，免训练设置
+  evidence: abstract（初筛，未读全文）
+- statement: 在 RL 训练的视觉准则上，OneCritic 将其基础模型评估性能提升至超过闭源前沿骨干
+  confidence: reported
+  metrics:
+  - name: RL训练视觉准则数
+    value: '7'
+    scope: 超越闭源前沿骨干的准则子集
+  evidence: abstract（初筛，未读全文）
+- statement: 共进化呈非对称性：第一轮 RSI 在冻结骨干下增加防御性条款、工具与少样本脚手架；第二轮 RL 内化缺陷感知后反向简化 prompt、剪枝调用并降低 token 用量
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: OneCritic 已在 KlingAI 的数据与评估管线中规模化部署运行
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 以双向脚手架-RL飞轮自进化出统一视频生成评审器，21项准则缩小跨骨干差距并部署于KlingAI
+  abstract_zh: 针对全模态视频生成（文本、参考图、参考视频、音频合成多镜头片段）评估的双重非平稳性，提出自进化评审系统OneCritic。脚手架侧以代理式上下文提取、分片路由、全局时序召回、工具增强验证与策略解耦裁决取代单一判官，并通过双沙箱受控递归自我改进（RSI）演进拓扑、工具与边界。RL侧采用基于证据集匹配的可验证强化学习，联合语义与时空校验以拒绝证据漂移的正确结论并对抗奖励黑客。跨21项生产级视觉与音频准则，无需训练即缩小跨骨干差距；在七项RL训练的视觉准则上超越闭源前沿骨干，并已在KlingAI数据与评估管线规模化运行。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 核心是自进化脚手架（RSI）+可验证RL构建视频生成统一评审器，属自我改进AI域而非编码核心域，故仅初筛收录
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-25'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: OneCritic：基于自进化脚手架与可验证强化学习的统一视频生成评估
+relations:
+- type: same_topic
+  ref: paper:arxiv:2611.23890
+  note: 同为针对视频质量评审器的递归自我改进（RSI）研究
+- type: same_topic
+  ref: paper:arxiv:2610.19424
+  note: 同为视频理解/评估脚手架的结构化自我改进
+- type: same_topic
+  ref: paper:arxiv:2408.02666
+  note: 同为自进化评估器（self-evolving evaluator）路线

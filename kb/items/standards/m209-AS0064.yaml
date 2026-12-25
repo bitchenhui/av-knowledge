@@ -1,0 +1,32 @@
+id: standard_proposal:jvet:m209-AS0064
+type: standard_proposal
+title: 'JVET-AS0064: AHG10: On non-normative aspects of InterDigital&#039;s CfP response applied to VTM'
+domain: standards_ecosystem
+research_lines: []
+source:
+  channel: jvet
+  external_id: 2027-01-Brisbane@JVET-AS0064
+  url: https://jvet-experts.org/doc_end_user/current_document.php?id=17458
+time:
+  published: '2027-01-13'
+  collected: '2026-12-25'
+entities:
+- ref: impl:VTM
+  role: subject
+claims:
+- statement: 该文档为AHG10报告，主题是以非规范性方式将InterDigital的CfP响应应用于VTM，属于CfP评估流程中的过程性记录，而非规范性工具提案或CfP响应本体。
+  confidence: inferred
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: AHG10进展报告：记录将InterDigital的CfP响应以非规范性方式叠加到VTM上的工作。
+  abstract_zh: 该文档是JVET AHG10的进展报告，处于新一代视频编码CfP流程的过程记录层面。据标题克制推断，其内容涉及将InterDigital的CfP响应技术以非规范性方式集成到VTM（可能用于锚点生成或评估参考）。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 属AHG专题组进展报告而非CfP本体文件，按AHG报告归为summary_only；因直接关联新标准CfP评估流程而相关性高。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-25'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 'JVET-AS0064: AHG10：关于InterDigital的CfP响应应用于VTM的非规范性方面'
