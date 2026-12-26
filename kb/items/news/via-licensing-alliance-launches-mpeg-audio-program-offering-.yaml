@@ -10,7 +10,7 @@ source:
   url: https://ipfray.com/via-licensing-alliance-launches-mpeg-audio-program-offering-combined-aac-and-mpeg-h-3d-audio-pool-license/
 time:
   published: '2026-12-16'
-  collected: '2026-12-25'
+  collected: '2026-12-26'
 entities:
 - ref: org:Via-LA
   role: subject
@@ -18,19 +18,19 @@ claims:
 - statement: Via Licensing Alliance推出MPEG Audio许可计划
   confidence: inferred
   evidence: abstract（初筛，未读全文）
-- statement: 该计划将AAC与MPEG-H 3D Audio的标准必要专利合并到单一许可协议下提供
+- statement: 该计划在单一协议下同时提供AAC与MPEG-H 3D Audio的标准必要专利授权
   confidence: inferred
   evidence: abstract（初筛，未读全文）
 summaries:
-  one_liner_zh: Via LA推出MPEG Audio计划，单一协议涵盖AAC与MPEG-H 3D Audio必要专利。
-  abstract_zh: 据ip fray报道，Via Licensing Alliance宣布推出MPEG Audio许可计划，将AAC与MPEG-H 3D Audio的标准必要专利整合为单一许可协议提供。具体许可条款及参与专利权人情况尚需进一步核实。
+  one_liner_zh: Via LA推出MPEG音频许可计划，单一协议打包授权AAC与MPEG-H 3D Audio标准必要专利。
+  abstract_zh: 据ip fray报道，Via Licensing Alliance推出MPEG Audio许可计划，将AAC与MPEG-H 3D Audio的标准必要专利合并于单一协议下提供授权。
 assessment:
   relevance: high
   decision: summary_only
-  reason: 标题明确涉及专利池Via LA推出覆盖AAC与MPEG-H 3D Audio标准必要专利的许可计划，属编解码专利池与许可生态动态。
+  reason: 专利池Via LA发布MPEG音频许可计划，以单一协议打包AAC与MPEG-H 3D音频标准必要专利，属编解码许可生态核心新闻。
   reviewer: glm-5.3-flash(llm_review)
 provenance:
-  created: '2026-12-25'
+  created: '2026-12-26'
   actor: pipeline-v0
   pipeline: llm_review
-title_zh: ip fray：Via LA推出MPEG Audio许可计划，以单一协议提供AAC与MPEG-H 3D Audio标准必要专利
+title_zh: Via Licensing Alliance推出MPEG Audio许可计划：单一协议涵盖AAC与MPEG-H 3D音频SEP

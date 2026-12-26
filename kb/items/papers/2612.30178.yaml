@@ -14,6 +14,7 @@ source:
 time:
   published: '2026-12-18'
   collected: '2026-12-21'
+  updated: '2026-12-26'
 entities:
 - ref: impl:OneDC
   role: subject
@@ -37,6 +38,68 @@ summaries:
   one_liner_zh: FLaRE 单步生成式图像编解码器，按空间保真需求场在真实感底座上按需叠加保真度。
   abstract_zh: FLaRE 是一种单步生成式图像编解码器，在真实感编解码器目标之上空间化扩展率-失真-感知（RDP）优化，并将目标分解为真实感底座目标与超额保真分配问题。训练期专用辅助解码器让专用消息潜变量承载所需源证据而不对重建施加强局部回归；场条件化的潜变量门控与缩放控制消息码率投向何处与投入多少，场本身不传输，单步解码路径不随场变化。实验表明消息码率按场指示空间分配、随幅值单调增长，在请求区域提升保真度且不损害背景。以现成的预测注意力实例化保真需求场（由注视分析支持：注意力集中于人脸、文字等信息承载内容），37
     名观察者的主观测试中 FLaRE 相比 OneDC 和 AEIC-ME 的 MOS 提升 0.29-0.57。
+  deep_dive: docs/auto/2612.30178.md
+  research_brief:
+    method: 'We introduce FLARE, a one- step generative codec that adds fidelity on top of a realism floor
+      according to a continuous spatial fidelity-need field. … We introduce a total fidelity-need field
+      n : Ω→R+ that weights the pointwise distortion at each location; for brevity we write d(u) for d(u,
+      x, ˆx) and n(u) for n(u, x). … This decomposition enables a modular design in which FLARE builds
+      directly on a state-of-the-art real- ism codec (Zhang et al., 2026), AEIC-ME, as its baseline while
+      augmenting it with an excess-fidelity allocation mechanism. … As one practical instantiation of
+      this principle, we use attention maps predicted by an off-the-shelf DeepGaze MSDB (K¨ummerer et
+      al., 2025) as approximate proxies for fidelity need.'
+    findings:
+    - In a subjective quality assessment with 37 observers, FLARE improves MOS by 0.29–0.57 over OneDC
+      and AEIC-ME, and at least 35 observers rated it higher on average than either competitor. … high-frequency
+      energy (Appendix J, Fig. 35). 6.4 SUBJECTIVE-QUALITY EVALUATION At both matched-rate operating points,
+      FLARE achieves the highest MOS and z-score against AEIC-ME and OneDC (Fig. 7a), improving MOS by
+      0.29–0.57.
+    - The study stimuli differ from the floor almost exclusively in the attended region, where LPIPS drops
+      from 0.221 to 0.155 (low rate) and from 0.156 to 0.117 (high rate).
+    limitation: For the study and its field controls, we count the actual entropy-coded payload, excluding
+      file-container headers, plus any required color-correction statistics.
+    evidence:
+      method:
+      - page: 1
+        quote: We introduce FLARE, a one- step generative codec that adds fidelity on top of a realism
+          floor according to a continuous spatial fidelity-need field.
+      - page: 4
+        quote: 'We introduce a total fidelity-need field n : Ω→R+ that weights the pointwise distortion
+          at each location; for brevity we write d(u) for d(u, x, ˆx) and n(u) for n(u, x).'
+      - page: 5
+        quote: This decomposition enables a modular design in which FLARE builds directly on a state-of-the-art
+          real- ism codec (Zhang et al., 2026), AEIC-ME, as its baseline while augmenting it with an excess-fidelity
+          allocation mechanism.
+      - page: 7
+        quote: As one practical instantiation of this principle, we use attention maps predicted by an
+          off-the-shelf DeepGaze MSDB (K¨ummerer et al., 2025) as approximate proxies for fidelity need.
+      findings:
+      - - page: 1
+          quote: In a subjective quality assessment with 37 observers, FLARE improves MOS by 0.29–0.57
+            over OneDC and AEIC-ME, and at least 35 observers rated it higher on average than either competitor.
+        - page: 9
+          quote: high-frequency energy (Appendix J, Fig. 35). 6.4 SUBJECTIVE-QUALITY EVALUATION At both
+            matched-rate operating points, FLARE achieves the highest MOS and z-score against AEIC-ME
+            and OneDC (Fig. 7a), improving MOS by 0.29–0.57.
+      - - page: 27
+          quote: The study stimuli differ from the floor almost exclusively in the attended region, where
+            LPIPS drops from 0.221 to 0.155 (low rate) and from 0.156 to 0.117 (high rate).
+      limitation:
+      - page: 36
+        quote: For the study and its field controls, we count the actual entropy-coded payload, excluding
+          file-container headers, plus any required color-correction statistics.
+    evidence_schema: anchored_v1
+    source_version: 2612.30178v1
+    review_status: model_extracted
+    source_sha256: 49484ac7909fa73761287f858f7c13c4c3147272808816805446e51908fa916e
+    source_locations:
+    - https://arxiv.org/pdf/2612.30178v1#page=1
+    - https://arxiv.org/pdf/2612.30178v1#page=4
+    - https://arxiv.org/pdf/2612.30178v1#page=5
+    - https://arxiv.org/pdf/2612.30178v1#page=7
+    - https://arxiv.org/pdf/2612.30178v1#page=9
+    - https://arxiv.org/pdf/2612.30178v1#page=27
+    - https://arxiv.org/pdf/2612.30178v1#page=36
 assessment:
   relevance: high
   decision: deep_read

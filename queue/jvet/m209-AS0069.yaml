@@ -1,0 +1,16 @@
+id: standard_proposal:jvet:m209-AS0069
+kind: jvet
+status: skipped
+score: 0
+matched: []
+meta:
+  docnum: JVET-AS0069
+  mpeg_num: m79307
+  title: 'AHG9: [GSC] [JEE6.7] Refactoring of the GSI VSEI syntax (transform parameters)'
+  authors: Joel Jung , Yiting Shao , Yong He , Louie Kerofsky , Marta Karczewicz
+  meeting: 2027-01-Brisbane
+  meeting_date: '2027-01-13'
+  url: https://jvet-experts.org/doc_end_user/current_document.php?id=17463
+  zip_url: null
+  is_ahg: false
+fetched: '2026-12-26'
