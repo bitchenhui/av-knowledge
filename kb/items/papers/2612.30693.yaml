@@ -12,6 +12,7 @@ source:
 time:
   published: '2026-12-18'
   collected: '2026-12-21'
+  updated: '2026-12-27'
 entities:
 - ref: concept:RSI
   role: subject
@@ -49,6 +50,50 @@ summaries:
     利用学习动力学沿一条共享参考续写传播学习者与材料的影响以预测未来性能，每轮最多续训一个候选。理论上证明在全正确解之间可发生一阶排序反转，并在显式 softmax 自训练族中导出认证最优选择的误差界与相对穷举评估的成本准则。在七个数学推理基准、匹配总算力下，Qwen3-4B-Base
     与 OLMo-3-7B-Base 上 PRELUDE-RFT 较 Iterative RFT 提升 ∑Δ 28.37/21.98 个百分点，PRELUDE-GRPO 较 GRPO 提升 34.99/31.28
     个百分点。
+  deep_dive: docs/auto/2612.30693.md
+  research_brief:
+    method: We introduce PRELUDE, which uses learning dynamics to propagate learner and material effects
+      along one shared reference continuation, predict future performance, and con- tinue at most one
+      alternative. … • We introduce PRELUDE, estimating learner and material responses through sparse
+      probes, optimizer-state transport, and shared reward scoring along one reference continua- tion,
+      with at most one alternative continuation.
+    findings:
+    - PRELUDE-GRPO improves ∑︁∆over GRPO by 34.99 and 31.28 percentage points. 1. … We report unweighted
+      mean accuracy (Avg.) and the sum of signed accuracy gains over pretraining (∑︁∆, in percentage points),
+      both computed from unrounded scores using zero-shot MATH and GSM8K.
+    limitation: We examine material feedback via matched-parent diag- nostics and evaluate mathematical
+      reasoning across seven benchmarks in both verified self-training and online RLVR under matched total
+      compute budgets.
+    evidence:
+      method:
+      - page: 1
+        quote: We introduce PRELUDE, which uses learning dynamics to propagate learner and material effects
+          along one shared reference continuation, predict future performance, and con- tinue at most
+          one alternative.
+      - page: 2
+        quote: • We introduce PRELUDE, estimating learner and material responses through sparse probes,
+          optimizer-state transport, and shared reward scoring along one reference continua- tion, with
+          at most one alternative continuation.
+      findings:
+      - - page: 1
+          quote: PRELUDE-GRPO improves ∑︁∆over GRPO by 34.99 and 31.28 percentage points. 1.
+        - page: 6
+          quote: We report unweighted mean accuracy (Avg.) and the sum of signed accuracy gains over pretraining
+            (∑︁∆, in percentage points), both computed from unrounded scores using zero-shot MATH and
+            GSM8K.
+      limitation:
+      - page: 2
+        quote: We examine material feedback via matched-parent diag- nostics and evaluate mathematical
+          reasoning across seven benchmarks in both verified self-training and online RLVR under matched
+          total compute budgets.
+    evidence_schema: anchored_v1
+    source_version: 2612.30693v1
+    review_status: model_extracted
+    source_sha256: 57aac32600dd1efeecf062232a00f40768da6616f1c9bac11eaf893f2e7bd086
+    source_locations:
+    - https://arxiv.org/pdf/2612.30693v1#page=1
+    - https://arxiv.org/pdf/2612.30693v1#page=2
+    - https://arxiv.org/pdf/2612.30693v1#page=6
 assessment:
   relevance: high
   decision: summary_only
