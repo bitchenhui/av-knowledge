@@ -9,24 +9,24 @@ source:
   url: https://www.via-la.com/via-licensing-alliance-appoints-tony-piotrowski-as-general-counsel/
 time:
   published: '2026-09-15'
-  collected: '2026-12-27'
+  collected: '2026-12-28'
 entities:
 - ref: org:Via-LA
   role: subject
 claims:
-- statement: Via Licensing Alliance任命Tony Piotrowski为总法律顾问。
+- statement: Via Licensing Alliance任命Tony Piotrowski为总法律顾问
   confidence: inferred
   evidence: abstract（初筛，未读全文）
 summaries:
-  one_liner_zh: 专利池组织Via LA宣布任命Tony Piotrowski担任总法律顾问。
-  abstract_zh: 根据标题，Via Licensing Alliance任命Tony Piotrowski为公司总法律顾问。作为音视频编解码等多个专利池的管理方，该人事变动或与其许可法律事务相关，但标题未透露更多细节。
+  one_liner_zh: Via LA宣布任命Tony Piotrowski担任总法律顾问一职。
+  abstract_zh: 据Via LA新闻，Via Licensing Alliance任命Tony Piotrowski为其总法律顾问。该消息来自专利池许可组织的人事公告，具体职责范围与生效细节待官方进一步披露。
 assessment:
   relevance: medium
   decision: summary_only
-  reason: 专利池管理组织Via LA的高管人事变动，属于许可生态组织动态，但非直接的标准或许可政策内容。
+  reason: Via LA作为专利池许可组织的总法律顾问人事任命，属于许可生态动态但未涉及具体标准或许可政策
   reviewer: glm-5.3-flash(llm_review)
 provenance:
-  created: '2026-12-27'
+  created: '2026-12-28'
   actor: pipeline-v0
   pipeline: llm_review
 title_zh: Via许可联盟任命Tony Piotrowski为总法律顾问

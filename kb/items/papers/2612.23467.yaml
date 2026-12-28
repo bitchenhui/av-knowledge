@@ -12,6 +12,7 @@ source:
 time:
   published: '2026-12-14'
   collected: '2026-12-16'
+  updated: '2026-12-28'
 entities:
 - ref: concept:RSI
   role: subject
@@ -53,6 +54,62 @@ summaries:
   one_liner_zh: 提出FALSELEAD基准，评测AI代理识别自身实验记录中误导性结论的能力，现有模型单次审计召回仅约38.9%。
   abstract_zh: 递归自我改进（RSI）系统依赖历史实验记录决策后续方向，若记录含错误或无依据结论将误入歧途。作者基于一个真实语言模型训练项目的实验记录构建FALSELEAD基准，共33个任务，每个任务呈现项目特定时间点的记录快照，要求代理识别误导性论断并给出当时可得的证据。六个系统的主对比中，Claude
     Code中的Claude Opus 5.5表现最好，单次运行平均仅发现38.9%的参考问题，遗漏近三分之二团队后来修正的错误。合并Opus三次运行召回率升至53.7%，合并六系统全部18次运行可达84.6%，表明互补发现可用于训练更彻底的审计器。
+  deep_dive: docs/auto/2612.23467.md
+  research_brief:
+    method: We introduce FALSELEAD, a benchmark that evaluates this ability using experimental records
+      from a real language model training project. … We inserted the remaining errors into task-specific
+      copies of the notebook. … The prompt asked the auditor to check every row, to report each problem
+      it could substantiate from the files, and to weigh a false accusation as heavily as a missed problem
+      (Section H). … We use recall as the primary score because it measures how much of the known error
+      set an auditor recovers in a single run.
+    findings:
+    - 'Claude Opus 5.5 in Claude Code achieves the highest Recall (avg@3) among the six systems in our
+      main comparison (38.9%; Table 3). … Table 3: Results on 33 tasks with three runs per task, judged
+      by Claude Opus 5.5.'
+    - Although the notebook already contained enough evidence to identify each error, the six systems
+      average between 11% and 37% recall per run on this subset (Figure 5).
+    limitation: During data collection, the prompt prohibited network use, but we did not enforce a network
+      restriction or a fixed time limit. … Our retrospective audits also leave open whether seeing a report
+      would improve the team’s decisions.
+    evidence:
+      method:
+      - page: 1
+        quote: We introduce FALSELEAD, a benchmark that evaluates this ability using experimental records
+          from a real language model training project.
+      - page: 2
+        quote: We inserted the remaining errors into task-specific copies of the notebook.
+      - page: 5
+        quote: The prompt asked the auditor to check every row, to report each problem it could substantiate
+          from the files, and to weigh a false accusation as heavily as a missed problem (Section H).
+      - page: 5
+        quote: We use recall as the primary score because it measures how much of the known error set
+          an auditor recovers in a single run.
+      findings:
+      - - page: 2
+          quote: Claude Opus 5.5 in Claude Code achieves the highest Recall (avg@3) among the six systems
+            in our main comparison (38.9%; Table 3).
+        - page: 6
+          quote: 'Table 3: Results on 33 tasks with three runs per task, judged by Claude Opus 5.5.'
+      - - page: 2
+          quote: Although the notebook already contained enough evidence to identify each error, the six
+            systems average between 11% and 37% recall per run on this subset (Figure 5).
+      limitation:
+      - page: 5
+        quote: During data collection, the prompt prohibited network use, but we did not enforce a network
+          restriction or a fixed time limit.
+      - page: 10
+        quote: Our retrospective audits also leave open whether seeing a report would improve the team’s
+          decisions.
+    evidence_schema: anchored_v1
+    source_version: 2612.23467v1
+    review_status: model_extracted
+    source_sha256: bd02af361f061782bf6c0c320329c06556033c88e5ccd57c88990db4ac2b9f74
+    source_locations:
+    - https://arxiv.org/pdf/2612.23467v1#page=1
+    - https://arxiv.org/pdf/2612.23467v1#page=2
+    - https://arxiv.org/pdf/2612.23467v1#page=5
+    - https://arxiv.org/pdf/2612.23467v1#page=6
+    - https://arxiv.org/pdf/2612.23467v1#page=10
 assessment:
   relevance: high
   decision: summary_only
