@@ -1,0 +1,48 @@
+id: paper:arxiv:2612.41584
+status: skipped
+score: 2
+track: video_image_coding
+matched:
+- ref: metric:DISTS
+  count: 1
+  weight: 1
+- ref: metric:LPIPS
+  count: 1
+  weight: 1
+meta:
+  title: 'Constellation Shaping for Continuous Reconstruction: A Paradigm for Vector-Quantized JSCC'
+  authors:
+  - Tianyi Xu
+  - Jialing Zhao
+  - Longying Hong
+  - Fu Zou
+  - Jialiang Wu
+  - Mingming Ma
+  - Yi Niu
+  published: '2026-12-23'
+  updated: '2026-12-23'
+  categories:
+  - eess.IV
+  - cs.AI
+  - cs.IT
+  abstract: 'Vector-quantized (VQ) image codecs compress visual features into a compact discrete vocabulary,
+    offering a far more efficient digital interface than continuous DeepJSCC or correlation-blind uniform
+    scalar quantization. However, adapting VQ codecs to wireless channels faces two fundamental hurdles:
+    existing VQ transmission methods rely on condition-specific designs that degrade under deployment
+    mismatch, while conventional recover-then-reconstruct pipelines discard observation detail through
+    hard symbol lookup over source-agnostic constellations. To bridge compression and communication, we
+    introduce AsymVQ-JSCC, a lightweight plug-in interface built on an asymmetric principle: discrete
+    transmission, continuous reconstruction. Grounded in an affine risk decomposition that quantifies
+    the error penalty of discrete codeword constraints, our interface wraps the physical channel with
+    two lightweight linear modules. Specifically, a source-aware mapper aligns constellation geometry
+    with semantic similarity, whereas a continuous receiver lifts noisy I/Q observations directly into
+    the spatial decoder''s latent space to avoid abrupt boundary-crossing artifacts. Crucially, AsymVQ-JSCC
+    operates with a single fixed model per rate across diverse SNRs and fading channels without transmitter
+    reconfiguration, while plugging seamlessly into both single-scale and multi-stream VQ codecs, including
+    EF-LIC. With the same backbone on Tecnick at 10 dB AWGN, AsymVQ-JSCC reduces LPIPS and DISTS by 58.3%
+    and 43.1% versus CAVQ. Across four benchmarks, it lowers LPIPS relative to adaptive digital links
+    under AWGN and Rayleigh fading. Code has been released in https://github.com/TianyiXuQK/AsymVQ-JSCC.'
+  url: https://arxiv.org/abs/2612.41584
+  pdf_url: https://arxiv.org/pdf/2612.41584v1
+  version: v1
+fetched: '2026-12-29'

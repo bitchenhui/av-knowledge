@@ -1,0 +1,48 @@
+id: paper:arxiv:2612.43188
+status: skipped_by_llm
+score: 2
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+- ref: concept:TrainingFree
+  count: 1
+  weight: 1
+meta:
+  title: Evidence-Constrained Latent Energy Decoding for Biomedical Hallucination Mitigation in Multimodal
+    Large Language Models
+  authors:
+  - Qiankun Li
+  - Rui Hao
+  - Weizhi Liu
+  - Feng He
+  - Zengxiang Li
+  - Viktor Schlegel
+  published: '2026-12-21'
+  updated: '2026-12-21'
+  categories:
+  - cs.CV
+  abstract: Multimodal large language models (MLLMs) are becoming general interfaces for biomedical image-language
+    reasoning, but their clinical utility is limited by hallucinations that are fluent yet unsupported
+    by image evidence. In healthcare settings, such errors can break the evidence chain behind anatomy
+    recognition, measurement reasoning, finding interpretation, and report generation. We propose Evidence-Constrained
+    Latent Energy Decoding (ECLED), a training-free hallucination mitigation framework for biomedical
+    MLLMs. ECLED constructs a sample-specific evidence state from anatomical regions, question semantics,
+    visual perturbations, and model feedback. It then represents each candidate answer or report as a
+    latent energy state and infers a mediator responsibility posterior that adaptively weighs visual evidence,
+    semantic grounding, consistency, and uncertainty. The final output is selected by posterior-energy
+    minimization, allowing evidence sources to contribute according to their reliability for the current
+    sample. We evaluate ECLED on four closed-ended medical visual question answering (VQA) datasets, SLAKE,
+    VQA-RAD, IU-Xray, and MIMIC-CXR, and on open-ended MIMIC-CXR report generation across three representative
+    MLLMs (LLaVA-Med, Qwen3-VL, and InternVL3.5). On VQA, ECLED improves average accuracy over the original
+    MLLMs from 62.0% to 68.1%, 72.6% to 79.0%, and 79.6% to 82.8%, respectively. For report generation,
+    ECLED reduces CHAIR from 19.7 to 11.5, 12.8 to 11.0, and 9.8 to 8.5, while maintaining strong clinical
+    evidence alignment. These results demonstrate ECLED as an effective evidence-governed decoding paradigm
+    for trustworthy biomedical MLLMs.
+  url: https://arxiv.org/abs/2612.43188
+  pdf_url: https://arxiv.org/pdf/2612.43188v1
+  version: v1
+fetched: '2026-12-29'
+llm_decision: skip
+llm_reason: 论文是面向生物医学多模态大模型的免训练幻觉抑制解码方法，属医疗AI范畴，与音视频编码/传输/质量评估等技术链路无关。

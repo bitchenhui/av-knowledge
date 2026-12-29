@@ -1,0 +1,38 @@
+id: paper:arxiv:2612.43271
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 2
+  weight: 1
+meta:
+  title: 'Q-Dual: Decoupled Fast-Slow Visual Reinforcement Learning for Image Quality Assessment'
+  authors:
+  - Long Tang
+  - Guoquan Zheng
+  - Jie Hao
+  - Yucheng Zhu
+  - Huiyu Duan
+  - Liang Yuan
+  - Guangtao Zhai
+  published: '2026-12-27'
+  updated: '2026-12-27'
+  categories:
+  - cs.CV
+  abstract: 'In recent years, blind image quality assessment (BIQA) based on multimodal large language
+    models (MLLMs) has attracted increasing attention. However, existing MLLM-based BIQA paradigms face
+    a trade-off between visual perception and explicit reasoning: forcing explicit reasoning before scoring
+    can induce verbal overshadowing on natural images, whereas direct scoring lacks degradation grounding
+    for out-of-distribution distortions. To address this problem, we propose \textbf{Q-Dual}, a decoupled
+    fast-slow reinforcement learning framework for BIQA. Specifically, a fast pathway directly predicts
+    a holistic quality score, while a slow pathway diagnoses the distortion type and severity, describes
+    the visual evidence, and then gives its own score. The two pathways share the same vision-language
+    backbone but are optimized independently, so that explicit reasoning can strengthen visual perception
+    without interfering with intuitive scoring. Experimental results on five benchmarks show that, by
+    fine-tuning less than 3\% of the parameters, Q-Dual achieves performance comparable to fully fine-tuned
+    MLLM-based methods.'
+  url: https://arxiv.org/abs/2612.43271
+  pdf_url: https://arxiv.org/pdf/2612.43271v1
+  version: v1
+fetched: '2026-12-29'

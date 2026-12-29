@@ -1,0 +1,73 @@
+id: paper:arxiv:2612.44685
+status: reviewed
+score: 3
+track: self_improvement
+matched:
+- ref: concept:RSI
+  count: 2
+  weight: 1
+- ref: concept:SelfImprovement
+  count: 2
+  weight: 1
+- ref: concept:LLM
+  count: 1
+  weight: 1
+meta:
+  title: 'ShiftMind: Dual-System Reinforcement Learning for NMR Structure Elucidation'
+  authors:
+  - Jiarun Liu
+  - Yutang Ge
+  - Xueqing Chen
+  - Changhao Nai
+  - Boxiao Wang
+  - Zhaoran Feng
+  - Yaning Cui
+  - Hanzheng Li
+  - Peng Jin
+  - Fanjie Xu
+  - Xiaohong Ji
+  - Tianci Yangfeng
+  - Junjie Wang
+  - Yongqi Jin
+  - Zheng Zhang
+  - Hongshuai Wang
+  - Muhao Ge
+  - Dongxu Cui
+  - Qi Wen
+  - Zexu Xiao
+  - Kun Liu
+  - Jiankun Wang
+  - Jinbo Hu
+  - Wenbo Shen
+  - Baoshuo Jia
+  - Ye Li
+  - Ruoxue Liao
+  - Linfeng Zhang
+  - Weinan E
+  - Guojiang Zhao
+  - Zhifeng Gao
+  published: '2026-12-28'
+  updated: '2026-12-28'
+  categories:
+  - cs.LG
+  abstract: A decade of research on molecular, protein and crystal structure prediction has yielded specialist
+    models and, more recently, LLM agents, but how best to combine them in a unified training framework
+    remains open. We introduce dual-system reinforcement learning (RL) and use it to train ShiftMind,
+    an agent that infers molecular structures from nuclear magnetic resonance (NMR) spectra. A frozen
+    specialist (System 1) proposes candidates, which a reasoning language model (System 2) verifies and
+    revises using chemical knowledge acquired during pretraining. A dual reward credits correct identifications
+    and gives a bonus for recovering the answer when every call to System 1 ranks another molecule first.
+    From 400613 molecular records we construct 23808 bilingual question pairs, grouped by available evidence
+    to define a curriculum for mixed RL. Alignment RL then teaches the agent to request missing evidence
+    and explain its ranking. We also study world modeling and on-policy distillation. ShiftMind-176B combines
+    a looped Transformer with recursive self-improvement at inference time. Built on Flash Next with 6B
+    active backbone parameters per token, it leads both benchmarks with Top-1 accuracies of 91.41% on
+    Spectune-524 and 90.20% on FairNMR-500 with formula (90.82% overall). On Spectune-524, its Top-1 accuracy
+    exceeds the specialist's top-20 coverage by 4.01 percentage points. These results suggest that agents
+    can help chemists recover overlooked structures, raising the question of whether similar gains are
+    possible beyond NMR.
+  url: https://arxiv.org/abs/2612.44685
+  pdf_url: https://arxiv.org/pdf/2612.44685v1
+  version: v1
+fetched: '2026-12-29'
+llm_decision: summary_only

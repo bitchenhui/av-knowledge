@@ -1,0 +1,63 @@
+id: paper:arxiv:2612.43028
+type: paper
+title: SSIM-Inspired Compander for Image Coding
+domain: video_image_coding
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.43028v1
+  url: https://arxiv.org/abs/2612.43028
+  pdf_url: https://arxiv.org/pdf/2612.43028v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-26'
+  collected: '2026-12-29'
+entities:
+- ref: metric:SSIM
+  role: subject
+- ref: codec:HEVC
+  role: uses
+- ref: codec:VVC
+  role: uses
+- ref: dataset:Kodak
+  role: evaluated_on
+- ref: metric:PSNR
+  role: compared_against
+claims:
+- statement: SSIM压扩器在Kodak图像三个分辨率上、配合HEVC、VVC和JPEG 2000编码器，等SSIM条件下将码率降低约10%、9%、7%（由最低到最高分辨率）。
+  confidence: reported
+  metrics:
+  - name: 等SSIM码率节省
+    value: 约10%
+    scope: Kodak图像最低分辨率（HEVC/VVC/JPEG 2000）
+  - name: 等SSIM码率节省
+    value: 约9%
+    scope: Kodak图像中间分辨率（HEVC/VVC/JPEG 2000）
+  - name: 等SSIM码率节省
+    value: 约7%
+    scope: Kodak图像最高分辨率（HEVC/VVC/JPEG 2000）
+  evidence: abstract（初筛，未读全文）
+- statement: 证明了任何针对SSIM的压扩器均无法达到理论给出的码率下界，所设计压扩器仅带很小冗余。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 该压扩器无需训练、无需边信息、无需修改编解码器：重建滤波器仅依赖解码图像，压扩滤波器为其逆并由迭代计算得到。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 设计SSIM压扩器使PSNR优化的标准编码器在等SSIM下节省约10%~7%码率，无需训练、边信息或改动编解码器。
+  abstract_zh: 该文将量化理论中'使平方误差最优量化器对另一失真度量最优'的压扩器（compander）设计问题落地到图像编码，目标失真度量为SSIM，量化器为以PSNR/MSE优化的标准图像视频编码器。作者证明SSIM满足该理论的假设条件，推导出压扩器码率的下界并证明任何SSIM压扩器都无法达到该下界，据此设计了冗余很小的实用压扩器。其重建滤波器仅从解码图像本身恢复图像，压扩滤波器为重建滤波器的逆、通过迭代计算，无需训练、无需边信息、无需修改编解码器。在Kodak图像三个分辨率上配合HEVC、VVC和JPEG
+    2000编码器评测，等SSIM条件下码率节省约10%~7%（由最低到最高分辨率）。
+assessment:
+  relevance: high
+  decision: deep_read
+  reason: 核心域图像编码：将量化理论的SSIM压扩器落地，无需改动标准编解码器即在HEVC/VVC/JPEG 2000上获得约7%~10%等SSIM码率节省，含理论下界证明，值得深读。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-29'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 面向图像编码的SSIM启发式压扩器（Compander）
+relations:
+- type: same_topic
+  ref: paper:arxiv:2609.30077
+  note: 两者均研究以全参考感知指标（如SSIM）为失真目标的编码码率-失真优化；本文明确定义SSIM最优量化/压扩方案

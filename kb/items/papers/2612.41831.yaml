@@ -1,0 +1,100 @@
+id: paper:arxiv:2612.41831
+type: paper
+title: 'Kanon: Infrastructure-Level Recursive Self-Improvement for LLM Accelerator Kernels'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.41831v1
+  url: https://arxiv.org/abs/2612.41831
+  pdf_url: https://arxiv.org/pdf/2612.41831v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-25'
+  collected: '2026-12-29'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+- ref: concept:MoE
+  role: subject
+- ref: concept:NPU
+  role: platform
+claims:
+- statement: 在两代昇腾NPU上的8个开源LLM/VLM中，过半设备计算时间落在线性投影与标准注意力之外，主要由不规则MoE gather、批量小矩阵三角求解与短因果卷积主导。
+  confidence: reported
+  metrics:
+  - name: 非标准算子设备计算时间占比
+    value: 51%-61%
+    scope: 8个开源LLM/VLM × 两代昇腾NPU
+  evidence: abstract（初筛，未读全文）
+- statement: Kanon在全部136个内核任务上优于原生CANN，并随芯片代际给出负载加权调和加速。
+  confidence: reported
+  metrics:
+  - name: 负载加权调和加速比
+    value: 2.35x
+    scope: 对原生CANN，Ascend 910B2C，136任务
+  - name: 负载加权调和加速比
+    value: 2.39x
+    scope: 对原生CANN，Ascend 910C，136任务
+  - name: 负载加权调和加速比
+    value: 1.56x
+    scope: 对原生CANN，Ascend 950PR，136任务
+  evidence: abstract（初筛，未读全文）
+- statement: Kanon内核集成PyTorch后加速端到端LLM推理，并显著降低首token时延与MoE解码时延。
+  confidence: reported
+  metrics:
+  - name: 端到端推理加速
+    value: 1.31x-4.26x
+    scope: 14个配置，几何均值2.22x
+  - name: 首token时间降低
+    value: 最高22.1x
+    scope: TTFT，集成PyTorch端到端推理
+  - name: MoE解码每输出token时间降低
+    value: 最高4.13x
+    scope: MoE decode per output token
+  evidence: abstract（初筛，未读全文）
+- statement: 发布KanonBench基准并开源全部已验证Ascend C内核。
+  confidence: reported
+  metrics:
+  - name: 基准算子数
+    value: '48'
+    scope: KanonBench
+  - name: 基准用例数
+    value: '694'
+    scope: KanonBench，源自两代昇腾175亿次生产调用
+  - name: 开源已验证内核数
+    value: '136'
+    scope: Ascend C内核
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 面向昇腾NPU的递归自我改进内核优化系统：硬件剖析加树搜索合成Ascend C调度并蒸馏共享知识库，136内核全面超越CANN。
+  abstract_zh: 论文指出，在两代昇腾NPU上的8个开源LLM/VLM中，51%-61%的设备计算时间落在线性投影与标准注意力之外，主要瓶颈为不规则MoE gather、批量小矩阵三角求解与短因果卷积，而张量编译器、tile
+    DSL及单芯片黑盒调参均难以应对。Kanon将计算与DMA交替剖析、AI Core流水线计数器与主机端筛选的树搜索结合，合成并调优原生Ascend C调度，再把经验证的策略连同硬件防护蒸馏为跨算子、生成器与芯片共享的知识库，实现基础设施级递归自我改进。团队同时发布KanonBench（48算子、694用例，源自两代昇腾175亿次生产调用）并开源全部136个已验证Ascend
+    C内核。Kanon在910B2C、910C、950PR上对原生CANN分别取得2.35x、2.39x、1.56x负载加权调和加速；集成PyTorch后端到端推理加速1.31x-4.26x（14配置几何均值2.22x），首token时间最高降低22.1x，MoE解码每token时间最高降低4.13x。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 属LLM加速器内核的递归自我改进（RSI基础设施）系统，与音视频无直接关联，非核心域按基准仅作初筛摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-29'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: Kanon：面向LLM加速器内核的基础设施级递归自我改进
+relations:
+- type: same_topic
+  ref: paper:arxiv:2511.15915
+  note: 同为面向AI加速器内核优化的自我改进LLM智能体系统（AccelOpt）
+- type: same_topic
+  ref: paper:arxiv:2612.09625
+  note: 同为昇腾NPU内核生成与优化的智能体工作（AscendLLM）
+- type: same_topic
+  ref: paper:arxiv:2612.24105
+  note: KernelRank同样以LLM内核优化衡量RSI基础设施（覆盖GPU/PPU/NPU）
+- type: same_topic
+  ref: paper:arxiv:2506.13131
+  note: 同为基础设施/代码级递归自我改进范式代表（AlphaEvolve）

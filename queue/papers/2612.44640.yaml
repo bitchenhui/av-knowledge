@@ -1,0 +1,40 @@
+id: paper:arxiv:2612.44640
+status: skipped
+score: 2
+track: video_image_coding
+matched:
+- ref: metric:DISTS
+  count: 1
+  weight: 1
+- ref: metric:LPIPS
+  count: 1
+  weight: 1
+meta:
+  title: 'NICER: Neural Image Codecs with Randomness for Perceptual Quality Adaptation'
+  authors:
+  - Huu-Tai Phung
+  - Chun-Hung Wu
+  - Yen-Kuan Ho
+  - Yu-Hsiang Lin
+  - Tzu-Hsiang Chou
+  - Leandro Weber Tavares
+  - Guilherme Ribeiro Corrêa
+  - Wen-Hsiao Peng
+  published: '2026-12-28'
+  updated: '2026-12-28'
+  categories:
+  - eess.IV
+  abstract: Neural image codecs often produce blurry reconstructions at low bit rates. While perceptual
+    codecs and quality enhancement methods improve perceptual quality, they often require complex adversarial
+    training or incur excessive decoding overhead. To address these limitations, we propose NICER, which
+    introduces randomness on the decoder side to steer existing neural image decoders towards perceptually
+    realistic reconstructions without retraining the entire codec. NICER employs Noise Transform modules
+    that inject random noise during decoding to enhance the realism of decoded images. NICER is optimized
+    using Wasserstein Distortion, which aligns local statistics between the input and reconstructed images.
+    This allows reconstructed textures to deviate from the exact ground truth while remaining perceptually
+    plausible. Extensive experiments show that NICER significantly improves the perceptual quality of
+    decoded images across multiple metrics, including LPIPS, DISTS, and NIQE.
+  url: https://arxiv.org/abs/2612.44640
+  pdf_url: https://arxiv.org/pdf/2612.44640v1
+  version: v1
+fetched: '2026-12-29'

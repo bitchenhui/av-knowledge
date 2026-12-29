@@ -1,0 +1,40 @@
+id: paper:arxiv:2612.43639
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+meta:
+  title: 'PointmapVLA: Scaling Robot Learning with Robot-Centric Pointmaps'
+  authors:
+  - Dongyoon Hwang
+  - Dongjin Kim
+  - Byungkun Lee
+  - Kyungmin Lee
+  - Dohyun Lee
+  - Hojoon Lee
+  - Minho Park
+  - Jaegul Choo
+  published: '2026-12-27'
+  updated: '2026-12-27'
+  categories:
+  - cs.RO
+  - cs.CV
+  - cs.LG
+  abstract: 'Vision-language-action models (VLAs) often struggle with precise manipulation because image
+    observations do not directly provide the metric 3D geometry of the physical environment. We introduce
+    PointmapVLA, the first VLA pretrained at scale with robot-centric pointmaps for joint 3D spatial understanding
+    and robot control. Because pretrained VLM backbones lack a prior for interpreting pointmaps, we jointly
+    pretrain on pointmap-augmented robot demonstrations and 3D spatial VQA, supervising 3D grounding,
+    metric localization, and spatial relation reasoning alongside action prediction. To support this pretraining,
+    we construct a pointmap-paired corpus of 210.3K robot demonstrations and 10.7M 3D spatial VQA examples.
+    PointmapVLA achieves 99.0% on LIBERO, 92.4% on LIBERO-Plus, and 78.2% on RoboCasa, outperforming recent
+    state-of-the-art VLAs and WAMs on LIBERO-Plus and RoboCasa. In real-world manipulation, it outperforms
+    all compared baselines on every task, including under unseen target heights, lighting, and camera
+    viewpoints. Project page: https://godnpeter.github.io/PointmapVLA-projectpage/'
+  url: https://arxiv.org/abs/2612.43639
+  pdf_url: https://arxiv.org/pdf/2612.43639v1
+  version: v1
+fetched: '2026-12-29'

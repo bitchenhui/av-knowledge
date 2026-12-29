@@ -1,0 +1,75 @@
+id: paper:arxiv:2612.44685
+type: paper
+title: 'ShiftMind: Dual-System Reinforcement Learning for NMR Structure Elucidation'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.44685v1
+  url: https://arxiv.org/abs/2612.44685
+  pdf_url: https://arxiv.org/pdf/2612.44685v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-28'
+  collected: '2026-12-29'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: uses
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: ShiftMind-176B（循环Transformer+推理期递归自我改进，Flash Next架构每token激活6B骨干参数）在Spectune-524基准上Top-1准确率达91.41%
+  confidence: reported
+  metrics:
+  - name: Top-1准确率
+    value: 91.41%
+    scope: Spectune-524基准，ShiftMind-176B
+  evidence: abstract（初筛，未读全文）
+- statement: ShiftMind-176B在FairNMR-500上含formula条件下Top-1准确率90.20%，整体90.82%
+  confidence: reported
+  metrics:
+  - name: Top-1准确率
+    value: 90.20%
+    scope: FairNMR-500基准，带formula条件
+  - name: Top-1准确率
+    value: 90.82%
+    scope: FairNMR-500基准，整体
+  evidence: abstract（初筛，未读全文）
+- statement: 在Spectune-524上，ShiftMind的Top-1准确率比专家模型（System 1）的top-20覆盖率还高4.01个百分点
+  confidence: reported
+  metrics:
+  - name: Top-1相对专家top-20覆盖率的领先幅度
+    value: 4.01个百分点
+    scope: Spectune-524基准
+  evidence: abstract（初筛，未读全文）
+- statement: 训练数据从400613条分子记录构建23808对双语问答对，并按可用证据分组定义课程式混合RL
+  confidence: reported
+  metrics:
+  - name: 训练问答对规模
+    value: '23808'
+    scope: 双语问答对，源自400613条分子记录
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 双系统强化学习训练的智能体从NMR谱推断分子结构，推理期实现递归自我改进，两基准Top-1约90%+。
+  abstract_zh: 论文提出双系统强化学习训练范式构建ShiftMind智能体，从核磁共振（NMR）谱推断分子结构：冻结的专家模型（System 1）生成候选，推理语言模型（System 2）用预训练获得的化学知识验证并修正候选。训练采用双奖励机制（答对得分，并在System
+    1全部排错时额外奖励'救回'正确答案），从400613条分子记录构建23808对双语问答对并按可用证据分组形成课程，对齐RL进一步教会agent主动请求缺失证据并解释排序。ShiftMind-176B基于Flash
+    Next架构（每token激活6B骨干参数），将循环Transformer与推理期递归自我改进（RSI）结合，并研究了世界建模与on-policy蒸馏。最终在Spectune-524上Top-1准确率91.41%，FairNMR-500（含formula）90.20%（整体90.82%），Top-1超出专家模型top-20覆盖率4.01个百分点。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 自我改进AI域工作：LLM agent在推理期实施递归自我改进（RSI），但应用场景为化学NMR结构鉴定，与音视频核心域无关，按基准只给summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-29'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: ShiftMind：面向核磁共振结构鉴定的双系统强化学习
+relations:
+- type: same_topic
+  ref: paper:arxiv:2412.14352
+  note: 同为LLM推理时自我改进（inference-time RSI）方向，ShiftMind将其落地到NMR结构鉴定
+- type: same_topic
+  ref: paper:arxiv:2607.15314
+  note: 均采用递归自我改进训练/推理框架，ShiftMind面向化学领域，Cura面向医疗领域

@@ -1,0 +1,106 @@
+id: paper:arxiv:2612.45062
+type: paper
+title: 'ReAscent: Recursive Self-Improvement Beyond Reinforcement Learning Plateaus'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.45062v1
+  url: https://arxiv.org/abs/2612.45062
+  pdf_url: https://arxiv.org/pdf/2612.45062v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-28'
+  collected: '2026-12-29'
+  updated: '2026-12-29'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: RL训练中跨问题的梯度干扰导致模型在学习新解时遗忘旧解，遗忘与学习增益相抵时形成性能平台期
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: ReAscent以OPD蒸馏继承前代策略、再以GRPO独立探索的循环迭代，可突破单次RL运行的性能平台期并多轮持续提升
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 上述增益在不使用额外训练数据、不依赖更大模型的条件下取得
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 用在线策略蒸馏缓解RL遗忘、再以GRPO探索新解，使LLM多轮递归自我改进突破单次RL性能平台期。
+  abstract_zh: 基于迭代权重更新的RSI通常以上一代模型的问题求解经验构造训练信号并用RL更新权重，但RL中跨问题的梯度干扰使模型在学新解时遗忘旧解，当遗忘抵消学习增益时性能进入平台期。ReAscent在每轮以原始模型权重重新初始化学生，先通过在线策略蒸馏（OPD）继承前代教师策略并近似其性能，同时回到获取率高于遗忘率的学习状态。随后学生用组相对策略优化（GRPO）独立探索新解，并成为下一轮的教师。在数学推理、代码生成与问答任务上的实验表明，ReAscent突破单次RL运行的性能平台期，在多轮迭代中持续获得增益，且无需额外训练数据或更大模型。
+  deep_dive: docs/auto/2612.45062.md
+  research_brief:
+    method: We introduce ReAscent, an RSI method that uses distillation to reduce forget- ting during
+      subsequent RL. … To this end, we propose ReAscent, an RSI method that alternates on-policy distillation
+      (OPD) with RL. … Let Sr denote the student after distillation in round r and Tr = UKr(Sr) the next
+      teacher ob- tained after Kr steps of independent RL.
+    findings:
+    - Baselines. We use the initial teacher T0, trained to convergence with GRPO, as our non-RSI base-
+      line. … To ensure a fair comparison, we use GRPO for the RL stages of all methods. … At evaluation
+      time, we use greedy decoding to generate one re- sponse per problem, with a maximum length of 8,192
+      tokens. 4.2 Main Results ReAscent outperforms the initial teacher on all six tasks.
+    limitation: With model size, training problems, and verification rules held fixed, we can- not yet
+      predict how many rounds of improvement ReAscent can sustain. … Finally, our understanding of how
+      on-policy dis- tillation restores the model’s learning state remains incomplete.
+    evidence:
+      method:
+      - page: 1
+        quote: We introduce ReAscent, an RSI method that uses distillation to reduce forget- ting during
+          subsequent RL.
+      - page: 2
+        quote: To this end, we propose ReAscent, an RSI method that alternates on-policy distillation
+          (OPD) with RL.
+      - page: 4
+        quote: Let Sr denote the student after distillation in round r and Tr = UKr(Sr) the next teacher
+          ob- tained after Kr steps of independent RL.
+      findings:
+      - - page: 5
+          quote: Baselines. We use the initial teacher T0, trained to convergence with GRPO, as our non-RSI
+            base- line.
+        - page: 5
+          quote: To ensure a fair comparison, we use GRPO for the RL stages of all methods.
+        - page: 6
+          quote: At evaluation time, we use greedy decoding to generate one re- sponse per problem, with
+            a maximum length of 8,192 tokens. 4.2 Main Results ReAscent outperforms the initial teacher
+            on all six tasks.
+      limitation:
+      - page: 9
+        quote: With model size, training problems, and verification rules held fixed, we can- not yet
+          predict how many rounds of improvement ReAscent can sustain.
+      - page: 9
+        quote: Finally, our understanding of how on-policy dis- tillation restores the model’s learning
+          state remains incomplete.
+    evidence_schema: anchored_v1
+    source_version: 2612.45062v1
+    review_status: model_extracted
+    source_sha256: 536df553da0aafd174bb007cde6312fbd107355fbbe88c75255d6adbe8ffb0b5
+    source_locations:
+    - https://arxiv.org/pdf/2612.45062v1#page=1
+    - https://arxiv.org/pdf/2612.45062v1#page=2
+    - https://arxiv.org/pdf/2612.45062v1#page=4
+    - https://arxiv.org/pdf/2612.45062v1#page=5
+    - https://arxiv.org/pdf/2612.45062v1#page=6
+    - https://arxiv.org/pdf/2612.45062v1#page=9
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 纯LLM递归自我改进方法论论文，属self_improvement域且与音视频技术无关，按收录基准给summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-29'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: ReAscent：超越强化学习平台期的递归自我改进
+relations:
+- type: same_topic
+  ref: paper:arxiv:2609.33181
+  note: 同为利用在线策略蒸馏（OPD）驱动LLM自我进化/自我改进的RSI工作
+- type: same_topic
+  ref: paper:arxiv:2609.39306
+  note: 同关注迭代自蒸馏/自改进过程中的退化（遗忘、崩溃）问题及其缓解
+- type: same_topic
+  ref: paper:arxiv:2410.04444
+  note: 同属递归自我改进（RSI）方法体系，均以迭代提升语言模型自身能力为目标

@@ -1379,3 +1379,28 @@ paper:arxiv:2612.27955:
   statistic: 平均
   value: -55.7
 paper:arxiv:2612.30178: []
+paper:arxiv:2612.43028:
+- dataset: Kodak（最低分辨率）
+  anchor: HEVC/VVC/JPEG 2000 编码器
+  metric: 等SSIM码率节省
+  unit: '%'
+  setup: SSIM压扩器，配合HEVC、VVC和JPEG 2000编码器
+  basis: 等SSIM条件
+  statistic: ''
+  value: -10.0
+- dataset: Kodak（中间分辨率）
+  anchor: HEVC/VVC/JPEG 2000 编码器
+  metric: 等SSIM码率节省
+  unit: '%'
+  setup: SSIM压扩器，配合HEVC、VVC和JPEG 2000编码器
+  basis: 等SSIM条件
+  statistic: ''
+  value: -9.0
+- dataset: Kodak（最高分辨率）
+  anchor: HEVC/VVC/JPEG 2000 编码器
+  metric: 等SSIM码率节省
+  unit: '%'
+  setup: SSIM压扩器，配合HEVC、VVC和JPEG 2000编码器
+  basis: 等SSIM条件
+  statistic: ''
+  value: -7.0

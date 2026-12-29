@@ -1,0 +1,32 @@
+id: paper:arxiv:2612.41463
+status: skipped
+score: 0
+track: video_image_coding
+matched: []
+meta:
+  title: Neural Joint Quantization for Stereo Image Compression
+  authors:
+  - Hansung Choi
+  - Daewon Seo
+  published: '2026-12-24'
+  updated: '2026-12-24'
+  categories:
+  - eess.IV
+  abstract: Existing neural compression methods for stereo images first extract the left and right view
+    features and independently quantize them. The resulting quantized features are then jointly entropy-coded
+    by exploiting their statistical dependency. However, the features still contain redundant information
+    because independent quantization does not exploit inter-view feature correlations. To address this
+    issue, we propose a joint quantization framework for stereo image compression. In our framework, the
+    left and right features are merged into a properly designed single total feature via joint processing.
+    Then, the quantization is applied to that total feature, rather than to each feature independently.
+    The quantized total feature is entropy coded for storage. During decoding, the left and right feature
+    extractors recover the view-specific features, which are then used to reconstruct the stereo image
+    pair. Our contribution is the proposal of a joint quantization framework based on feature merging
+    and feature extraction blocks. By applying our blocks, any previous neural compression models for
+    single or stereo images can be transformed into our joint quantization framework. When nine neural
+    compression models are transformed into joint quantization models, the stereo image compression performance
+    always improves significantly on four stereo image datasets. The codes will be available at https://github.com/hansung-choi/NJQ.
+  url: https://arxiv.org/abs/2612.41463
+  pdf_url: https://arxiv.org/pdf/2612.41463v1
+  version: v1
+fetched: '2026-12-29'

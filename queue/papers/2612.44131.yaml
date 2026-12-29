@@ -1,0 +1,66 @@
+id: paper:arxiv:2612.44131
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+meta:
+  title: 'SurgMotion-V2: A Video-Native Paradigm for Hour-Scale Multimodal Surgical Video Understanding'
+  authors:
+  - Jinlin Wu
+  - Julien Quarez
+  - Haotian Zheng
+  - Rui Tang
+  - Wei Pan
+  - Jing Dai
+  - Miao Xu
+  - Alejandro Granados
+  - Lehan He
+  - Yaxin Hu
+  - Jinpeng Li
+  - Huarui Wu
+  - Qiuyu Yu
+  - Hongkuan Shi
+  - Tao Shi
+  - Tao Lin
+  - Xiaofan Ye
+  - Lei Shi
+  - Huai Liao
+  - Ming Feng
+  - Linbo Cai
+  - Danny T. M. Chan
+  - Wai S. Poon
+  - Sebastien Ourselin
+  - Gaofeng Meng
+  - Dong Yi
+  - Zhen Lei
+  - Hongbin Liu
+  published: '2026-12-28'
+  updated: '2026-12-28'
+  categories:
+  - cs.CV
+  abstract: Surgical videos can span hours. Processing short clips or sparse frames can duplicate work,
+    strain GPU memory, and separate live monitoring from post-operative review. We present SurgMotion-V2,
+    a video-native paradigm for hour-scale multimodal surgical video understanding. Unified sequence and
+    language modeling interleaves video frames and text in one causal stream with task-adaptive prediction
+    slots for frame-by-frame recognition, live dialogue, and full-video review. Natural-language phase
+    names and OSATS rubrics unify procedures and grading scales. SurgMotion-V2 trains on long recordings
+    in continuous chunks and encodes each live frame once, reducing peak training activation memory by
+    93%-98% and eliminating over 98% of redundant clip re-encodings. Decoupled memory inspects local 2D
+    anatomy without caching dense image patches in sequence memory, reducing 1-hour key-value memory by
+    89%-96% to support a 1-hour active context and unbounded multi-hour streaming. Evaluated against 27
+    baselines across 19 public benchmarks and 10 multi-center clinical cohorts spanning online phase,
+    action-triplet, and bleeding recognition, streaming narration, streaming visual question answering
+    (VQA), offline skill assessment, and offline VQA, SurgMotion-V2 ranks first on the primary metric
+    in 28 of 29 evaluations. On public benchmarks, it raises workflow macro-F1 from 70.5% to 82.1%, triplet
+    mAP from 30.0% to 37.3%, and skill macro-F1 from 55.7% to 69.6%, wins 63%-85% of streaming narration
+    comparisons, and lifts the streaming VQA score from 20.0 to 75.4 and offline HeiCo-FOCUS VQA accuracy
+    from 17.7% to 51.1%. The 10 clinical cohorts span 6 tertiary hospitals and an external laparoscopic
+    registry. Without hospital labels, SurgMotion-V2 leads zero-shot external bleeding detection and multi-center
+    workflow recognition. After fine-tuning, it ranks first on all 8 hospital workflow cohorts.
+  url: https://arxiv.org/abs/2612.44131
+  pdf_url: https://arxiv.org/pdf/2612.44131v1
+  version: v1
+fetched: '2026-12-29'

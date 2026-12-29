@@ -1,0 +1,36 @@
+id: paper:arxiv:2612.43186
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+meta:
+  title: 'Learning from Fusion Failures: Reversal-Aware Optimization to Mitigate Overconfidence in Medical
+    LVLMs'
+  authors:
+  - Siqi Wang
+  - Lehan Wang
+  - Hualiang Wang
+  - Zhuangzhuang Chen
+  - Zhengyu Chen
+  - Xiaomeng Li
+  published: '2026-12-21'
+  updated: '2026-12-21'
+  categories:
+  - cs.CV
+  abstract: 'Reliable deployment of medical Large Vision-Language Models (LVLMs) requires both accurate
+    predictions and trustworthy confidence estimates. However, neither visual information nor standard
+    post-training necessarily improves predictive reliability. We identify two fusion failures: report
+    dominance, where visual information provides limited accuracy gains, and fusion-associated overconfidence,
+    where multimodal predictions overturn correct report-only predictions with high confidence. Moreover,
+    post-training can amplify confidence in incorrect predictions despite improving accuracy. To mitigate
+    these issues, we propose a confidence- and fusion-aware training objective that explicitly uses harmful
+    multimodal prediction reversals to guide overconfidence suppression. Experiments on four medical VQA
+    benchmarks spanning closed- and open-ended tasks demonstrate that these reliability issues are not
+    inevitable and can be mitigated through reversal-aware post-training.'
+  url: https://arxiv.org/abs/2612.43186
+  pdf_url: https://arxiv.org/pdf/2612.43186v1
+  version: v1
+fetched: '2026-12-29'

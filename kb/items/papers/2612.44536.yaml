@@ -1,0 +1,53 @@
+id: paper:arxiv:2612.44536
+type: paper
+title: 'QCover: Coverage-Guaranteed Query Synthesis for Knowledge Self-Improvement'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.44536v1
+  url: https://arxiv.org/abs/2612.44536
+  pdf_url: https://arxiv.org/pdf/2612.44536v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-28'
+  collected: '2026-12-29'
+entities:
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:LLM
+  role: uses
+claims:
+- statement: QCover通过覆盖保证分区、面向缺陷的查询合成与区域批量精炼三个组件，实现LLM构建知识库仅凭自身与语料的自我改进，无需外部查询
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 在四个基准、四种检索器上，QCover一致提升下游性能，在精炼阶段未见的问题上优于强基线，且未使用任何基准问题进行精炼
+  confidence: reported
+  metrics:
+  - name: benchmark_count
+    value: '4'
+    scope: 评估所用基准数量
+  - name: retriever_count
+    value: '4'
+    scope: 评估所用检索器数量
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出QCover，通过覆盖保证的分区与查询合成，让LLM构建的知识库仅凭自身与语料完成自我改进
+  abstract_zh: LLM构建的知识库常存在事实缺失与错误，会损害RAG与智能体记忆的下游性能，而现有面向下游使用的精炼方法依赖稀缺、覆盖不全的外部查询。该文研究知识自我改进，即部署后的知识库仅利用自身及其语料完成改进。QCover含三个组件：利用LLM抽取知识库的近树结构进行覆盖有双侧保证的分区以适配单次LLM调用；面向缺陷的查询合成，瞄准各区域内可能缺失或错误的事实；区域批量精炼，每个区域仅需一次批量调用。在四个基准、四种检索器上的实验显示QCover一致提升下游性能，在精炼阶段未见的问题上优于强基线，且未使用任何基准问题参与精炼。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 论文属LLM知识库自我改进方向，与音视频技术无关，按自改进AI类以初筛摘要收录
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-29'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: QCover：面向知识自我改进的覆盖保证查询合成
+relations:
+- type: same_topic
+  ref: paper:arxiv:2607.19592
+  note: 同属以知识内容为中心的LLM自我改进研究，均改进知识资产而非模型参数
+- type: same_topic
+  ref: paper:arxiv:2607.12764
+  note: 均涉及知识图/超图等知识结构的自进化以服务LLM检索与下游任务

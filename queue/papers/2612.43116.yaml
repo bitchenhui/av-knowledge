@@ -1,0 +1,47 @@
+id: paper:arxiv:2612.43116
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+meta:
+  title: 'FreqRoute: Frequency-Guided Low-Rank Adaptation for Fine-Grained Remote Sensing Vision-Language
+    Understanding'
+  authors:
+  - Jiahao Li
+  - Xiaohe Li
+  - Jie Huang
+  - Kaixin Zhang
+  - Junhao Fan
+  - Yiru Wang
+  - Yuqiang Fang
+  - Hong Wang
+  - Zide Fan
+  published: '2026-12-27'
+  updated: '2026-12-27'
+  categories:
+  - cs.CV
+  abstract: Remote sensing visual question answering (VQA) requires models to integrate global structure
+    and fine-grained visual evidence across spatial locations and scales according to the question. Models
+    trained on general-purpose multimodal pretraining and instruction-tuning datasets commonly emphasize
+    high-level semantics in natural images. When these models are adapted to remote sensing with standard
+    LoRA, the shared, static low-rank updates do not explicitly distinguish modality-specific requirements
+    or spatial variations in frequency content. Our analysis of a remote sensing VQA failure traces layerwise
+    frequency responses and answer support and relates answer attention to spatial frequency responses.
+    It shows similar frequency trajectories in Base and LoRA, together with incomplete target-region coverage.
+    We present FreqRoute (Frequency-Guided Unified Routing for Low-Rank Adaptation), a parameter-efficient
+    method for fine-grained remote sensing vision-language understanding. FreqRoute separates textual
+    and visual adaptation within the decoder Q/K/V projections. For visual tokens, Haar wavelet decomposition
+    constructs low- and high-frequency reconstructions alongside the original representation. Spatial,
+    Low, and High experts process these complementary inputs. A token-wise router combines their updates
+    according to local visual content, while image-conditioned layer scaling adjusts the fused visual
+    residual across samples and decoder layers. A fixed total rank budget preserves parameter efficiency.
+    Across Qwen3-VL-2B/4B/8B, FreqRoute improves VRSBench-VQA accuracy over the strongest compared parameter-efficient
+    fine-tuning method by 2.65-2.85 points. Zero-shot evaluations on our newly constructed HF-RS-VQA and
+    RSVQA-HR demonstrate cross-dataset generalization.
+  url: https://arxiv.org/abs/2612.43116
+  pdf_url: https://arxiv.org/pdf/2612.43116v1
+  version: v1
+fetched: '2026-12-29'

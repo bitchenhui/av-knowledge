@@ -1,0 +1,84 @@
+id: paper:arxiv:2612.42271
+type: paper
+title: Do Better Answers Make Better Learners? Testing a Path to Recursive Self-Improvement in Language
+  Models
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.42271v1
+  url: https://arxiv.org/abs/2612.42271
+  pdf_url: https://arxiv.org/pdf/2612.42271v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-25'
+  collected: '2026-12-29'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: 巩固（研究自身选定结论）在教学清单内两个预更新通过均答对的问题上大幅提升新表述下的直接准确率
+  confidence: reported
+  metrics:
+  - name: 直接准确率提升
+    value: '88.52'
+    scope: Qwen3-0.6B-Base，教学问题新表述，百分点
+  - name: 直接准确率提升
+    value: '79.47'
+    scope: OLMo-2-0425-1B，教学问题新表述，百分点
+  evidence: abstract（初筛，未读全文）
+- statement: 教学清单之外已解答问题的增益远小于教学清单内，泛化有限
+  confidence: reported
+  metrics:
+  - name: 增益
+    value: '3.57'
+    scope: Qwen3-0.6B-Base，教学外已解题，点
+  - name: 增益
+    value: '3.44'
+    scope: OLMo-2-0425-1B，教学外已解题，点
+  evidence: abstract（初筛，未读全文）
+- statement: 在Qwen3-4B-Base实验中，模型直接生成前提比从基本事实逐步重建前提带来更高的增益
+  confidence: reported
+  metrics:
+  - name: 相对匹配练习的增益差
+    value: '17.64'
+    scope: Qwen3-4B-Base，直接生成前提vs重建前提，点
+  evidence: abstract（初筛，未读全文）
+- statement: 12个计划世界仅7个合格；直接生成与竞争练习条件下252个错误中244个在八次尝试内无一答对
+  confidence: reported
+  metrics:
+  - name: 合格世界数
+    value: 7/12
+    scope: Qwen3-4B-Base计划世界
+  - name: 八次尝试均未答对的错误数
+    value: 244/252
+    scope: 直接生成与竞争练习条件
+  evidence: abstract（初筛，未读全文）
+- statement: 在每十次更新检查一次、最终召回接近上限的设置下，未发现更好答案能带来更快学习的明确证据
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 在可完全验证的合成世界中检验'模型研究自身答案'能否带来递归自我改进，发现巩固与复述增益相当，未见学习加速证据。
+  abstract_zh: 在可检查每条前提真伪的合成世界中测试递归自我改进路径，比较'巩固'（研究选定结论）与'复述'（相同更新次数重复事实）。在两个预更新通过均答对的教学问题上，巩固使Qwen3-0.6B-Base在新表述上的直接准确率提升88.52个百分点，OLMo-2-0425-1B提升79.47个百分点，但教学清单外已解题仅增益3.57和3.44点。Qwen3-4B-Base附加实验（12个计划世界7个合格）显示直接生成前提比从基本事实重建前提的增益高17.64点，且练习某人事实可能干扰对其导师相关问题的回答。在每十次更新检查、最终召回接近上限的设置下，未发现更好答案能带来更快学习的明确证据。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 实证检验语言模型递归自我改进路径，属自我改进AI核心议题，非音视频核心域故按基准只给初筛。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-29'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 更好的答案能造就更好的学习者吗？测试语言模型递归自我改进的一条路径
+relations:
+- type: same_topic
+  ref: paper:arxiv:2210.11610
+  note: 同属LLM自我改进有效性实证研究脉络
+- type: same_topic
+  ref: paper:arxiv:2412.02674
+  note: 同议题：检验LLM自我改进能力的真实边界
+- type: same_topic
+  ref: paper:arxiv:2502.13441
+  note: 同议题：语言模型能否在无外部脚手架下自举推理能力
