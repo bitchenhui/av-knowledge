@@ -17,6 +17,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from weekly_batch import shard, publish_document
 from llm_review import LLM  # noqa: E402
 
 KB_ITEMS = ROOT / "kb" / "items"
@@ -89,7 +90,9 @@ def main() -> int:
     ap.add_argument("--only", type=str, default="", help="只合成指定 domain（逗号分隔）")
     ap.add_argument("--no-notes", action="store_true", help="跳过精读摘录（排障用）")
     ap.add_argument("--full", action="store_true", help="强制全量重写（忽略旧版综述）")
+    ap.add_argument("--shard", default="0/1", help="从零开始的批次编号/总批数")
     args = ap.parse_args()
+    failed = False
 
     llm = LLM(yaml.safe_load(open(CONFIG, encoding="utf-8")))
     only = {x for x in args.only.split(",") if x}
@@ -101,7 +104,7 @@ def main() -> int:
 
     today = date.today().isoformat()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    for dom in DOMAIN_ORDER:
+    for dom in shard(DOMAIN_ORDER, args.shard):
         if dom not in by_domain or not by_domain[dom]:
             print(f"[{dom}] 无条目，跳过")
             continue
@@ -134,17 +137,20 @@ def main() -> int:
         try:
             md = llm.chat(prompt, tier="deep", instructions=instructions,
                           max_tokens=24000)
+            if not md.strip().removeprefix("```markdown").strip("` \r\n\t"):
+                raise ValueError("empty response")
         except Exception as e:  # noqa: BLE001
-            print(f"  ✗ 失败: {e}")
+            failed = True
+            print(f"  ✗ 失败: {type(e).__name__}")
             continue
-        md = md.strip().lstrip("```markdown").rstrip("```").strip()
+        md = md.strip().removeprefix("```markdown").removesuffix("```").strip()
         header = (f"# {DOMAIN_NAMES[dom]} · 领域综述\n\n"
                   f"> 引擎合成 · 数据截止 {today} · 基于 {len(items)} 条结构化条目 · glm-5.3\n\n")
-        (OUT_DIR / f"{dom}.md").write_text(header + md + "\n", encoding="utf-8")
+        publish_document(OUT_DIR / f"{dom}.md", header + md + "\n")
         print(f"  → kb/synthesis/{dom}.md（{len(md)} 字符，tokens {llm.usage}）", flush=True)
 
     print(f"\n完成。tokens in={llm.usage['in']} out={llm.usage['out']}")
-    return 0
+    return int(failed)
 
 
 if __name__ == "__main__":

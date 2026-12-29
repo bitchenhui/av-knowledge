@@ -11,12 +11,28 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: weekly-synthesis
+  cancel-in-progress: false
+
 jobs:
   synthesize:
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        batch: [domains-0, domains-1, entities-0, entities-1, entities-2, entities-3, entities-4, entities-5]
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 固定本轮资料和实体排序，沿用已发布的综述与档案
+        run: |
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git restore --source="$GITHUB_SHA" --worktree -- kb/items kb/entities config/dossiers.yaml
       - uses: astral-sh/setup-uv@v5
 
       - name: 写入 LLM 配置
@@ -36,22 +52,29 @@ jobs:
         env:
           ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
 
-      - name: 重写八域综述（断流自动重试；个别域失败不影响其余）
+      - name: 分批生成，预留校验和提交时间
+        id: generate
+        env:
+          BATCH: ${{ matrix.batch }}
         run: |
-          set +e
-          for dom in video_image_coding self_improvement standards_ecosystem audio_coding streaming_delivery quality_assessment processing_enhancement immersive_media; do
-            echo "=== $dom ==="
-            uv run --with pyyaml python scripts/synthesize_kb.py --only $dom || echo "$dom failed (kept previous version)"
-          done
+          if [[ "$BATCH" == domains-* ]]; then
+            set -- scripts/synthesize_kb.py --shard "${BATCH#*-}/2"
+          else
+            set -- scripts/build_dossiers.py --shard "${BATCH#*-}/6"
+          fi
+          timeout --kill-after=30s 100m uv run --with pyyaml python -u "$@"
 
-      - name: 刷新实体档案（增量）
-        run: uv run --with pyyaml python scripts/build_dossiers.py || echo "dossiers failed (kept previous versions)"
-
-      - name: 校验并提交
+      - name: 校验并保存本批完整文档，保留生成失败状态
+        if: ${{ !cancelled() && steps.generate.outcome != 'skipped' }}
+        env:
+          BATCH: ${{ matrix.batch }}
         run: |
           uv run --with pyyaml python scripts/validate_kb.py
           git config user.name "engine-bot"
           git config user.email "engine-bot@users.noreply.github.com"
-          git add kb/synthesis/ kb/dossiers/
-          git diff --cached --quiet || git commit -m "data: weekly synthesis + entity dossier refresh $(date -u +%F)"
-          git push
+          git add -- "kb/synthesis/*.md" "kb/dossiers/*.md"
+          git diff --cached --quiet && exit 0
+          git commit -m "data: weekly $BATCH $(date -u +%F)"
+          git restore --worktree -- kb/items kb/entities config/dossiers.yaml
+          git pull --rebase origin main
+          git push origin HEAD:main

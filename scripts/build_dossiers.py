@@ -25,6 +25,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from weekly_batch import shard, publish_document
 from llm_review import LLM  # noqa: E402
 
 KB_ITEMS = ROOT / "kb" / "items"
@@ -110,7 +111,9 @@ def main() -> int:
                     help="强制包含精读摘录（覆盖大档案自动降级；预算自动升档兜底）")
     ap.add_argument("--low-effort", action="store_true",
                     help="深读用低推理档（大档案防 token 速率墙；汇总类内容够用）")
+    ap.add_argument("--shard", default="0/1", help="从零开始的批次编号/总批数")
     args = ap.parse_args()
+    failed = False
 
     cfg = load_yaml(DOS_CONFIG) if DOS_CONFIG.exists() else {}
     min_items = cfg.get("min_items", 5)
@@ -137,6 +140,7 @@ def main() -> int:
         want = {x for x in args.only.split(",") if x}
         targets = [(eid, its) for eid, its in ranked if eid in want]
 
+    targets = shard(targets, args.shard)
     print(f"实体档案目标 {len(targets)} 个（阈值 ≥{min_items} 条，上限 {max_entities}）")
     llm = LLM(load_yaml(CONFIG))
     if args.low_effort:
@@ -167,17 +171,20 @@ def main() -> int:
         print(f"[{eid}] {len(items)} 条，{mode}，生成中…", flush=True)
         try:
             md = llm.chat(prompt, tier="deep", instructions=instructions, max_tokens=16000)
+            if not md.strip().removeprefix("```markdown").strip("` \r\n\t"):
+                raise ValueError("empty response")
         except Exception as e:  # noqa: BLE001
-            print(f"  ✗ 失败: {e}")
+            failed = True
+            print(f"  ✗ 失败: {type(e).__name__}")
             continue
-        md = md.strip().lstrip("```markdown").rstrip("```").strip()
+        md = md.strip().removeprefix("```markdown").removesuffix("```").strip()
         header = (f"# {entities[eid]['name']} · 实体档案\n\n"
                   f"> {eid} · 数据截止 {today} · 关联 {len(items)} 条 · glm-5.3\n\n")
-        out_path.write_text(header + md + "\n", encoding="utf-8")
+        publish_document(out_path, header + md + "\n")
         print(f"  → {out_path.name}（{len(md)} 字符）", flush=True)
 
     print(f"\n完成。tokens in={llm.usage['in']} out={llm.usage['out']}")
-    return 0
+    return int(failed)
 
 
 if __name__ == "__main__":
