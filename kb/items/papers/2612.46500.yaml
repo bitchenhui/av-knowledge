@@ -1,0 +1,71 @@
+id: paper:arxiv:2612.46500
+type: paper
+title: 'A Self-Learning Logical World Model for Hyperspectral Image Analysis: System Design and Initial
+  Results'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.46500v1
+  url: https://arxiv.org/abs/2612.46500
+  pdf_url: https://arxiv.org/pdf/2612.46500v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-29'
+  collected: '2026-12-30'
+entities:
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:RSI
+  role: uses
+claims:
+- statement: 以'决策'替代'重写'来更新世界模型状态，在所有场景六次运行中均留下更少的错误区域
+  confidence: reported
+  metrics:
+  - name: 残留错误区域数（平均）
+    value: 6.1 vs. 8.8
+    scope: 3个公开场景共9条预注册流、6次运行平均；decide vs rewrite
+  evidence: abstract（初筛，未读全文）
+- statement: 决策式更新将每窗口的语言模型输出开销降低约两个数量级
+  confidence: reported
+  metrics:
+  - name: 每窗口输出 token 数
+    value: 4 vs. 752
+    scope: decide vs rewrite，每图像窗口平均
+  evidence: abstract（初筛，未读全文）
+- statement: 仅靠一致性规则检查无法保证状态正确：约九成残留错误区域不触发任何一致性规则
+  confidence: reported
+  metrics:
+  - name: 未被一致性规则覆盖的错误区域比例
+    value: 90%
+    scope: 决策式更新后状态中残留的错误区域
+  evidence: abstract（初筛，未读全文）
+- statement: 在匹配误报率下，对照观测光谱的校验比一致性规则能发现多得多的错误区域
+  confidence: reported
+  metrics:
+  - name: 错误检出率
+    value: 60% vs. 9%
+    scope: 匹配误报率条件下，3个场景中2个；光谱校验 vs 一致性规则
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出自学习逻辑世界模型用于高光谱分析：决策式更新替代重写，错误区域与 token 大幅下降，强调一致性≠正确性。
+  abstract_zh: 该报告设计并初步实现了一个面向高光谱图像分析的自学习逻辑世界模型：VLM 读取每个图像窗口生成场景图，代码将其转化为带概率的真/假/未知命题，知识层维护土地覆盖本体、一阶规则、MLN、贝叶斯记忆与光谱知识库；对新检测仅让语言模型回答一道封闭选择题（决策）而非重写状态，规则只在变化事实附近检查。在来自
+    3 个公开场景的 9 条预注册流上，决策式更新平均残留错误区域 6.1（重写为 8.8），且每窗口输出约 4 个 token（重写为 752）。但约 90% 的残留错误区域不触发任何一致性规则，而在匹配误报率下基于观测光谱的校验能检出其中
+    60%（一致性规则仅 9%，3 个场景中 2 个有效）。结论是：自我改进的世界模型需要以证据为锚的校验与修复动作，根因引导智能体与递归自我改进轮次被设计用于修复规则、本体和图解析器。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 自学习逻辑世界模型含递归自我改进组件，属自我改进域；但应用对象是高光谱图像分析而非音视频核心技术，故仅初筛摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-30'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 面向高光谱图像分析的自学习逻辑世界模型：系统设计与初步结果
+relations:
+- type: same_topic
+  ref: paper:arxiv:2610.12789
+  note: 同为面向自我改进智能体的（可证伪/逻辑）世界模型，均强调以证据校验驱动状态修正
+- type: same_topic
+  ref: paper:arxiv:2410.04444
+  note: 同属递归自我改进智能体框架研究，本文将 RSI 轮次用于修复规则、本体与图解析器

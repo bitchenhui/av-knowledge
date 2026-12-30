@@ -1,0 +1,40 @@
+id: paper:arxiv:2612.46053
+status: reviewed
+score: 2
+track: self_improvement
+matched:
+- ref: concept:RSI
+  count: 2
+  weight: 1
+- ref: concept:SelfImprovement
+  count: 2
+  weight: 1
+meta:
+  title: 'Cadence: bounded two-tempo recursive self-improvement in language-model agents'
+  authors:
+  - Feifan Wang
+  published: '2026-12-29'
+  updated: '2026-12-29'
+  categories:
+  - cs.AI
+  - cs.LG
+  abstract: Recursive self-improvement in a language-model agent needs an explicit rule for what the agent
+    may rewrite and which test may accept the rewrite. We introduce Cadence, a two-tempo architecture
+    for this bounded form of recursive self-improvement. A frozen language model acts through a persistent
+    harness, the software surrounding the model. Within a game, action code enters a skill library only
+    after a program check that the action is complete, and that library starts empty in each game. Between
+    games, a coach reads the execution trace and rewrites a versioned playbook. The playbook sets the
+    goal, strategy notes, decision menu and Planner configuration. A local predicate admits a skill. A
+    playbook revision is promoted only when it strictly outscores an unchanged copy of the incumbent on
+    the same promotion world. The exam, the seeds and the promotion rule stay outside the coach's edit
+    scope. Model weights and the coach procedure also remain fixed. An accepted playbook then governs
+    the next round, so later rewrites start from the strategy that survived the previous test. The contribution
+    is to keep the episode-local skill library, the persistent playbook and the promotion rule as separate
+    objects. On a six-milestone Minecraft technology-tree benchmark, the selected playbook averaged 4.88
+    recorded milestones over eight planned games, above 4.00 for the initial playbook and 3.50 for a Voyager-style
+    comparator. A planned game with no analysable run is scored as zero.
+  url: https://arxiv.org/abs/2612.46053
+  pdf_url: https://arxiv.org/pdf/2612.46053v1
+  version: v1
+fetched: '2026-12-30'
+llm_decision: summary_only

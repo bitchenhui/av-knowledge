@@ -1,0 +1,62 @@
+id: paper:arxiv:2612.46459
+type: paper
+title: 'DCR-360: Geometry-Aware and Transferable Correction for Compressed Omnidirectional Super-Resolution'
+domain: processing_enhancement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.46459v1
+  url: https://arxiv.org/abs/2612.46459
+  pdf_url: https://arxiv.org/pdf/2612.46459v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-29'
+  collected: '2026-12-30'
+entities:
+- ref: concept:SuperResolution
+  role: subject
+- ref: metric:PSNR
+  role: measured_by
+claims:
+- statement: DCR-360作为即插即用适配器，无需访问宿主超分模型的内部特征或权重即可校正其输出，额外可训练参数少于0.15M
+  confidence: reported
+  metrics:
+  - name: 额外可训练参数
+    value: <0.15M
+    scope: 适配器新增参数量
+  evidence: abstract（初筛，未读全文）
+- statement: 在ODVista20与OpenSAL100上，DCR-360在全部48个图像超分设置中均带来Y-PSNR提升
+  confidence: reported
+  metrics:
+  - name: Y-PSNR增益
+    value: 0.221–0.376 dB
+    scope: ODVista20与OpenSAL100全部48个图像SR设置
+  evidence: abstract（初筛，未读全文）
+- statement: 在SwinIR上训练的适配器在各压缩级别下无需重训练即可迁移到四个视频超分模型并保持增益
+  confidence: reported
+  metrics:
+  - name: Y-PSNR增益
+    value: 0.221–0.334 dB
+    scope: 跨4个视频SR模型、各压缩级别、短时间窗
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 轻量即插即用适配器利用ERP周期性与局部切线视图校正压缩全向超分输出，无需访问模型内部且可跨模型迁移
+  abstract_zh: 全景图像/视频在ERP投影下具有水平周期性与随纬度变化的形变两类几何特性，使细节匹配与恢复困难。DCR-360是面向压缩全向超分的轻量即插即用适配器：利用周期性ERP跨接缝匹配细节，并用局部切线视图降低形变影响；在保留两类匹配的同时沿两者间较短的环绕路径额外采样两点，由共享网络对比RGB预测估计针对该输出的校正。适配器无需访问模型内部特征或权重，额外可训练参数少于0.15M。在ODVista20与OpenSAL100全部48个图像超分设置上Y-PSNR提升0.221–0.376
+    dB；在SwinIR上训练的适配器于各压缩级别下无需重训练即可迁移到四个视频超分模型，短时间窗内取得0.221–0.334 dB增益。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 压缩全向超分校正属编码链路增强（超分）方向，非核心编码域，按规则收录为summary_only
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-30'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: DCR-360：面向压缩全向超分的几何感知且可迁移的校正
+relations:
+- type: same_topic
+  ref: paper:arxiv:2208.09885
+  note: 同为压缩图像超分辨率方向，且本文适配器以SwinIR为宿主模型训练
+- type: same_topic
+  ref: paper:arxiv:2104.02322
+  note: 同为面向压缩视频的超分增强，服务于压缩效率提升

@@ -1,0 +1,62 @@
+id: paper:arxiv:2612.46053
+type: paper
+title: 'Cadence: bounded two-tempo recursive self-improvement in language-model agents'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.46053v1
+  url: https://arxiv.org/abs/2612.46053
+  pdf_url: https://arxiv.org/pdf/2612.46053v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-29'
+  collected: '2026-12-30'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: Cadence将episode内技能库、持久playbook与晋升规则保持为分离对象：技能逐局清空重建，playbook跨局演化，晋升采用严格优于现任版本的同世界门控测试，改写范围被显式限定。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 在六里程碑Minecraft技术树基准上，选定的playbook在八局规划对局中平均记录4.88个里程碑，优于初始playbook与Voyager式对照。
+  confidence: reported
+  metrics:
+  - name: 平均记录里程碑数
+    value: '4.88'
+    scope: 选定playbook，八局规划对局平均，Minecraft六里程碑基准
+  - name: 平均记录里程碑数（初始playbook）
+    value: '4.00'
+    scope: 初始playbook基线，同一基准
+  - name: 平均记录里程碑数（Voyager式对照）
+    value: '3.50'
+    scope: Voyager风格对照方法，同一基准
+  evidence: abstract（初筛，未读全文）
+- statement: 无不可分析执行轨迹的规划对局按零分计分，以保证晋升比较的稳健性。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出双节奏有界RSI架构Cadence：技能库逐局清空重建，playbook跨局严格门控演化，Minecraft基准达4.88里程碑
+  abstract_zh: 该文提出Cadence，一种有界的双节奏递归自我改进架构：冻结的语言模型通过持久harness执行，对局内动作代码经程序完整性检查后进入每个对局开始时为空的技能库；对局之间由coach读取执行轨迹并改写带版本的playbook，涵盖目标、策略笔记、决策菜单与Planner配置。playbook修订只有在同一晋升世界上严格超过现任版本得分才被晋升，而考试、种子、晋升规则及模型权重与coach流程均固定在可改写范围之外。被采纳的playbook支配下一轮对局，使后续改写从上一轮通过检验的策略出发。在六里程碑Minecraft技术树基准上，选定playbook在八局规划对局中平均记录4.88个里程碑，高于初始playbook的4.00和Voyager式对照的3.50，无法分析的对局记零分。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: LLM智能体有界递归自我改进方法论文，属自我改进AI域而非音视频核心域，按基准给summary_only
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-30'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: Cadence：语言模型智能体中有界的双节奏递归自我改进
+relations:
+- type: same_topic
+  ref: paper:arxiv:2607.05297
+  note: 同为LLM智能体的双时间尺度/双节奏递归自我改进架构
+- type: same_topic
+  ref: paper:arxiv:2310.02304
+  note: 同为带显式守卫与代码级改写的递归自我改进代码生成框架
+- type: same_topic
+  ref: paper:arxiv:2604.21725
+  note: 同为开放环境中可演化harness/技能的自改进智能体工作

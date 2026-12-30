@@ -1,0 +1,54 @@
+id: paper:arxiv:2612.46774
+type: paper
+title: 'Keep What You Know, Fix As You Go: Evolving Vision-Language-Action Models Beyond Demonstrations'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.46774v1
+  url: https://arxiv.org/abs/2612.46774
+  pdf_url: https://arxiv.org/pdf/2612.46774v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-29'
+  collected: '2026-12-30'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: 将基于可验证结果奖励的自我训练直接应用于VLA策略的RSI会引发性能退化与技能遗忘，其根源是二元结果混淆有效前缀与发散后错误所驱动的前缀侵蚀，以及成功样本偏向简单任务导致的共享速度场弯曲。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: SOLVER通过仅更新单个Action-Expert LoRA、发散切分+夹爪守卫、能力门控速度锚定与多锚点极锥dual-QP巩固，在多种VLA规模、操作任务套件和零样本反事实迁移上维持单调递归增益，并抑制遗忘与紧凑模型崩塌，且不引入测试时开销。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出SOLVER框架，从二元结果奖励自训练VLA策略，实现单调递归自我改进并抑制技能遗忘与小模型崩塌。
+  abstract_zh: 论文指出，将可验证结果奖励的自我训练范式直接迁移到通用视觉-语言-动作（VLA）策略的递归自我改进（RSI）时，常引发性能退化与技能遗忘。作者将崩塌归因于两个耦合机制：二元结果把有效前缀与发散后的错误混同，导致clipped
+    outcome-broadcast RL下的前缀侵蚀；同时自我收集的成功样本偏向简单任务，使单个Action Expert内的共享速度场弯曲。提出的SOLVER框架从二元结果出发、仅更新单个Action-Expert
+    LoRA、无测试时开销，融合发散切分与本体感知夹爪守卫、Flow-ODE Grönwall界下的能力门控速度锚定，以及多锚点极锥对偶二次规划（dual-QP）巩固。在多种VLA规模、操作任务套件与零样本反事实迁移上，SOLVER实现单调递归增益，同时抑制遗忘与紧凑模型崩塌。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 论文研究VLA策略的递归自我改进与技能遗忘抑制，属self_improvement非核心域，按基准仅做初筛摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-30'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 保留已知、随行修正：在演示数据之外演化视觉-语言-动作模型
+relations:
+- type: same_topic
+  ref: paper:arxiv:2611.27689
+  note: 同为面向机器人操作的递归自我改进研究
+- type: same_topic
+  ref: paper:arxiv:2611.36868
+  note: 同为机器人策略的门控递归自我改进
+- type: same_topic
+  ref: paper:arxiv:2609.39306
+  note: 同属迭代自我改进中崩塌/collapse抑制方向
+- type: same_topic
+  ref: paper:arxiv:2610.12855
+  note: 同属自我改进中能力退化与遗忘缓解方向

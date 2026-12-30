@@ -1,0 +1,35 @@
+id: paper:arxiv:2612.45929
+status: reviewed
+score: 2
+track: self_improvement
+matched:
+- ref: concept:RSI
+  count: 3
+  weight: 1
+- ref: concept:SelfImprovement
+  count: 2
+  weight: 1
+meta:
+  title: Self-Editing of Small Open-Weight Language Models with Trial Forward Passes
+  authors:
+  - Navapat Nananukul
+  - Mayank Kejriwal
+  published: '2026-12-29'
+  updated: '2026-12-29'
+  categories:
+  - cs.AI
+  abstract: Weight-space programming (WSP) changes the capability of a trained model by editing its weights
+    with short programs, skipping costly training. A strong language model can now read the weights of
+    an open-weight model and write programs to edit them. In recursive self-improvement (RSI), a model
+    improves itself round after round, building on the results of its earlier attempts and keeping only
+    what raises its score. In this paper, we combine the two areas in self-editing using small open-weight
+    models. We propose HindsightEdit and ForesightEdit, two closely related variants of self-editing that
+    guide the writing model. The first tells it why earlier edits failed, and the second lets the editor
+    models try candidate editing program on itself with real forward passes before applying a change.
+    Over four classification tasks, ForesightEdit raises the accuracy of Qwen3.5-4B and 9B by 12 to 13
+    points on average and HindsightEdit by 6 to 8, against 4 to 7 for the plain RSI loop.
+  url: https://arxiv.org/abs/2612.45929
+  pdf_url: https://arxiv.org/pdf/2612.45929v1
+  version: v1
+fetched: '2026-12-30'
+llm_decision: summary_only

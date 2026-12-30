@@ -1,8 +1,8 @@
-generated: '2026-12-29'
-count: 1184
+generated: '2026-12-30'
+count: 1190
 by_kind:
   standard: 448
-  research: 681
+  research: 687
   release: 55
 facts:
 - date: '2027-01-13'
@@ -11,6 +11,42 @@ facts:
   fact: AHG10进展报告：记录将InterDigital的CfP响应以非规范性方式叠加到VTM上的工作。
   evidence: standard_proposal:jvet:m209-AS0064
   url: https://jvet-experts.org/doc_end_user/current_document.php?id=17458
+- date: '2026-12-29'
+  entity: concept:SuperResolution
+  kind: research
+  fact: 轻量即插即用适配器利用ERP周期性与局部切线视图校正压缩全向超分输出，无需访问模型内部且可跨模型迁移
+  evidence: paper:arxiv:2612.46459
+  url: https://arxiv.org/abs/2612.46459
+- date: '2026-12-29'
+  entity: concept:SelfImprovement
+  kind: research
+  fact: 将权重空间编程与递归自我改进结合，提出HindsightEdit/ForesightEdit自编辑方法，显著提升小型开源模型分类精度。
+  evidence: paper:arxiv:2612.45929
+  url: https://arxiv.org/abs/2612.45929
+- date: '2026-12-29'
+  entity: concept:RSI
+  kind: research
+  fact: 提出双节奏有界RSI架构Cadence：技能库逐局清空重建，playbook跨局严格门控演化，Minecraft基准达4.88里程碑
+  evidence: paper:arxiv:2612.46053
+  url: https://arxiv.org/abs/2612.46053
+- date: '2026-12-29'
+  entity: concept:RSI
+  kind: research
+  fact: 无数据智能体RSI框架：单一共享策略兼做出题与解题者，自进化Qwen3在十基准上平均分提升。
+  evidence: paper:arxiv:2612.46397
+  url: https://arxiv.org/abs/2612.46397
+- date: '2026-12-29'
+  entity: concept:RSI
+  kind: research
+  fact: 提出SOLVER框架，从二元结果奖励自训练VLA策略，实现单调递归自我改进并抑制技能遗忘与小模型崩塌。
+  evidence: paper:arxiv:2612.46774
+  url: https://arxiv.org/abs/2612.46774
+- date: '2026-12-29'
+  entity: codec:G-PCC
+  kind: research
+  fact: PredSAC用谱感知与表面感知概率建模联合压缩LiDAR点云几何与反射率，RD性能超越G-PCC TMC13 v31.0。
+  evidence: paper:arxiv:2612.46203
+  url: https://arxiv.org/abs/2612.46203
 - date: '2026-12-28'
   entity: concept:RSI
   kind: research
@@ -122,13 +158,13 @@ facts:
 - date: '2026-12-16'
   entity: org:Via-LA
   kind: research
-  fact: Via Licensing Alliance推出MPEG Audio计划，以单一协议打包授权AAC与MPEG-H 3D音频标准必要专利。
+  fact: Via LA 推出 MPEG Audio 许可计划，单一协议涵盖 AAC 与 MPEG-H 3D Audio 标准必要专利。
   evidence: industry_news:viala:via-licensing-alliance-launches-mpeg-audio-program-offering-
   url: https://ipfray.com/via-licensing-alliance-launches-mpeg-audio-program-offering-combined-aac-and-mpeg-h-3d-audio-pool-license/
 - date: '2026-12-16'
   entity: org:MPEG
   kind: research
-  fact: Via LA组建新MPEG Audio专利池，Hélène Jay促成14家专利权人加入。
+  fact: Via LA新设MPEG音频专利池，已吸纳14家专利权人加入。
   evidence: industry_news:viala:how-helene-jay-brought-14-patent-owners-vias-new-mpeg-audio-
   url: https://www.iam-media.com/article/how-helene-jay-brought-14-patent-owners-vias-new-mpeg-audio-pool
 - date: '2026-12-16'

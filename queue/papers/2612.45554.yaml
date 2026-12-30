@@ -1,0 +1,39 @@
+id: paper:arxiv:2612.45554
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 4
+  weight: 1
+meta:
+  title: 'OrderAlign: What Does Reasoning Distillation Actually Transfer in No-Reference Image Quality
+    Assessment?'
+  authors:
+  - Yu Zhang
+  - Fangchuan Wang
+  - Hongtian Zhao
+  published: '2026-12-28'
+  updated: '2026-12-28'
+  categories:
+  - cs.CV
+  abstract: 'Reasoning-based no-reference image quality assessment (NR-IQA) models use multimodal large
+    language models (MLLMs) to generate quality rationales before predicting scores, but this incurs inference-time
+    costs. RALI (Zhao et al., 2026) addresses this cost by aligning a compact visual encoder with embeddings
+    of teacher-generated rationales, but current studies still lack a clear understanding of how reasoning
+    distillation works. Through controlled rationale editing and representation probing, we find that
+    student performance is largely insensitive to the wording of rationales, even when explicit textual
+    errors are corrected. Meanwhile, evidence indicates that distillation transfers an approximately ordered,
+    low-dimensional quality representation, with image-rationale alignment organizing visual features
+    on a quality-ordered manifold. Existing methods, however, match images instance-wise to equally averaged
+    long-text chunks and rely on discrete prototype readouts, eroding this quality ordering. Guided by
+    this insight, we propose OrderAlign, a general training framework that leaves the teacher''s rationales
+    unchanged: it first weights chunk embeddings by token count to avoid overemphasizing short final chunks,
+    then combines image-text contrastive alignment with a teacher-derived ranking objective, and finally
+    uses ridge regression to predict continuous quality scores directly. Across seven benchmarks, OrderAlign
+    achieves the highest average PLCC and SRCC among the non-MLLM methods we compare. On six unseen datasets,
+    it improves both mean correlations over our RALI reproduction on seven of eight backbones.'
+  url: https://arxiv.org/abs/2612.45554
+  pdf_url: https://arxiv.org/pdf/2612.45554v1
+  version: v1
+fetched: '2026-12-30'

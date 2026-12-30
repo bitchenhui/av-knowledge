@@ -1,0 +1,36 @@
+id: paper:arxiv:2612.46938
+status: skipped
+score: 1
+track: audio_coding
+matched:
+- ref: concept:NeuralAudioCodec
+  count: 1
+  weight: 1
+meta:
+  title: When Does Encoder Depth Improve Speech Deepfake Detection? A Study Across Neural Audio Codecs
+    and Bitrates
+  authors:
+  - Yuheng Zhang
+  - Yuxuan Zhou
+  - Xinshuai Guo
+  - Tianchi Xu
+  - Fan Mo
+  - Shu-Tao Xia
+  published: '2026-12-29'
+  updated: '2026-12-29'
+  categories:
+  - cs.SD
+  - cs.CR
+  abstract: Truncating a pretrained speech encoder reduces inference cost in speech deepfake detection,
+    but its impact on robustness to neural audio coding remains unclear. We investigate this trade-off
+    by truncating a frozen WavLM Large encoder at different depths and training a separate attentive statistics
+    pooling head for each. Retaining the first third of the encoder reduces median inference latency by
+    46\% and achieves a mean equal error rate (EER) of 4.47\% on the ASVspoof 2021 deepfake benchmark.
+    Through paired evaluations of the same utterances, we find that increasing encoder depth reduces EER
+    under EnCodec but increases it under Descript Audio Codec at 6 kb/s. Doubling the EnCodec bitrate
+    reverses the EER ranking between the two depths, while the deeper detector consistently produces fewer
+    false alarms at the original decision thresholds.
+  url: https://arxiv.org/abs/2612.46938
+  pdf_url: https://arxiv.org/pdf/2612.46938v1
+  version: v1
+fetched: '2026-12-30'

@@ -1,0 +1,83 @@
+id: paper:arxiv:2612.46203
+type: paper
+title: 'PredSAC: Predictive Tree-based Spectral- and Surface-Aware Geometry and Reflectance Compression
+  for LiDAR Point Clouds'
+domain: immersive_media
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.46203v1
+  url: https://arxiv.org/abs/2612.46203
+  pdf_url: https://arxiv.org/pdf/2612.46203v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-29'
+  collected: '2026-12-30'
+entities:
+- ref: codec:G-PCC
+  role: subject
+- ref: concept:EntropyModel
+  role: uses
+- ref: metric:BD-Rate
+  role: measured_by
+- ref: metric:PSNR
+  role: measured_by
+claims:
+- statement: 相比G-PCC测试模型TMC13 v31.0，PredSAC在SemanticKITTI上几何压缩的D1-PSNR BD-rate降低31.5%
+  confidence: reported
+  metrics:
+  - name: BD-Rate
+    value: -31.5%
+    scope: 几何压缩，D1-PSNR，SemanticKITTI，锚点TMC13 v31.0
+  evidence: abstract（初筛，未读全文）
+- statement: 相比TMC13 v31.0，PredSAC在Ford上几何压缩的D1-PSNR BD-rate降低11.5%
+  confidence: reported
+  metrics:
+  - name: BD-Rate
+    value: -11.5%
+    scope: 几何压缩，D1-PSNR，Ford，锚点TMC13 v31.0
+  evidence: abstract（初筛，未读全文）
+- statement: 无损反射率压缩方面，PredSAC在SemanticKITTI上相比TMC13 v31.0中的RAHT码率降低26.68%
+  confidence: reported
+  metrics:
+  - name: Bitrate Reduction
+    value: 26.68%
+    scope: 无损反射率压缩，SemanticKITTI，锚点TMC13 v31.0 RAHT
+  evidence: abstract（初筛，未读全文）
+- statement: 无损反射率压缩方面，PredSAC在Ford上相比RAHT码率降低11.16%
+  confidence: reported
+  metrics:
+  - name: Bitrate Reduction
+    value: 11.16%
+    scope: 无损反射率压缩，Ford，锚点TMC13 v31.0 RAHT
+  evidence: abstract（初筛，未读全文）
+- statement: PredSAC整体优于TMC13 v31.0及代表性学习型点云压缩方法，核心创新为基于小波的谱特征提取与结合PCA局部表面属性的区域感知概率建模
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: PredSAC用谱感知与表面感知概率建模联合压缩LiDAR点云几何与反射率，RD性能超越G-PCC TMC13 v31.0。
+  abstract_zh: PredSAC是一个面向LiDAR点云的预测式树形压缩框架，联合处理几何与反射率。几何方面引入基于小波的谱特征提取模块捕捉上下文点的频域变化，在RD优化的预测编解码器中预测坐标并估计预测残差的概率分布以进行熵编码。反射率方面设计了上下文与区域感知的无损编解码器，将小波上下文特征与PCA导出的局部表面属性结合，更准确地估计反射率概率。在SemanticKITTI与Ford数据集上，几何压缩相对TMC13
+    v31.0的D1-PSNR BD-rate分别降低31.5%与11.5%；无损反射率压缩相对RAHT码率分别降低26.68%与11.16%，同时优于代表性学习方法。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: LiDAR点云几何与反射率压缩属沉浸式/三维媒体领域（非核心视频图像编码），按收录基准仅给summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-30'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: PredSAC：面向LiDAR点云的预测式树形谱感知与表面感知几何及反射率压缩
+relations:
+- type: same_topic
+  ref: paper:arxiv:2505.20059
+  note: 同为LiDAR点云学习型预测式编码（LPCM），主题高度相关
+- type: same_topic
+  ref: paper:arxiv:2605.18006
+  note: 同为LiDAR点云预测式编码工作（Inter-LPCM）
+- type: same_topic
+  ref: paper:arxiv:2202.06028
+  note: 同为基于树形结构与大尺度上下文模型的点云压缩（OctAttention）
+- type: same_topic
+  ref: paper:arxiv:2412.05574
+  note: 同以MPEG G-PCC为基准/对象的点云编码优化工作

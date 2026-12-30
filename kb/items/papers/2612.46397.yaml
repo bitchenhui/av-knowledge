@@ -1,0 +1,61 @@
+id: paper:arxiv:2612.46397
+type: paper
+title: Continual Self-Improvement for Personal Agents
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.46397v1
+  url: https://arxiv.org/abs/2612.46397
+  pdf_url: https://arxiv.org/pdf/2612.46397v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-29'
+  collected: '2026-12-30'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: 在无人工整理训练集的条件下，自进化的Qwen3 instruct模型在三个规模上均在十个推理、知识与编程基准上取得更高平均分。
+  confidence: reported
+  metrics:
+  - name: 平均分提升
+    value: 1.73个百分点
+    scope: Qwen3-4B自进化模型，十个基准全部提升，相对基线均值
+  evidence: abstract（初筛，未读全文）
+- statement: 在PersonalWAB衍生的四选一预测任务上，使用其他用户数据训练的共享适配器在相同用户上下文下提升预测准确率。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 对每个用户自身历史进行微调，在100名用户上取得平均成对增益。
+  confidence: reported
+  metrics:
+  - name: 平均成对增益
+    value: 3.33个百分点
+    scope: 100名用户，基于各自历史微调
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 无数据智能体RSI框架：单一共享策略兼做出题与解题者，自进化Qwen3在十基准上平均分提升。
+  abstract_zh: RLVR虽赋予大模型强推理与工具使用能力，但个人智能体的递归自我改进（RSI）受制于定制任务与验证器的成本及通用能力退化。该工作提出开源的无数据智能体RSI框架：单一共享策略在隔离的可执行工具环境中同时担任任务提出者与求解者，并通过知识树覆盖导向课程初始化、局部嵌入空间种子采样与用户上下文防止探索坍缩到熟悉主题，另实验性加入经token级路由器耦合的参数记忆模块（Memory
+    Pendant）。无需人工整理的训练集，三个规模的Qwen3 instruct模型自进化后在十个推理、知识与编程基准上平均得分更高，其中4B模型十项全提升、平均提高1.73个百分点。在PersonalWAB衍生的四选一预测任务上，用其他用户数据训练的共享适配器在相同用户上下文下提升准确率；对100名用户各自历史微调平均成对增益3.33个百分点。框架以Twinkle开源，并附训练失败案例与端到端工程审计。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 核心是LLM个人智能体的无数据递归自我改进（RSI），属self_improvement域而非音视频核心域，按规则给summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-30'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 面向个人智能体的持续自我改进
+relations:
+- type: same_topic
+  ref: paper:arxiv:2508.05004
+  note: R-Zero同为从零数据自进化推理LLM，与本文无数据RSI目标一致
+- type: same_topic
+  ref: paper:arxiv:2509.24726
+  note: Socratic-Zero同样研究数据免费条件下的智能体协同进化自我改进
+- type: same_topic
+  ref: paper:arxiv:2505.19475
+  note: 同为基于验证器信号的持续/连续LLM自我改进方向

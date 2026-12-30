@@ -1,0 +1,20 @@
+id: standard_proposal:jvet:m209-AS0072
+kind: jvet
+status: skipped
+score: 1
+matched:
+- ref: concept:3DGS
+  count: 1
+  weight: 1
+meta:
+  docnum: JVET-AS0072
+  mpeg_num: m79364
+  title: 'AHG9: [GSC][JEE 6.7] Anchor-derived feature sample packing for triplane video-based Gaussian
+    splatting (TVGS)'
+  authors: A.R. Dwivedi , B. Kroon (Philips)
+  meeting: 2027-01-Brisbane
+  meeting_date: '2027-01-13'
+  url: https://jvet-experts.org/doc_end_user/current_document.php?id=17514
+  zip_url: null
+  is_ahg: false
+fetched: '2026-12-30'

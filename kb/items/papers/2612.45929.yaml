@@ -1,0 +1,64 @@
+id: paper:arxiv:2612.45929
+type: paper
+title: Self-Editing of Small Open-Weight Language Models with Trial Forward Passes
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.45929v1
+  url: https://arxiv.org/abs/2612.45929
+  pdf_url: https://arxiv.org/pdf/2612.45929v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-29'
+  collected: '2026-12-30'
+entities:
+- ref: concept:SelfImprovement
+  role: subject
+- ref: concept:RSI
+  role: builds_on
+claims:
+- statement: ForesightEdit在四个分类任务上使Qwen3.5-4B和9B的准确率平均提升12至13个百分点，优于普通RSI循环的4至7个百分点。
+  confidence: reported
+  metrics:
+  - name: 分类准确率平均提升
+    value: 12 to 13 points
+    scope: Qwen3.5-4B/9B，四个分类任务平均，相对普通RSI循环基线
+  evidence: abstract（初筛，未读全文）
+- statement: HindsightEdit在同样设置下平均提升6至8个百分点，介于普通RSI循环与ForesightEdit之间。
+  confidence: reported
+  metrics:
+  - name: 分类准确率平均提升
+    value: 6 to 8 points
+    scope: Qwen3.5-4B/9B，四个分类任务平均
+  evidence: abstract（初筛，未读全文）
+- statement: 普通RSI循环基线在同一评测中仅带来4至7个百分点的准确率提升。
+  confidence: reported
+  metrics:
+  - name: 分类准确率平均提升
+    value: 4 to 7 points
+    scope: 普通RSI循环基线，四个分类任务平均
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 将权重空间编程与递归自我改进结合，提出HindsightEdit/ForesightEdit自编辑方法，显著提升小型开源模型分类精度。
+  abstract_zh: 论文将权重空间编程（WSP，即用短程序编辑训练后模型的权重以改变其能力，跳过高成本训练）与递归自我改进（RSI）结合，用小型开放权重模型实现'自编辑'。提出两个紧密相关的变体：HindsightEdit向程序编写模型反馈此前编辑失败的原因；ForesightEdit允许编辑模型在正式应用变更前，用真实前向传播在自己身上试运行候选编辑程序。在四个分类任务上，ForesightEdit使Qwen3.5-4B与9B的准确率平均提升12-13个百分点，HindsightEdit提升6-8个百分点，而普通RSI循环仅提升4-7个百分点。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 属自我改进AI（RSI）核心议题的非核心域论文，按规则不做深读，仅初筛摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-30'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 基于试运行前向传播的小型开放权重语言模型自编辑
+relations:
+- type: same_topic
+  ref: paper:arxiv:2611.29513
+  note: 同为LLM通过程序化编辑自身权重实现自我改进（自编辑）方向
+- type: same_topic
+  ref: paper:arxiv:2611.28833
+  note: 同为基于权重空间编程（WSP）的LLM自我改进工作
+- type: same_topic
+  ref: paper:arxiv:2210.11610
+  note: 本文以普通RSI循环为对比基线，属同一LLM自我改进研究脉络

@@ -1,0 +1,50 @@
+id: paper:arxiv:2612.46203
+status: reviewed
+score: 6
+track: immersive_media
+matched:
+- ref: codec:G-PCC
+  count: 1
+  weight: 3
+- ref: concept:EntropyModel
+  count: 1
+  weight: 1
+- ref: metric:BD-Rate
+  count: 1
+  weight: 1
+- ref: metric:PSNR
+  count: 1
+  weight: 1
+meta:
+  title: 'PredSAC: Predictive Tree-based Spectral- and Surface-Aware Geometry and Reflectance Compression
+    for LiDAR Point Clouds'
+  authors:
+  - Chang Sun
+  - Hui Yuan
+  - Tian Guo
+  - Zhengxin Li
+  - Raouf Hamzaoui
+  - Sam Kwong
+  published: '2026-12-29'
+  updated: '2026-12-29'
+  categories:
+  - eess.IV
+  abstract: Predictive tree-based coding has shown strong rate-distortion (RD) performance for LiDAR point
+    cloud compression. However, current approaches rely only on spatial-domain analysis for prediction.
+    We propose PredSAC, a predictive tree-based framework for joint geometry and reflectance compression
+    that uses spectral-aware and surface-aware probability modelling. For geometry compression, we introduce
+    a wavelet-based spectral feature extraction module that captures frequency-domain variations of contextual
+    points and use it in an RD-optimized predictive codec to predict point coordinates and estimate the
+    probability distribution of prediction residuals for entropy coding. For reflectance compression,
+    we design a context- and region-aware lossless codec that combines wavelet-based contextual features
+    with local surface properties derived from principal component analysis (PCA) to estimate reflectance
+    probabilities more accurately. Experiments on the SemanticKITTI and Ford datasets show that PredSAC
+    outperforms the latest G-PCC test model TMC13 v31.0 and representative learning-based methods. Compared
+    with TMC13 v31.0, PredSAC achieves D1-PSNR BD-rate reductions of 31.5% on SemanticKITTI and 11.5%
+    on Ford for geometry compression. For lossless reflectance compression, it achieves bitrate reductions
+    of 26.68% on SemanticKITTI and 11.16% on Ford compared with RAHT in TMC13 v31.0.
+  url: https://arxiv.org/abs/2612.46203
+  pdf_url: https://arxiv.org/pdf/2612.46203v1
+  version: v1
+fetched: '2026-12-30'
+llm_decision: summary_only
