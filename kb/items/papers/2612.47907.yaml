@@ -1,0 +1,52 @@
+id: paper:arxiv:2612.47907
+type: paper
+title: 'SoulStage: Interactive AI Companions in a Simulated Society'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.47907v1
+  url: https://arxiv.org/abs/2612.47907
+  pdf_url: https://arxiv.org/pdf/2612.47907v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-30'
+  collected: '2026-12-31'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: uses
+claims:
+- statement: SoulStage是多智能体社会仿真框架，支持人类参与者与自主AI伴侣在同一共享环境中持续互动
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 双消息循环使智能体可在形成完整回应前提供非语言反馈，并在审议期间随用户新输入与环境变化调整行动
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 持久记忆层级通过图结构检索相关经验，并经巩固与反思更新智能体行为倾向及有向社会关系
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 框架在单个插件模块层面实现有界递归自我改进，运行时故障诊断引导程序补丁的生成与验证，代码已开源
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 支持人类持续参与的多智能体社会仿真框架，以插件级有界递归自我改进驱动AI伴侣能力演进
+  abstract_zh: 论文提出SoulStage，一个支持人类持续参与并与自主AI伴侣共存的多智能体社会仿真框架。其双消息循环机制允许智能体在形成完整回应前先给出非语言反馈，并在审议过程中依据用户新输入与共享环境变化动态调整行动。框架构建了通过图结构检索相关经验的持久记忆层级，并通过巩固与反思更新智能体的行为倾向与有向社会关系。在能力演进方面，SoulStage在单个插件模块层面实现有界递归自我改进：运行时故障诊断引导程序补丁的生成与验证，代码已在GitHub开源。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 非音视频论文，属自我改进AI方向：在多智能体社会仿真中实现插件级有界递归自我改进（故障诊断驱动补丁生成与验证），按规则仅作初筛摘要收录
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-31'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: SoulStage：模拟社会中的交互式AI伴侣
+relations:
+- type: same_topic
+  ref: paper:arxiv:2503.22678
+  note: 同为带自我进化能力的多智能体仿真框架（临床社交仿真 vs 通用社会仿真）
+- type: same_topic
+  ref: paper:arxiv:2310.02304
+  note: 同属递归自我改进方向，均以代码生成与验证作为自我改进的落地形式

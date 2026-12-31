@@ -1,0 +1,47 @@
+id: paper:arxiv:2612.47971
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 1
+  weight: 1
+meta:
+  title: 'Game as Environment: Advancing Spatial Reasoning in VLMs with a 3D Open-World Game'
+  authors:
+  - Zecong Tang
+  - Qing Zong
+  - Junhao Shen
+  - Haoran Li
+  - Li Luo
+  - Xingjian Ran
+  - Guozheng Li
+  - Yue Guo
+  - Zhanqiu Zhang
+  - Yiwen Guo
+  - Bo Dai
+  published: '2026-12-30'
+  updated: '2026-12-30'
+  categories:
+  - cs.CV
+  abstract: Spatial reasoning is essential for vision-language models (VLMs) in 3D scene understanding
+    and embodied interaction, yet scalable data with exact 3D ground truth and diverse geometry remains
+    scarce. Unlike costly real-world captures and bounded or slow 3D simulators, 3D open-world games offer
+    deterministic geometry and expandable indoor-outdoor worlds via fast, low-cost rendering. We introduce
+    Game as Environment to test whether a low-photorealism game can advance real-world spatial reasoning
+    and complement real and simulated data. Our lightweight, CPU-only Minecraft data engine integrates
+    procedural 3D world construction, exact geometry and visibility extraction, spatial VQA synthesis,
+    and verification and quality control. On six benchmarks, 500K game examples lift 7B/8B VLMs by 12.8-15.5
+    percentage points without regression, beating untuned models up to 72B and matched-backbone specialists
+    on average. Accuracy scales log-linearly from 10K to 500K examples, with larger backbones yielding
+    steeper slopes and stronger transfer even at similar in-domain fit. Ablations show transfer relies
+    primarily on coarse 3D scene layout, occlusion structure, and multi-view geometry rather than texture,
+    requiring two-stage anti-shortcut control and a frozen visual front end to avoid domain drift. In
+    joint training, game data acts as a geometric multiplier alongside retained real images, raising MindCube
+    to 85.0%, and adds scene diversity to overcome indoor-simulator overfitting, reaching 83.7% on SAT-Real.
+    These results establish Game as Environment as a verifiable, scalable, and complementary paradigm
+    for VLM spatial reasoning.
+  url: https://arxiv.org/abs/2612.47971
+  pdf_url: https://arxiv.org/pdf/2612.47971v1
+  version: v1
+fetched: '2026-12-31'

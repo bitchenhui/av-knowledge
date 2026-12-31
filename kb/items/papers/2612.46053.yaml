@@ -12,6 +12,7 @@ source:
 time:
   published: '2026-12-29'
   collected: '2026-12-30'
+  updated: '2026-12-31'
 entities:
 - ref: concept:RSI
   role: subject
@@ -40,6 +41,63 @@ claims:
 summaries:
   one_liner_zh: 提出双节奏有界RSI架构Cadence：技能库逐局清空重建，playbook跨局严格门控演化，Minecraft基准达4.88里程碑
   abstract_zh: 该文提出Cadence，一种有界的双节奏递归自我改进架构：冻结的语言模型通过持久harness执行，对局内动作代码经程序完整性检查后进入每个对局开始时为空的技能库；对局之间由coach读取执行轨迹并改写带版本的playbook，涵盖目标、策略笔记、决策菜单与Planner配置。playbook修订只有在同一晋升世界上严格超过现任版本得分才被晋升，而考试、种子、晋升规则及模型权重与coach流程均固定在可改写范围之外。被采纳的playbook支配下一轮对局，使后续改写从上一轮通过检验的策略出发。在六里程碑Minecraft技术树基准上，选定playbook在八局规划对局中平均记录4.88个里程碑，高于初始playbook的4.00和Voyager式对照的3.50，无法分析的对局记零分。
+  deep_dive: docs/auto/2612.46053.md
+  research_brief:
+    method: We introduce Cadence, a two-tempo architecture for this bounded form of re- cursive self-improvement.
+      … Within a game, action code enters a skill library only after a program check that the action is
+      complete, and that library starts empty in each game. … A playbook revision is promoted only when
+      it strictly outscores an unchanged copy of the incumbent on the same promotion world. … Model weights
+      and the coach procedure also remain fixed.
+    findings:
+    - Comparators, ablations and evaluation schedule The evaluation compared three standing configurations
+      of the agent. … The same ordering held for full clears, at 5/8, 2/8 and 1/8 respectively (Fig. 2a,b
+      and Table 1). … Each world mean uses the two planned games for that arm. … Analysed evaluation games
+      only; embeddings and coach practice/test excluded.
+    limitation: The revision procedure itself remains fixed; we do not test improvement of the mechanism
+      that generates revisions. … That lead belongs to one selected revision, so the causal role of the
+      promotion rule and any improvement in the revision procedure remain open. 2.
+    evidence:
+      method:
+      - page: 1
+        quote: We introduce Cadence, a two-tempo architecture for this bounded form of re- cursive self-improvement.
+      - page: 1
+        quote: Within a game, action code enters a skill library only after a program check that the action
+          is complete, and that library starts empty in each game.
+      - page: 1
+        quote: A playbook revision is promoted only when it strictly outscores an unchanged copy of the
+          incumbent on the same promotion world.
+      - page: 1
+        quote: Model weights and the coach procedure also remain fixed.
+      findings:
+      - - page: 12
+          quote: Comparators, ablations and evaluation schedule The evaluation compared three standing
+            configurations of the agent.
+        - page: 14
+          quote: The same ordering held for full clears, at 5/8, 2/8 and 1/8 respectively (Fig. 2a,b and
+            Table 1).
+        - page: 15
+          quote: Each world mean uses the two planned games for that arm.
+        - page: 17
+          quote: Analysed evaluation games only; embeddings and coach practice/test excluded.
+      limitation:
+      - page: 2
+        quote: The revision procedure itself remains fixed; we do not test improvement of the mechanism
+          that generates revisions.
+      - page: 4
+        quote: That lead belongs to one selected revision, so the causal role of the promotion rule and
+          any improvement in the revision procedure remain open. 2.
+    evidence_schema: anchored_v1
+    source_version: 2612.46053v1
+    review_status: model_extracted
+    source_sha256: 18d0042e4b8ac9d9bbf2ef101b429b6b3ecdf6a2951bb88ee1190e6709906940
+    source_locations:
+    - https://arxiv.org/pdf/2612.46053v1#page=1
+    - https://arxiv.org/pdf/2612.46053v1#page=2
+    - https://arxiv.org/pdf/2612.46053v1#page=4
+    - https://arxiv.org/pdf/2612.46053v1#page=12
+    - https://arxiv.org/pdf/2612.46053v1#page=14
+    - https://arxiv.org/pdf/2612.46053v1#page=15
+    - https://arxiv.org/pdf/2612.46053v1#page=17
 assessment:
   relevance: high
   decision: summary_only

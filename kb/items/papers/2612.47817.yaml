@@ -1,0 +1,80 @@
+id: paper:arxiv:2612.47817
+type: paper
+title: 'CREST: Self-Evolving LLMs via Reference-Solution-Free Optimization Environments'
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.47817v1
+  url: https://arxiv.org/abs/2612.47817
+  pdf_url: https://arxiv.org/pdf/2612.47817v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-30'
+  collected: '2026-12-31'
+entities:
+- ref: concept:RSI
+  role: subject
+- ref: concept:SelfImprovement
+  role: subject
+claims:
+- statement: CREST-Frozen使Qwen3-8B在AlgoTune优化基准上的加速超过Qwen3-Coder-30B-A3B-Instruct
+  confidence: reported
+  metrics:
+  - name: AlgoTune加速
+    value: 超过Qwen3-Coder-30B-A3B-Instruct
+    scope: Qwen3-8B经CREST-Frozen训练后，外部优化基准
+  evidence: abstract（初筛，未读全文）
+- statement: KernelBench-40上有效CUDA内核生成数量增至三倍以上
+  confidence: reported
+  metrics:
+  - name: 有效CUDA内核生成
+    value: 3倍以上
+    scope: Qwen3-8B，KernelBench-40基准，相对基座
+  evidence: abstract（初筛，未读全文）
+- statement: 能力迁移至离散通过/失败型编码任务，APPS与LiveCodeBench提升7.4个百分点
+  confidence: reported
+  metrics:
+  - name: 通过率提升
+    value: '+7.4'
+    scope: APPS与LiveCodeBench，百分点，相对基座模型
+  evidence: abstract（初筛，未读全文）
+- statement: 消融表明去除参考解使活跃训练任务数量增至2.8倍
+  confidence: reported
+  metrics:
+  - name: 活跃训练任务数
+    value: 2.8倍
+    scope: 消融实验：无参考解 vs 有参考解
+  evidence: abstract（初筛，未读全文）
+- statement: 仅对严格超过基线的解计分可避免无阈值组相对奖励在隐藏优化任务上的性能退化；而在人工编写的APPS题目上做RL会使所有其他受测基准低于基座模型
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 提出CREST框架：模型自生成题目、可行基线与可执行验证器，无需参考解即可通过RL自进化，显著提升优化与编码能力。
+  abstract_zh: 针对递归自改进（RSI）中模型自出题时缺乏可靠反馈的难题，提出CREST自训练框架：由提议者生成题目、可行基线与可执行验证器，无需更强教师、参考解或外部语料即可对候选解连续打分。首个实例CREST-Frozen中提议者固定，求解器通过强化学习击败基线，并将自身发现提升为更难的目标。实验中CREST-Frozen使Qwen3-8B在优化与编码基准全面提升，AlgoTune加速超越Qwen3-Coder-30B-A3B-Instruct，KernelBench-40上有效CUDA内核生成增至三倍以上，并迁移至APPS与LiveCodeBench（+7.4个百分点）。消融显示去除参考解使活跃训练任务增至2.8倍，且仅对严格超过基线的解计分可避免无阈值组相对奖励带来的退化。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: LLM自进化/RSI方向的代表性工作，非视频编码核心域，按收录基准仅做初筛摘要。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2026-12-31'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: CREST：基于无参考解优化环境的自进化大语言模型
+relations:
+- type: same_topic
+  ref: paper:arxiv:2508.05004
+  note: 同属零外部数据的自进化LLM训练范式（R-Zero），均依赖模型自生成训练题目与环境
+- type: same_topic
+  ref: paper:arxiv:2508.14029
+  note: 同属自合成题目维持RLVR的自进化路线，关注训练题目供给与奖励信号设计
+- type: same_topic
+  ref: paper:arxiv:2210.08229
+  note: LLM自改进主题同源，本文是该方向在无参考解条件下的扩展
+- type: same_topic
+  ref: paper:arxiv:2511.15915
+  note: AccelOpt同面向AI加速器内核的自改进，与本文KernelBench-40 CUDA内核优化评估呼应
+- type: same_topic
+  ref: paper:arxiv:2506.13131
+  note: AlphaEvolve同属LLM驱动的算法/代码优化发现，本文在AlgoTune优化基准上评估同类能力

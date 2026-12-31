@@ -1,8 +1,8 @@
-generated: '2026-12-30'
-count: 1190
+generated: '2026-12-31'
+count: 1191
 by_kind:
   standard: 448
-  research: 687
+  research: 688
   release: 55
 facts:
 - date: '2027-01-13'
@@ -11,6 +11,12 @@ facts:
   fact: AHG10进展报告：记录将InterDigital的CfP响应以非规范性方式叠加到VTM上的工作。
   evidence: standard_proposal:jvet:m209-AS0064
   url: https://jvet-experts.org/doc_end_user/current_document.php?id=17458
+- date: '2026-12-30'
+  entity: concept:RSI
+  kind: research
+  fact: 提出CREST框架：模型自生成题目、可行基线与可执行验证器，无需参考解即可通过RL自进化，显著提升优化与编码能力。
+  evidence: paper:arxiv:2612.47817
+  url: https://arxiv.org/abs/2612.47817
 - date: '2026-12-29'
   entity: concept:SuperResolution
   kind: research
@@ -158,13 +164,13 @@ facts:
 - date: '2026-12-16'
   entity: org:Via-LA
   kind: research
-  fact: Via LA 推出 MPEG Audio 许可计划，单一协议涵盖 AAC 与 MPEG-H 3D Audio 标准必要专利。
+  fact: Via LA推出MPEG音频专利计划，单一协议涵盖AAC与MPEG-H 3D音频标准必要专利。
   evidence: industry_news:viala:via-licensing-alliance-launches-mpeg-audio-program-offering-
   url: https://ipfray.com/via-licensing-alliance-launches-mpeg-audio-program-offering-combined-aac-and-mpeg-h-3d-audio-pool-license/
 - date: '2026-12-16'
   entity: org:MPEG
   kind: research
-  fact: Via LA新设MPEG音频专利池，已吸纳14家专利权人加入。
+  fact: Via LA 成立新的 MPEG 音频专利池，Hélène Jay 促成 14 家专利权人加入。
   evidence: industry_news:viala:how-helene-jay-brought-14-patent-owners-vias-new-mpeg-audio-
   url: https://www.iam-media.com/article/how-helene-jay-brought-14-patent-owners-vias-new-mpeg-audio-pool
 - date: '2026-12-16'
