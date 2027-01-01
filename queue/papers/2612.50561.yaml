@@ -1,0 +1,46 @@
+id: paper:arxiv:2612.50561
+status: reviewed
+score: 5
+track: audio_coding
+matched:
+- ref: codec:Opus
+  count: 1
+  weight: 3
+- ref: concept:IQA
+  count: 1
+  weight: 1
+- ref: metric:MOS
+  count: 1
+  weight: 1
+meta:
+  title: 'sori-metrics: dependency-free Rust implementations of the 2f model, ViSQOL v3 (audio mode) and
+    Total NMR for objective music quality assessment'
+  authors:
+  - Heejin Park
+  published: '2026-12-30'
+  updated: '2026-12-30'
+  categories:
+  - cs.SD
+  - eess.AS
+  abstract: 'Objective audio quality metrics sit inside the development loop of audio codecs, where every
+    change is scored on a test set and paired differences of a few tenths of a point decide what is kept.
+    Their reference implementations are Python or C++ tools that run as separate programs. We present
+    sori-metrics, a Rust library with no dependencies and no unsafe code that computes three such metrics
+    for music: the 2f model, which predicts a MUSHRA score from two model output variables of the ITU-R
+    BS.1387 (PEAQ) ear model; a ViSQOL v3 audio-mode compatible MOS-LQO; and the BS.1387 noise-to-mask
+    ratio Total NMR. It also provides the BSS Eval v4 image criteria and SI-SDR. The implementations were
+    written from the published descriptions; choices the texts leave open were fixed by comparing outputs,
+    not code, with the reference tools. On 23 public music items, 2f agrees with seabass-2f to a median
+    of 0.011 MUSHRA points on 92 MP3 pairs (64-128 kbit/s) and 0.007 on 368 MP3, AAC and Opus pairs. ViSQOL
+    agrees with visqol-python to a median of 0.0054 MOS on the same 368 pairs (Pearson 0.99983) and with
+    Google''s official C++ program to 0.0054 on 184 pairs (largest 0.053); visqol-python matches that
+    program to within 0.005, and seven paired codec comparisons reach the same conclusions as with visqol-python.
+    Against GstPEAQ on 152 pairs, Total NMR agrees to a median of 0.003 dB (largest 0.014 dB) and 2f to
+    0.003 MUSHRA points. Inputs are read in 10-second pieces, so a 3.5-minute stereo pair is scored in
+    18 MiB (2f) and 53 MiB (ViSQOL), and the library compiles to WebAssembly. A 3-minute pair takes 2.7
+    s (2f) and 7.9 s (ViSQOL) on one core.'
+  url: https://arxiv.org/abs/2612.50561
+  pdf_url: https://arxiv.org/pdf/2612.50561v1
+  version: v1
+fetched: '2027-01-01'
+llm_decision: summary_only

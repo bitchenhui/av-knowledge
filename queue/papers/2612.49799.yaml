@@ -1,0 +1,40 @@
+id: paper:arxiv:2612.49799
+status: skipped
+score: 1
+track: quality_assessment
+matched:
+- ref: concept:IQA
+  count: 3
+  weight: 1
+meta:
+  title: 'Reconciling Comparability and Locality: Towards Accountable Fine-Grained Image Quality Comparison'
+  authors:
+  - Boyun Li
+  - Zheyuan Li
+  - Haiyu Zhao
+  - Yuanbiao Gou
+  - Xi Peng
+  - Jiantao Zhou
+  published: '2026-12-31'
+  updated: '2026-12-31'
+  categories:
+  - cs.CV
+  abstract: Recent advancements in Large Multimodal Models (LMMs)-based Image Quality Assessment (IQA)
+    have shown promising results in benchmarking image restoration models by providing visual quality
+    description. However, existing LMM-based IQA paradigms fall short of simultaneously capturing two
+    intrinsic natures of restoration benchmarking, i.e., i) comparability, where performance judgments
+    are inherently relative rather than independent; and ii) locality, where perceptual discrepancies
+    are anchored in local regions rather than global cues. To overcome above drawbacks, we explore a challenging
+    problem in LMM-based IQA, i.e., how to establish a fine-grained IQA paradigm that can anchor comparative
+    preferences in localized quality evidence. To this end, we introduce AccIQA, an accountable and fine-grained
+    IQA framework enabled by the Grounded Comparative Perception (GCP) paradigm and the Localized Degradation
+    Discovery (LDD) strategy. Specifically, GCP reconciles comparability and locality by anchoring holistic
+    comparative preferences in explicit localized quality evidence. For real restored images, LDD employs
+    the proposed Perception-Inertia-Deviation (PID) framework to identify representative diagnostic regions,
+    thus avoiding evidence dilution caused by spatially widespread residual degradations. Thanks to GCP
+    and LDD, AccIQA achieves superior alignment with human perceptual judgments and provides precise diagnostics
+    for restoration model analysis.
+  url: https://arxiv.org/abs/2612.49799
+  pdf_url: https://arxiv.org/pdf/2612.49799v1
+  version: v1
+fetched: '2027-01-01'

@@ -12,6 +12,7 @@ source:
 time:
   published: '2026-12-29'
   collected: '2026-12-30'
+  updated: '2027-01-01'
 entities:
 - ref: concept:SelfImprovement
   role: subject
@@ -42,6 +43,61 @@ claims:
 summaries:
   one_liner_zh: 将权重空间编程与递归自我改进结合，提出HindsightEdit/ForesightEdit自编辑方法，显著提升小型开源模型分类精度。
   abstract_zh: 论文将权重空间编程（WSP，即用短程序编辑训练后模型的权重以改变其能力，跳过高成本训练）与递归自我改进（RSI）结合，用小型开放权重模型实现'自编辑'。提出两个紧密相关的变体：HindsightEdit向程序编写模型反馈此前编辑失败的原因；ForesightEdit允许编辑模型在正式应用变更前，用真实前向传播在自己身上试运行候选编辑程序。在四个分类任务上，ForesightEdit使Qwen3.5-4B与9B的准确率平均提升12-13个百分点，HindsightEdit提升6-8个百分点，而普通RSI循环仅提升4-7个百分点。
+  deep_dive: docs/auto/2612.45929.md
+  research_brief:
+    method: We propose HindsightEdit and ForesightEdit, two closely related variants of self-editing that
+      guide the writing model. … The first tells it why earlier edits failed, and the second lets the
+      ed- itor models try candidate editing program on itself with real forward passes before apply- ing
+      a change. … A program that edits weights cannot run the model, so the writer must guess what a change
+      will do to its own answers. … The model inspects its weights with read-only programs (Look), tries
+      candidate edits on itself with real forward passes (Try), and only then writes the edit (Write).
+    findings:
+    - Over four classifi- cation tasks, ForesightEdit improves held-out balanced accuracy by +12.2 (Qwen3.5-4B)
+      and +12.8 (9B) points on average, against +6.6 and +4.4 for the plain RSI loop.
+    - On income classi- fication all six runs improve, by +16.0, +21.3 and +22.8 points for the 4B and
+      by +10.0, +20.5 and +20.8 points for the 9B (RSI baseline, Hindsight- Edit, ForesightEdit).
+    limitation: We compare both with the plain RSI loop, the RSI baseline, using three small open-weight
+      models, Qwen3.5-0.8B, 4B and 9B, on four classification tasks, price prediction and math reasoning.
+      … Each setup is run once on each model and task; math reasoning is run in the RSI baseline only,
+      with two seeds for the 4B and the 9B.
+    evidence:
+      method:
+      - page: 1
+        quote: We propose HindsightEdit and ForesightEdit, two closely related variants of self-editing
+          that guide the writing model.
+      - page: 1
+        quote: The first tells it why earlier edits failed, and the second lets the ed- itor models try
+          candidate editing program on itself with real forward passes before apply- ing a change.
+      - page: 1
+        quote: A program that edits weights cannot run the model, so the writer must guess what a change
+          will do to its own answers.
+      - page: 1
+        quote: The model inspects its weights with read-only programs (Look), tries candidate edits on
+          itself with real forward passes (Try), and only then writes the edit (Write).
+      findings:
+      - - page: 2
+          quote: Over four classifi- cation tasks, ForesightEdit improves held-out balanced accuracy by
+            +12.2 (Qwen3.5-4B) and +12.8 (9B) points on average, against +6.6 and +4.4 for the plain RSI
+            loop.
+      - - page: 6
+          quote: On income classi- fication all six runs improve, by +16.0, +21.3 and +22.8 points for
+            the 4B and by +10.0, +20.5 and +20.8 points for the 9B (RSI baseline, Hindsight- Edit, ForesightEdit).
+      limitation:
+      - page: 1
+        quote: We compare both with the plain RSI loop, the RSI baseline, using three small open-weight
+          models, Qwen3.5-0.8B, 4B and 9B, on four classification tasks, price prediction and math reasoning.
+      - page: 5
+        quote: Each setup is run once on each model and task; math reasoning is run in the RSI baseline
+          only, with two seeds for the 4B and the 9B.
+    evidence_schema: anchored_v1
+    source_version: 2612.45929v1
+    review_status: model_extracted
+    source_sha256: 2f78044f38b5727cf1dd52156069473f3bd45129d723c16f461b6cc1c27117e6
+    source_locations:
+    - https://arxiv.org/pdf/2612.45929v1#page=1
+    - https://arxiv.org/pdf/2612.45929v1#page=2
+    - https://arxiv.org/pdf/2612.45929v1#page=5
+    - https://arxiv.org/pdf/2612.45929v1#page=6
 assessment:
   relevance: high
   decision: summary_only

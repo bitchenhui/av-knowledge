@@ -1,0 +1,95 @@
+id: paper:arxiv:2612.50561
+type: paper
+title: 'sori-metrics: dependency-free Rust implementations of the 2f model, ViSQOL v3 (audio mode) and
+  Total NMR for objective music quality assessment'
+domain: quality_assessment
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.50561v1
+  url: https://arxiv.org/abs/2612.50561
+  pdf_url: https://arxiv.org/pdf/2612.50561v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-30'
+  collected: '2027-01-01'
+entities:
+- ref: metric:MOS
+  role: subject
+- ref: codec:Opus
+  role: evaluated_on
+claims:
+- statement: Rust 实现的 2f 模型与参考实现 seabass-2f 输出几乎一致，可用于编解码配对差异判定。
+  confidence: reported
+  metrics:
+  - name: 与参考实现中位差
+    value: '0.011'
+    scope: MUSHRA 分，92 对 MP3（64–128 kbit/s），vs seabass-2f
+  - name: 与参考实现中位差
+    value: '0.007'
+    scope: MUSHRA 分，368 对 MP3/AAC/Opus，vs seabass-2f
+  evidence: abstract（初筛，未读全文）
+- statement: ViSQOL v3 音频模式兼容实现与 visqol-python 及 Google 官方 C++ 程序输出高度吻合，七个配对编解码比较结论一致。
+  confidence: reported
+  metrics:
+  - name: 中位差
+    value: '0.0054'
+    scope: MOS，368 对 MP3/AAC/Opus，vs visqol-python
+  - name: Pearson 相关系数
+    value: '0.99983'
+    scope: 368 对，vs visqol-python
+  - name: 中位差（最大 0.053）
+    value: '0.0054'
+    scope: MOS，184 对，vs Google 官方 C++ ViSQOL
+  evidence: abstract（初筛，未读全文）
+- statement: Total NMR 与 GstPEAQ 参考实现一致性好，2f 对 GstPEAQ 亦保持极小偏差。
+  confidence: reported
+  metrics:
+  - name: 中位差（最大 0.014）
+    value: '0.003'
+    scope: dB，Total NMR，152 对，vs GstPEAQ
+  - name: 中位差
+    value: '0.003'
+    scope: MUSHRA 分，2f，152 对，vs GstPEAQ
+  evidence: abstract（初筛，未读全文）
+- statement: 分块流水线带来极低内存占用并可编译至 WebAssembly，适合嵌入编解码开发循环。
+  confidence: reported
+  metrics:
+  - name: 内存占用
+    value: 18 MiB
+    scope: 3.5 分钟立体声对，2f
+  - name: 内存占用
+    value: 53 MiB
+    scope: 3.5 分钟立体声对，ViSQOL
+  - name: 单核耗时
+    value: 2.7 s
+    scope: 3 分钟音频对，2f
+  - name: 单核耗时
+    value: 7.9 s
+    scope: 3 分钟音频对，ViSQOL
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 用无依赖、无 unsafe 的 Rust 从公开描述复现 2f、ViSQOL v3 与 Total NMR 三种音乐客观质量指标，输出与参考工具高度一致。
+  abstract_zh: 论文提出 sori-metrics，一个零依赖、无 unsafe 代码的 Rust 库，仅依据公开文本实现三种音乐客观质量指标：由 ITU-R BS.1387（PEAQ）耳模型两个输出变量预测
+    MUSHRA 分数的 2f 模型、与 ViSQOL v3 音频模式兼容的 MOS-LQO，以及 BS.1387 Total NMR，另含 BSS Eval v4 与 SI-SDR；文本未定的实现选择通过与参考工具的输出对齐而非比对代码来确定。在
+    23 个公开音乐条目上，2f 与 seabass-2f 在 368 对 MP3/AAC/Opus 压缩对上中位差仅 0.007 MUSHRA 分；ViSQOL 与 visqol-python 在同批
+    368 对上中位差 0.0054 MOS（Pearson 0.99983），与 Google 官方 C++ 程序在 184 对上中位差 0.0054（最大 0.053），七个配对编解码比较结论与参考一致；Total
+    NMR 对 GstPEAQ 在 152 对上中位差 0.003 dB。实现按 10 秒分块处理，3.5 分钟立体声对仅需 18 MiB（2f）/53 MiB（ViSQOL）内存，可编译为 WebAssembly，单核评
+    3 分钟对耗时 2.7s（2f）/7.9s（ViSQOL）。
+assessment:
+  relevance: medium
+  decision: summary_only
+  reason: 属音频客观质量评估指标的工具级复现（非核心视频编码域），对音频编解码开发有实用价值但学术新颖性有限，按规则给 summary_only。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2027-01-01'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: sori-metrics：无依赖 Rust 实现的 2f 模型、ViSQOL v3（音频模式）与 Total NMR，用于客观音乐质量评估
+relations:
+- type: same_topic
+  ref: paper:arxiv:2610.20246
+  note: 同为有损音乐音频压缩的感知质量客观评估，测试对象均覆盖 Opus 编码
+- type: same_topic
+  ref: paper:arxiv:2603.14328
+  note: 均围绕编解码音频的 MOS 类客观质量评估基准

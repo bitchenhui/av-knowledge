@@ -12,6 +12,6 @@ meta:
   published: '2026-10-08'
   url: https://www.via-la.com/via-licensing-alliance-qi-wireless-patent-pool-sees-increasing-momentum-with-the-addition-of-oppo-and-nidec-mobility-corporation-as-licensees/
   outlet: Via LA News
-fetched: '2026-12-31'
+fetched: '2027-01-01'
 llm_decision: skip
-llm_reason: Qi无线充电专利池与编解码或音视频技术无关，超出收录范围
+llm_reason: Qi无线充电专利池属无线供电领域，与音视频编解码标准及技术无关。

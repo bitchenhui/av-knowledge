@@ -1,0 +1,62 @@
+id: paper:arxiv:2612.50332
+type: paper
+title: Ontology World Models
+domain: self_improvement
+research_lines: []
+source:
+  channel: arxiv
+  external_id: 2612.50332v1
+  url: https://arxiv.org/abs/2612.50332
+  pdf_url: https://arxiv.org/pdf/2612.50332v1
+  venue: arXiv preprint
+time:
+  published: '2026-12-31'
+  collected: '2027-01-01'
+entities:
+- ref: concept:LLM
+  role: subject
+- ref: concept:RSI
+  role: uses
+- ref: concept:SelfImprovement
+  role: uses
+claims:
+- statement: OWM 将世界知识组织为 World Vocabulary（实体与资源）、World Grammar（允许的动作与转移）、World Semantics（约束与语义）三个互补层，作为智能体可及世界的显式模型。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: OWM 显式给出智能体可及世界的边界，为判定智能体'能做什么'与'超出运行范围'提供结构化依据。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 论文提出 OWM 原生 Agent 架构：OWM 规定运行环境，专用 Harness 负责资源落地、运行时状态维护与执行约束。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 给出 OWM 的自动化构建、验证、落地、持续演化与递归自我改进的完整框架。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+- statement: 扩展出预测性世界模型用于结果预测、影响预测与轨迹模拟评估，并在经济学环境实例化为经济世界模型（EWM），可在真实执行前生成反事实推演辅助决策。
+  confidence: reported
+  evidence: abstract（初筛，未读全文）
+summaries:
+  one_liner_zh: 以词汇/语法/语义三层本体显式建模智能体可及世界，构建 OWM 原生 Agent 架构并支持递归自我改进与反事实推演。
+  abstract_zh: 论文指出 LLM Agent 的环境信息长期隐含在提示、工具描述与检索中，缺乏对智能体可及世界的显式统一表示。其提出本体世界模型（OWM），将本体从语义层重新定位为对智能体可及世界的显式模型，以
+    World Vocabulary、World Grammar、World Semantics 三层分别刻画实体资源、允许的动作转移、以及约束与语义，并显式标定智能体的能力边界。基于该表示设计了 OWM
+    原生 Agent 架构：OWM 规定运行环境，专用 Harness 将规范落到具体资源、维护运行时状态并约束执行。论文进一步给出 OWM 的自动化构建、验证、落地、持续演化与递归自我改进框架，并扩展出预测性世界模型（结果预测、影响预测、轨迹模拟评估），在经济学场景中实例化为经济世界模型（EWM），可在真实执行前生成反事实推演以辅助决策。摘要未报告定量实验结果。
+assessment:
+  relevance: high
+  decision: summary_only
+  reason: 提出 LLM Agent 的本体世界模型框架并纳入递归自我改进机制，属自我改进域的框架性工作，非核心编码域故仅初筛。
+  reviewer: glm-5.3-flash(llm_review)
+provenance:
+  created: '2027-01-01'
+  actor: pipeline-v0
+  pipeline: llm_review
+title_zh: 本体世界模型（Ontology World Models）
+relations:
+- type: same_topic
+  ref: paper:arxiv:2610.12789
+  note: 同为面向自我改进 LLM Agent 的世界模型框架（EvoBelief），与 OWM 的显式世界表示+自我改进路线同题
+- type: same_topic
+  ref: paper:arxiv:2504.21024
+  note: WebEvolver 同样以协同演化的世界模型增强 Agent 自我改进
+- type: same_topic
+  ref: paper:arxiv:2610.28945
+  note: 同为世界模型预测服务于自我改进智能体的工作

@@ -1,0 +1,39 @@
+id: paper:arxiv:2612.49969
+status: skipped
+score: 1
+track: self_improvement
+matched:
+- ref: concept:SelfImprovement
+  count: 2
+  weight: 1
+meta:
+  title: 'LDIS: Efficient Long-Context Training Data Synthesis via Interleaved Study'
+  authors:
+  - Miao Lu
+  - Zhiding Yu
+  - Jose Blanchet
+  - Oreste Villa
+  - Yaosheng Fu
+  published: '2026-12-31'
+  updated: '2026-12-31'
+  categories:
+  - cs.LG
+  - cs.AI
+  - cs.CL
+  abstract: 'Long-context modeling enables large language models to process complete documents, code repositories,
+    and extended interaction histories. However, natural text provides sparse supervision for long-range
+    dependencies, while recent hybrid models further face additional constraints from finite memory capacity.
+    We propose Long-context training Data synthesis via Interleaved Study (LDIS): A teacher generates
+    question--answer (QA) pairs from growing document prefixes, which we then interleave with source text
+    at the corresponding positions. This adds answer targets across the sequence that depend on earlier
+    content, encouraging the recurrent layers to retain and use earlier information. We normalize document
+    and answer losses separately to prevent document tokens from diluting answer supervision. Under matched
+    student training token budgets, LDIS improves long-context performance across model sizes and teacher
+    sources on two tasks: (i) adapting full attention to sliding-window attention, (ii) long context extension,
+    while it largely maintains general capability. Ablations support interleaving and the loss design.
+    We also demonstrate a self-improvement loop without external teacher, using a model trained on unaugmented
+    text to supervise a new student initialized from the same base checkpoint.'
+  url: https://arxiv.org/abs/2612.49969
+  pdf_url: https://arxiv.org/pdf/2612.49969v1
+  version: v1
+fetched: '2027-01-01'
