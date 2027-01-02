@@ -12,6 +12,7 @@ source:
 time:
   published: '2026-12-29'
   collected: '2026-12-30'
+  updated: '2027-01-02'
 entities:
 - ref: concept:SuperResolution
   role: subject
@@ -43,6 +44,62 @@ summaries:
   one_liner_zh: 轻量即插即用适配器利用ERP周期性与局部切线视图校正压缩全向超分输出，无需访问模型内部且可跨模型迁移
   abstract_zh: 全景图像/视频在ERP投影下具有水平周期性与随纬度变化的形变两类几何特性，使细节匹配与恢复困难。DCR-360是面向压缩全向超分的轻量即插即用适配器：利用周期性ERP跨接缝匹配细节，并用局部切线视图降低形变影响；在保留两类匹配的同时沿两者间较短的环绕路径额外采样两点，由共享网络对比RGB预测估计针对该输出的校正。适配器无需访问模型内部特征或权重，额外可训练参数少于0.15M。在ODVista20与OpenSAL100全部48个图像超分设置上Y-PSNR提升0.221–0.376
     dB；在SwinIR上训练的适配器于各压缩级别下无需重训练即可迁移到四个视频超分模型，短时间窗内取得0.221–0.334 dB增益。
+  deep_dive: docs/auto/2612.46459.md
+  research_brief:
+    method: We introduce DCR-360, a lightweight, plug-and-play adapter for com- pressed omnidirectional
+      SR. … Given a model’s RGB prediction and three decoded frames, DCR- 360 uses periodic ERP to match
+      details across the seam and local tangent views to reduce dis- tortion. … The network sees the reconstruction
+      through Rt = 8 [︁ PsY (Bt) −Lt ]︁ . (8) Only Rt changes across predictors. … If fθ denotes the network
+      with a final 0.16 tanh bound, X is the input and ¯X its sign reversal, we use r+ = fθ(X), r−= −fθ(
+      ¯X), r = 1 2(r+ + r−). (9) For a dark edge and its contrast inverse, the correction should reverse
+      direction.
+    findings:
+    - With fewer than 0.15M addi- tional trainable parameters, DCR-360 improves Y-PSNR by 0.221–0.376
+      dB across all 48 image SR settings on ODVista20 and OpenSAL100.
+    - At each compression level, the adapter trained on SwinIR transfers to four video SR models with-
+      out retraining, yielding gains of 0.221–0.334 dB on short temporal windows. 1. … At each QP, the
+      ×4 SwinIR adapter transfers to four VSR mod- els without retraining, gaining 0.221–0.334 dB on short
+      windows.
+    limitation: A shared luminance offset limits color correction, and missing textures remain difficult
+      to recover.
+    evidence:
+      method:
+      - page: 1
+        quote: We introduce DCR-360, a lightweight, plug-and-play adapter for com- pressed omnidirectional
+          SR.
+      - page: 1
+        quote: Given a model’s RGB prediction and three decoded frames, DCR- 360 uses periodic ERP to
+          match details across the seam and local tangent views to reduce dis- tortion.
+      - page: 4
+        quote: The network sees the reconstruction through Rt = 8 [︁ PsY (Bt) −Lt ]︁ . (8) Only Rt changes
+          across predictors.
+      - page: 4
+        quote: If fθ denotes the network with a final 0.16 tanh bound, X is the input and ¯X its sign
+          reversal, we use r+ = fθ(X), r−= −fθ( ¯X), r = 1 2(r+ + r−). (9) For a dark edge and its contrast
+          inverse, the correction should reverse direction.
+      findings:
+      - - page: 1
+          quote: With fewer than 0.15M addi- tional trainable parameters, DCR-360 improves Y-PSNR by 0.221–0.376
+            dB across all 48 image SR settings on ODVista20 and OpenSAL100.
+      - - page: 1
+          quote: At each compression level, the adapter trained on SwinIR transfers to four video SR models
+            with- out retraining, yielding gains of 0.221–0.334 dB on short temporal windows. 1.
+        - page: 2
+          quote: At each QP, the ×4 SwinIR adapter transfers to four VSR mod- els without retraining,
+            gaining 0.221–0.334 dB on short windows.
+      limitation:
+      - page: 6
+        quote: A shared luminance offset limits color correction, and missing textures remain difficult
+          to recover.
+    evidence_schema: anchored_v1
+    source_version: 2612.46459v1
+    review_status: model_extracted
+    source_sha256: 5810a695527e0835a7d2223713a819fb28ad583a566da827981be2cf6f3b345e
+    source_locations:
+    - https://arxiv.org/pdf/2612.46459v1#page=1
+    - https://arxiv.org/pdf/2612.46459v1#page=2
+    - https://arxiv.org/pdf/2612.46459v1#page=4
+    - https://arxiv.org/pdf/2612.46459v1#page=6
 assessment:
   relevance: high
   decision: summary_only
